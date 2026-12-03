@@ -1,0 +1,426 @@
+{
+  "test_date": "2026-12-03",
+  "status": "completed",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "all_roles_same_model": true,
+  "reasoning_enabled": false,
+  "document": "Lei 15.070/2024 — Bioinsumos",
+  "source_id": "72f3bd9ef7b1df03b3a6",
+  "source_chunks": 4,
+  "single_chunk_inputs": 4,
+  "three_chunk_inputs": 1,
+  "planned_sample_slots": 30,
+  "generated_candidates": 35,
+  "heuristic_survivors": 29,
+  "unfilled_slots": 1,
+  "judged_samples": 29,
+  "filtered_samples": 27,
+  "judge_rejected_samples": 2,
+  "malformed_judge_responses_retried": 3,
+  "calls": {
+    "probe_attempted": 15,
+    "probe_completed": 15,
+    "generation_attempted": 35,
+    "generation_completed": 35,
+    "judge_attempted": 34,
+    "judge_completed": 32
+  },
+  "actual_model_requests_final_trial": 84,
+  "manual_review": {
+    "reviewed_samples": 29,
+    "needs_revision": 11,
+    "needs_revision_but_judge_kept": 9,
+    "verdict_counts": {
+      "grounded": 11,
+      "needs_revision": 11,
+      "grounded_with_extra_reference": 1,
+      "grounded_with_minor_wording": 2,
+      "grounded_with_scenario_caveat": 1,
+      "grounded_with_minor_qualification": 1,
+      "grounded_but_repetitive": 2
+    }
+  },
+  "test_context_limit": 65536,
+  "server_context_limit": 131072,
+  "qwen_profile_context_limit": 131072,
+  "scope_notes": [
+    "This final trial excludes earlier interrupted readiness/debug trials.",
+    "All model responses and failed attempts are retained locally.",
+    "No Hugging Face uploads, commits or pushes were performed.",
+    "Manual flags did not overwrite raw/filtered samples or judge scores.",
+    "No further performance-oriented code or prompt changes were made after the user requested that constraint."
+  ],
+  "pipeline_report": {
+    "budget": {
+      "notes": [
+        "Judges run on heuristic survivors only; the judge budget is an upper bound.",
+        "Retries, replacement attempts, and model transport retries are additional.",
+        "Only full bundles are included; structured tails are reported separately."
+      ],
+      "rows": [
+        {
+          "content_type": "prose",
+          "generation_calls": 6,
+          "inputs": 1,
+          "judge_calls_maximum": 6,
+          "mode": "bundle_3",
+          "probing_calls": 3,
+          "total_calls_maximum": 15
+        },
+        {
+          "content_type": "prose",
+          "generation_calls": 24,
+          "inputs": 4,
+          "judge_calls_maximum": 24,
+          "mode": "single",
+          "probing_calls": 12,
+          "total_calls_maximum": 60
+        }
+      ],
+      "totals": {
+        "generation_calls": 30,
+        "inputs": 5,
+        "judge_calls_maximum": 30,
+        "probing_calls": 15,
+        "total_calls_maximum": 75
+      }
+    },
+    "coverage": {
+      "by_category_and_difficulty": {
+        "prose:knowledge_explanation:hard": {
+          "filled": 5,
+          "planned": 5
+        },
+        "prose:knowledge_explanation:normal": {
+          "filled": 5,
+          "planned": 5
+        },
+        "prose:practical_guidance:hard": {
+          "filled": 4,
+          "planned": 5,
+          "unfilled": 1
+        },
+        "prose:practical_guidance:normal": {
+          "filled": 5,
+          "planned": 5
+        },
+        "prose:rules_conditions:hard": {
+          "filled": 5,
+          "planned": 5
+        },
+        "prose:rules_conditions:normal": {
+          "filled": 5,
+          "planned": 5
+        }
+      },
+      "counts": {
+        "filled_slots": 29,
+        "generated_candidates": 35,
+        "planned_slots": 30,
+        "rejection:invalid_completion": 2,
+        "rejection:near_duplicate_question": 1,
+        "rejection:unverified_evidence_anchors": 3,
+        "unfilled_slots": 1
+      },
+      "failures": [
+        {
+          "category": "practical_guidance",
+          "difficulty": "hard",
+          "group_id": "1486b439bf95f3fa759a41fc",
+          "reason": "attempts_exhausted"
+        }
+      ]
+    },
+    "facade_call_history": {
+      "generation": {
+        "attempted": 35,
+        "completed": 35,
+        "completed_seconds": 454.2882212572731
+      },
+      "judge": {
+        "attempted": 34,
+        "completed": 32,
+        "completed_seconds": 153.76229346974287
+      },
+      "probe": {
+        "attempted": 15,
+        "completed": 15,
+        "completed_seconds": 192.17997017828748
+      }
+    },
+    "facade_calls_this_process": {
+      "judge_attempted": 6
+    },
+    "filtered": {
+      "files": [
+        "part-00000.jsonl"
+      ],
+      "samples": 27
+    },
+    "filtered_upload": {
+      "status": "disabled",
+      "subset": "filtered"
+    },
+    "judging": {
+      "by_category_and_difficulty": {
+        "prose:knowledge_explanation:hard": {
+          "judged": 5,
+          "kept": 5
+        },
+        "prose:knowledge_explanation:normal": {
+          "judged": 5,
+          "kept": 5
+        },
+        "prose:practical_guidance:hard": {
+          "judged": 4,
+          "kept": 3,
+          "rejected": 1
+        },
+        "prose:practical_guidance:normal": {
+          "judged": 5,
+          "kept": 5
+        },
+        "prose:rules_conditions:hard": {
+          "judged": 5,
+          "kept": 4,
+          "rejected": 1
+        },
+        "prose:rules_conditions:normal": {
+          "judged": 5,
+          "kept": 5
+        }
+      },
+      "score_distribution": {
+        "2": 2,
+        "4": 16,
+        "5": 11
+      }
+    },
+    "raw": {
+      "files": [
+        "part-00000.jsonl"
+      ],
+      "samples": 29
+    },
+    "raw_upload": {
+      "status": "disabled",
+      "subset": "raw"
+    },
+    "run_id": "5ded5d2d126fb05edaf3"
+  },
+  "manual_sample_review": {
+    "4cf6eb5a7b8e1dcfe1ced779713eafe4": {
+      "verdict": "grounded",
+      "notes": "Definition is decomposed accurately into origin, purpose, action and interaction, based on Art. 2 II.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts and structures the legal definition of 'bioinsumo' from Art. 2º, II of Law 15.070/2024. The assistant's response correctly categorizes the criteria into Origin, Purpose, Biological Action, and Interaction, matching the source text precisely without hallucination or omission. The evidence anchors are exact and sufficient to support the answer.",
+      "automatically_kept": true
+    },
+    "a9e2951e2b2ceeab3bc65c2d45dc2e77": {
+      "verdict": "needs_revision",
+      "notes": "Adds Lei 10.831/2003, a no-double-registration implication, and a regulatory quality-seal analogy not established by the supplied chunks. The basic organic/general-law coexistence is supported, but these extensions are not.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly interprets the interaction between Art. 1, Art. 2 and Art. 4 of Law 15.070/2024, accurately stating that registration is mandatory for commercial bioinputs regardless of system (organic/conventional) and that the 'approved for organic' classification is a product category definition, not a registration exemption. The explanation of the 'safeguard clause' (Art. 1, § 5º) and the 'free use' advantage is logically sound and supported by the text. Minor shortcomings: The answer mentions Art. 9º (exemption for own use) which is correct but not explicitly quoted in the provided evidence anchors (though present in the full source text), and the term 'passaporte' is a metaphorical interpretation rather than a direct legal term, though it aids understanding. The core legal analysis is accurate and well-supported.",
+      "automatically_kept": true
+    },
+    "4d71c91df22d681650c3d881ec8a2632": {
+      "verdict": "grounded",
+      "notes": "Own-use product registration exemption and noncommercial purpose are supported by Art. 9 I and Art. 2 XVI. It does not invent detailed production requirements absent from this chunk.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal exemption for bioinsumos produced for own use under Art. 9º, I of Law 15.070/2024, citing the relevant articles (Art. 4º for commercial requirement, Art. 9º for exemption, Art. 2º XVI for definition) accurately from the provided evidence. The reasoning is clear, relevant to the user's scenario, and properly distinguishes between registration of the product and the general compliance obligations. No factual errors or unsupported claims are present.",
+      "automatically_kept": true
+    },
+    "6c40444e9d3a627b3816a529cec63e30": {
+      "verdict": "needs_revision",
+      "notes": "Correctly distinguishes own-use inoculum from commercial sale, but introduces a misleading unless-simplified-procedure qualification: Art. 6 simplifies a registration procedure; it does not state an exemption from registration.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal dispensation for inoculum production for own use (Art. 5, §1º) and the prohibition on commercialization. It accurately applies Art. 4º to explain that selling the inoculum triggers the mandatory registration requirement for commercial purposes. The reasoning is legally sound based on the provided text, clearly distinguishes between the exemption and the violation, and addresses both parts of the user's question without inventing facts or misinterpreting the statute.",
+      "automatically_kept": true
+    },
+    "619383df19aa946210f69ab5f220358b": {
+      "verdict": "grounded_with_extra_reference",
+      "notes": "Core coexistence statement follows Art. 1 paragraph 5. Lei 10.831/2003 is an additional reference not present in the supplied evidence; its correctness was not independently checked in this test.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately answers the user's question regarding the interaction between Lei nº 15.070/2024 and organic production legislation. It correctly cites Art. 1º, § 5º from the provided evidence, which explicitly states that the application of the law in organic production occurs without prejudice to specific organic legislation. The assistant's explanation correctly interprets this as coexistence rather than revocation, and the reference to Art. 1º, § 2º, I (which includes organic systems in the scope) is also supported by the evidence. The response is clear, factually correct, and fully grounded in the source text.",
+      "automatically_kept": true
+    },
+    "8469e16f8031558a4edc5c83d286a869": {
+      "verdict": "needs_revision",
+      "notes": "The definition includes non-enquadramento as a veterinary product as a condition. The answer classifies a parasite-treatment product categorically from destination/composition alone, without evidence establishing that boundary. Its conditional registration statement is supported, but the initial categorical classification is not.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately interprets the provided legal text (Lei nº 15.070/2024). It correctly identifies the definition of 'bioinsumo de uso aquícola' (Art. 2º, IV) and its explicit exclusion from the definition of veterinary products under DL 467/1969. It correctly applies Art. 4º regarding mandatory registration for commercial purposes and Art. 9º regarding exemptions for own-use production. The reasoning is legally sound, directly supported by the evidence chunks, and addresses all parts of the user's complex query without hallucinating external regulations or facts.",
+      "automatically_kept": true
+    },
+    "bcba9696e31636c6c6b58dd72f469d9d": {
+      "verdict": "needs_revision",
+      "notes": "Transport authorization and minimum document fields are supported. The explanation that on-property movement has zero risk of external commerce is an invented rationale, not stated in Art. 11; it should not be taught as a factual basis for the exemption.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal basis (Art. 11, § 2º) for transport in rural consortia and the documentary requirements (Art. 11, § 3º) versus the intra-property exception (Art. 11, § 3º, I). The explanation is accurate, well-structured, and directly supported by the provided evidence. Minor deduction because the user's scenario involves an inter-state transport (different federative units), which might trigger additional regulatory nuances not fully addressed in the general answer, though the core legal logic provided is correct based on the text.",
+      "automatically_kept": true
+    },
+    "707961c0996f850a643420bc2e70ee53": {
+      "verdict": "grounded",
+      "notes": "Accurately states the own-use unit/product registration exemptions and prohibition on commercial sale. A law citation in the answer would improve temporal/jurisdictional specificity.",
+      "judge_score": 4,
+      "judge_reason": "The sample is factually correct and well-supported by the provided evidence (Lei nº 15.070/2024). It accurately answers both parts of the user's question: confirming the exemption from product and unit registration (citing Art. 10 §1º and Art. 11) and stating the prohibition on commercialization (citing Art. 10). The mention of associations/cooperatives is supported by Art. 10 §3º and Art. 11 §2º. The answer is clear, relevant, and does not invent facts. A minor shortcoming is that it omits the requirement for simplified registration (Art. 10 §2º) or the specific conditions for transport between establishments (Art. 11 §2º), but these are not strictly required to answer the core questions about product registration and commercialization restrictions.",
+      "automatically_kept": true
+    },
+    "c0f13dc6f0878db9f90ff4afdb1db582": {
+      "verdict": "grounded_with_minor_wording",
+      "notes": "Correctly separates exemption from registration from simplified registration/cadastro and discretionary waiver under Art. 10 paragraphs 1-2. Specific administrative act should not imply the statute demands an individualized act for each applicant.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately interprets Lei nº 15.070/2024, Art. 10, §§ 1º and 2º. It correctly distinguishes between the automatic dispensation from registration (§ 1º) and the conditional dispensation from simplified registration (§ 2º), which depends on the federal agency's discretion. The response is legally precise, directly answers the user's specific questions regarding obligations and possibilities for dispensation, and uses exact evidence anchors without hallucinating details.",
+      "automatically_kept": true
+    },
+    "121ad770aeb1a8d27af72b854b96cbd5": {
+      "verdict": "needs_revision",
+      "notes": "Correctly identifies the federal competence and future sectoral restrictions, but gives a categorical do-not-start recommendation absent a specific norm. This single chunk does not establish that restriction; the same document Art. 36 elsewhere guarantees continuity before regulation/good-practice instructions. Also adds current institutional details not supplied.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the specific legal restriction (Art. 10, § 5º) and the competent authority (federal agricultural defense agency) based on the provided evidence. The reasoning is sound, distinguishing between the general authorization for own-use production and the specific reservation of competence for livestock and aquaculture bioinputs. The answer is relevant, clear, and fully supported by the source text without inventing facts or regulatory details not present in the excerpt.",
+      "automatically_kept": true
+    },
+    "676a6d1758259fb0cfe6b75cc19e5467": {
+      "verdict": "grounded",
+      "notes": "Faithfully distinguishes the agriculture-family cadastro waiver from special-category recognition and own-use protection for the listed traditional groups; preserves microorganism-community/practice conditions.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts and synthesizes relevant legal provisions from Lei nº 15.070/2024 (specifically Art. 10 § 4º and Art. 12 §§ 1-2) to answer the user's questions regarding registration exemptions and special category recognition for family farming and traditional communities. The evidence anchors are precise, the reasoning is clear, and no facts are invented.",
+      "automatically_kept": true
+    },
+    "5dfc85b9077fff69b67e00eec0c10839": {
+      "verdict": "grounded_with_scenario_caveat",
+      "notes": "Correctly explains commercial/technical incidence and the simplified-procedure exemption. The own-use registration-request scenario is artificial because another supplied section exempts own-use products, but the fee conclusion under the stated hypothetical is supported.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly interprets the legal provisions of Law 15.070/2024 regarding the Trepda tax. It accurately distinguishes between the incidence criteria (commercial purpose + technical analysis) in Art. 25 §1º and the exemption for simplified/automatic registrations in Art. 26 Parágrafo único. The application to the hypothetical scenarios is logically sound and fully supported by the provided evidence. The difficulty is appropriate for a legal/regulatory analysis task.",
+      "automatically_kept": true
+    },
+    "2a8b3e6119a7400eb9800b97caf6d1b6": {
+      "verdict": "grounded",
+      "notes": "Accurately identifies the statutory tax-trigger definition in Art. 25 without adding procedural claims.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal basis (Art. 25 of Law 15.070/2024) and accurately quotes the definition of the taxable event (fato gerador) for the Trepda tax. The answer is concise, factually supported by the provided evidence, and directly addresses the user's question. The difficulty level is appropriate for a knowledge retrieval task. No errors or unsupported claims are present.",
+      "automatically_kept": true
+    },
+    "1cb39ad056a27e5de1629aff7ac7afd7": {
+      "verdict": "needs_revision",
+      "notes": "Contradicts itself about charging the noncommercial case. Art. 25 paragraph 1 expressly limits the charge to commercial purposes; the answer invents a competing complexity-based interpretation and unsupported advice to avoid hypothetical autuation.",
+      "judge_score": 2,
+      "judge_reason": "The sample contains a material legal interpretation error regarding the interaction between Art. 25 §1º and Art. 26. The assistant initially states in the summary and point 2 that Scenario B (non-commercial, complex registration) is 'Not exempt (subject to charge)' because exemption is linked to procedure type, not commercial purpose. However, Art. 25 §1º explicitly limits the *incidence* (cobrança) of the fee to bioinsumos with 'fins comerciais' (commercial purposes). If a product is not for commercial purposes, the fee is not levied at all, regardless of the registration type. The exemption in Art. 26 applies to those who *would* otherwise be charged (i.e., commercial entities with simplified/automatic registrations). By asserting that a non-commercial complex registration is 'subject to charge' (even if later hedged), the sample misinterprets the statutory scope of the tax, potentially leading to incorrect compliance advice. The initial definitive statement contradicts the explicit text of Art. 25 §1º which restricts the charge to commercial purposes.",
+      "automatically_kept": false
+    },
+    "c3638a9c5b0b36d6aedfe63d2cc87677": {
+      "verdict": "grounded",
+      "notes": "Commercial import with technical analysis is correctly linked to Art. 25 paragraph 1, while Art. 26 timing and simplified/automatic exemptions are acknowledged.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal basis (Art. 25, § 1º of Law 15.070/2024) and accurately applies the conditions for Trepda incidence (technical analysis, commercial purpose, bioinput import). It correctly cites Art. 26 regarding the timing of payment and the exemption for simplified/automatic registrations, which are present in the evidence. The reasoning is clear, relevant, and fully supported by the provided text without inventing facts or requiring hidden information.",
+      "automatically_kept": true
+    },
+    "15b13abccc266bb1c981c9e83a593cea": {
+      "verdict": "needs_revision",
+      "notes": "Directly contradicts the explicit Art. 26 sole-paragraph exemption for automatic registration. The answer invents a complexity exception and concludes the fee is due even though the hypothetical explicitly states the authority classed the registration as automatic.",
+      "judge_score": 2,
+      "judge_reason": "The sample contains a material legal interpretation error and invents a condition not present in the source. The source text (Art. 26, Parágrafo único) states unconditionally that 'simplified or automatic registrations' are exempt from Trepda. It does not state that this exemption is conditional on the absence of technical analysis, nor does it create a hierarchy where 'technical analysis' overrides the 'automatic' classification for exemption purposes. The assistant's argument that the exemption 'does not align with the nature of procedures... that dispense with complex technical analysis' is an invented legal doctrine not supported by the provided text. The text explicitly lists 'automatic' as an exempt category regardless of the underlying technical complexity described in Art. 25 §1º (which defines the *general* fact generator, but Art. 26 provides specific exemptions). By claiming the exemption is 'improcedente' (unfounded) based on a systematic interpretation that contradicts the plain text of the exemption clause, the sample provides incorrect legal advice based on the evidence.",
+      "automatically_kept": false
+    },
+    "8efc45525b120f980e7ce6d44560f80f": {
+      "verdict": "grounded",
+      "notes": "Correctly states that commercial purpose is required for the charge and notes the simplified/automatic exemptions.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal scope of Trepda application based on Art. 25, § 1º, accurately quoting the requirement for commercial purposes. The assistant's response is factually supported by the evidence, including the reference to Art. 26 regarding exemptions for simplified/automatic registrations, which reinforces the conditional nature of the fee. The reasoning is clear, relevant, and directly answers the user's question without inventing facts or misinterpreting the legal text.",
+      "automatically_kept": true
+    },
+    "5c2d7bc7cefdd67ea8b193b07165194a": {
+      "verdict": "grounded_with_minor_qualification",
+      "notes": "Correctly contrasts Art. 30 exceptional use until a specific norm and Art. 31 validation through existing expiry. Future renewal/adaptation details remain dependent on regulation; the central temporal contrast is supported.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly distinguishes between Art. 30 (exceptional authorization for unregulated bioinsumos) and Art. 31 (convalidation of existing registrations), accurately citing the temporal limits ('until specific norm is published' vs 'until original validity date'). It correctly references Art. 39 § 2º for the 360-day regulation deadline, which is present in the evidence. The explanation is clear, legally precise, and fully supported by the provided text without inventing facts.",
+      "automatically_kept": true
+    },
+    "324ca95158da2d199d62ec4c8b5fd3a3": {
+      "verdict": "grounded",
+      "notes": "Accurately distinguishes low-toxicity/ecotoxicity prescription waiver and own-use waiver, retaining the registered-label requirement for the former.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts and explains the two situations for dispensing with the agronomic prescription (low toxicity/ecotoxicity and own use) and the labeling requirement, strictly adhering to Art. 29 of Law 15.070/2024 as provided in the evidence. The answer is clear, complete, and correctly cites the legal basis without inventing details.",
+      "automatically_kept": true
+    },
+    "4c0ec9541c3dc5b14d546a937f526aa4": {
+      "verdict": "needs_revision",
+      "notes": "Correct main transition mechanics, but the generated question and answer call 23 December the publication date. The source footer explicitly identifies DOU publication as 24.12.2024; 23 December is the law/signature date. They should not be conflated.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly interprets the legal provisions of Lei nº 15.070/2024 regarding label adequacy, specifically identifying the correct trigger (publication of specific regulation, not the law itself), the 12-month deadline, the exemption from prior validation, and the rule for remaining stocks. The reasoning is clear, addresses all user questions, and accurately cites the relevant articles (Art. 32 and Art. 39) from the provided evidence. The difficulty is appropriately rated as hard due to the need to distinguish between different temporal triggers in the legislation.",
+      "automatically_kept": true
+    },
+    "b7f557324d942bf37e162d8b31c622ed": {
+      "verdict": "grounded_but_repetitive",
+      "notes": "Substantive Art. 29 answer is supported, but it repeats the same prescription-waiver facts already covered by 324ca95158da2d199d62ec4c8b5fd3a3 with a retailer persona.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts the two scenarios for dispensing agronomic prescriptions (low toxicity/ecotoxicity and own use) and the specific labeling requirement for the first scenario from Article 29 of Law 15.070/2024. The evidence anchors are precise, the legal interpretation is correct, and the response directly answers the user's practical questions without inventing facts or omitting necessary conditions.",
+      "automatically_kept": true
+    },
+    "4cb5583ad7d0550b6c6dbbda31e1e8e3": {
+      "verdict": "needs_revision",
+      "notes": "Uses the statute/signature date (23 December) as the publication date despite source DOU footer 24.12.2024. Calendar arithmetic from the stated premise is correct, but the source-based premise is wrong and shifts both deadlines by one day. The stock depletion and label-validation points are supported.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the relevant articles (Art. 32 and Art. 39 §2º) and performs the date calculations accurately based on the provided evidence. The interpretation of the 'esgotamento' rule for remaining stocks is legally sound and well-explained. The only minor shortcoming is the assumption of 'dias corridos' (calendar days) for the 360-day deadline, which is standard but not explicitly defined in the text; however, the answer acknowledges this assumption. The response is comprehensive, clear, and fully supported by the evidence.",
+      "automatically_kept": true
+    },
+    "aa1c7ef44adff5b39133aae22446ecdb": {
+      "verdict": "grounded_but_repetitive",
+      "notes": "Accurate Art. 29 answer, but substantially repeats both prior normal samples about low toxicity, label statement, and own-use prescription exemption despite shared history.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts and interprets Article 29 of Law No. 15.070/2024 from the provided evidence. It correctly identifies the two conditions for dispensing with the agronomic prescription (low toxicity/ecotoxicity classification and own use) and the formal requirement for the label in the first case. The legal citations, dates, and distinctions are precise and fully supported by the source text.",
+      "automatically_kept": true
+    },
+    "97126452f44f5aa18cb25f87b8dd8ed0": {
+      "verdict": "needs_revision",
+      "notes": "Core distinction between reprocessing and validity extension is supported, but the answer invents technical/documentary stability-analysis requirements and procedural relationships not specified by Art. 15. The statute delegates the procedure to future federal rules; Art. 4 paragraph 2 is not an explicit shelf-life-extension protocol.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies and distinguishes the legal definitions of 'reprocessamento' (Art. 2º, XI) and 'revalidação' (Art. 2º, XIV) from the provided evidence, accurately explaining that reprocessing involves physical mixing/correction while revalidation is the specific mechanism for extending validity. The answer correctly links these definitions to Art. 15. However, the assistant introduces a minor unsupported detail by suggesting that revalidation requires 'technical proof (stability analyses, for example, according to Art. 4º, § 2º)'. While Art. 4º § 2º mentions technical reports for registration, it does not explicitly state that revalidation requires stability analyses in the provided text, making this a slight extrapolation rather than a direct citation. The core legal distinction is accurate and well-supported.",
+      "automatically_kept": true
+    },
+    "3ca89f4e10c89e6abbbcb3bb5f9cba8d": {
+      "verdict": "grounded",
+      "notes": "Faithful explanation of the commercial biofactory definition and infrastructure/quality/sanitary/environmental safeguards in Art. 2 I.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts the legal definition of 'biofábrica' from Art. 2º, I of Law 15.070/2024, correctly identifying the commercial purpose, infrastructure requirements, and quality/safety controls. The distinction from 'unidade de produção para uso próprio' is supported by the provided evidence (Art. 2º, XVI and Art. 10). The response is clear, factually correct, and fully grounded in the supplied chunks.",
+      "automatically_kept": true
+    },
+    "777a1ab8eb1fe1d2633af6a8c4d224e3": {
+      "verdict": "needs_revision",
+      "notes": "Several core accreditation, community-production and five-year reporting statements are supported. However, absence from a public list is treated as proof of no accreditation, the answer speculates about transport authorization, and it extends the SISGen discussion to locally collected communities without a supplied legal basis establishing that exemption.",
+      "judge_score": 4,
+      "judge_reason": "The sample provides a legally accurate and well-structured analysis of Lei nº 15.070/2024, correctly identifying the requirement for germplasm bank accreditation (Art. 14, I), the restrictions on community-based production (Art. 14, III), and the conditional nature of SISGen exemption (Art. 13). It correctly cites the 5-year documentation retention periods (Art. 14, §§ 1º-3º). The reasoning regarding the 'harmonization' of Art. 13 and Art. 14 is logically sound based on the text, although it involves some interpretive synthesis. The response is comprehensive, addresses all user questions, and uses appropriate legal citations without inventing facts.",
+      "automatically_kept": true
+    },
+    "3b5879acd52073e8a9751e060bba1f27": {
+      "verdict": "grounded",
+      "notes": "Correct cooperative/group transport condition and required document fields; preserves the on-property and macroorganism-specific rules. Some underlying transport facts also appear in an earlier single-chunk hard sample.",
+      "judge_score": 4,
+      "judge_reason": "The sample correctly identifies the legal basis (Lei 15.070/2024, Art. 11) and accurately summarizes the requirements for transporting bioinputs between linked establishments (no commercial act, specific documentation). It correctly distinguishes the general rule from the exception for internal transport and the specific rule for macroorganisms. The response is clear, relevant, and fully supported by the provided evidence chunks.",
+      "automatically_kept": true
+    },
+    "bcd13044b85129be6d3aae40be0c9e4d": {
+      "verdict": "grounded",
+      "notes": "Correctly integrates Art. 28 PPA-related fee exclusion and Art. 26 simplified-registration fee exemption despite commercial purpose.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately interprets the provided legal text (Lei nº 15.070/2024), correctly citing Art. 28 for PPA fee exemption and Art. 25 §1º combined with Art. 26 Parágrafo único for Trepda exemption in simplified registrations. The legal reasoning is sound, distinguishing between the commercial nature of the product and the procedural nature of the registration, and all claims are directly supported by the evidence chunks.",
+      "automatically_kept": true
+    },
+    "57d061e7b8d47b08132c24053849d033": {
+      "verdict": "grounded_with_minor_wording",
+      "notes": "Fee limits, daily 0.33% capped at 20%, Selic timing and ten-day due period match Art. 27. Boleto is an added payment-channel assumption; source says after the tax is generated, not specifically a boleto.",
+      "judge_score": 5,
+      "judge_reason": "The sample accurately extracts the Trepda value limits (R$ 350 to R$ 3,500) and late payment penalties (0.33% daily fine capped at 20%, Selic interest) from Article 27 of Law 15.070/2024. The response correctly specifies the calculation base, frequency, and cap as requested, and includes relevant context about the payment deadline (10 days) found in § 1º. All facts are strictly supported by the provided evidence chunks.",
+      "automatically_kept": true
+    }
+  },
+  "call_accounting": {
+    "facade_attempts": 84,
+    "completed_model_responses": 82,
+    "interrupted_judge_attempts": 2,
+    "malformed_judge_responses": 3,
+    "valid_judgments": 29
+  },
+  "token_usage_complete": false,
+  "token_usage_note": "SDK usage files describe individual processes. The original generation-process snapshot was overwritten during stage resumes, so retained snapshots do not establish whole-trial token totals.",
+  "local_artifact_directory": "generation_research/agro_job/live_bioinputs"
+}

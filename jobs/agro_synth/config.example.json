@@ -1,0 +1,53 @@
+{
+  "provider": {
+    "provider_type": "openai",
+    "endpoint_env": "AGRO_API_BASE",
+    "api_key_env": "AGRO_API_KEY"
+  },
+  "models": {
+    "probe": {
+      "model_env": "AGRO_PROBE_MODEL",
+      "context_window": 65536,
+      "max_output_tokens": 2500,
+      "max_parallel_requests": 4,
+      "timeout_seconds": 240,
+      "temperature": 0.3,
+      "extra_body": {}
+    },
+    "generation": {
+      "model_env": "AGRO_GENERATION_MODEL",
+      "context_window": 65536,
+      "max_output_tokens": 5000,
+      "max_parallel_requests": 4,
+      "timeout_seconds": 240,
+      "temperature": 0.7,
+      "extra_body": {}
+    },
+    "judge": {
+      "model_env": "AGRO_JUDGE_MODEL",
+      "context_window": 65536,
+      "max_output_tokens": 700,
+      "max_parallel_requests": 4,
+      "timeout_seconds": 240,
+      "temperature": 0.0,
+      "extra_body": {}
+    }
+  },
+  "generation": {
+    "language": "Brazilian Portuguese",
+    "source_workers": 4,
+    "max_slot_attempts": 2,
+    "token_encoding": "cl100k_base"
+  },
+  "heuristics": {
+    "min_answer_chars": 20,
+    "echo_edit_distance": 20,
+    "near_question_edit_distance": 20
+  },
+  "publishing": {
+    "repo_env": "AGRO_HF_REPO",
+    "private": true,
+    "minimum_judge_score": 3,
+    "shard_size": 2000
+  }
+}

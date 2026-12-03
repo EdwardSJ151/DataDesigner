@@ -118,3 +118,7 @@ fern/components/notebooks/*.ts
 
 # Graphify structural analysis cache (CI-only, cached via actions/cache)
 graphify-out/
+
+# Agricultural generation checkpoints, inputs and credentials stay out of the fork.
+/runs/
+/inputs/
