@@ -2,6 +2,8 @@
 
 Run these commands from the fork root. Requires Python 3.11+.
 
+For a B200 on Sauron, use the [cluster job files](sauron/README.md) instead of the local install below.
+
 ## Install
 
 ```bash
