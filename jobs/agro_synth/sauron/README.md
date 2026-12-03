@@ -18,7 +18,7 @@ sauron logs JOB_ID -f
 
 If the checkout already exists, use that copy. `workspace: DataDesigner` must match its
 directory under `~/workspace`. The launcher installs the fork's client packages in a
-separate venv, downloads/verifies the pinned HF chunks, and leaves the image's vLLM
+isolated venv, downloads/verifies the pinned HF chunks, and leaves the image's vLLM
 installation intact. It preserves the scheduler's GPU mask and shared model caches.
 
 The pilot selects three input groups per content type and **does not upload**.
@@ -45,8 +45,17 @@ The client's Qwen profile has the same context limit and disables thinking for a
 Tool-call parsing is retained from the requested command; this job sends no tool calls.
 The server permits 32 sequences; the client currently runs up to four sources concurrently.
 
+The client uses an isolated Python 3.12 environment with 93 exact dependency pins and
+explicit build-tool constraints. Git is not needed: all three fork packages share an
+explicit local build version. Each launch runs `pip check`, verifies every pin, tests
+binary imports/SQLite, primes the tokenizer cache and constructs all three model clients
+before model loading. Reports are in `runs/agro-b200-v2/setup/`. The image is audited
+separately; its exact, upstream-documented NCCL override is recorded, and any additional
+dependency conflict stops setup. CPU installation/import checks passed in the exact image;
+the B200 pilot remains the GPU execution check.
+
 The checkpoint index totals **182,738,792,440 bytes**. Its BF16 offloaded embedding table
-alone is **102,400,491,520 bytes (95.4 GiB)**. The initial `memory: 256g` request allows
+alone is **102,400,491,520 bytes (95.4 GiB)**. The current `memory: 300g` request allows
 loading/runtime headroom; measure the pilot peak before reducing it. `vram: 179` selects
 a VRAM class, not a GPU model: verify the live queue/placement. The launcher checks for
 one visible B200. A real B200 pilot is still required to verify memory fit and throughput;

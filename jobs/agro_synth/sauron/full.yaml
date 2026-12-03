@@ -5,7 +5,7 @@ vram: 179
 memory: 300g
 max_time: 48h
 workspace: DataDesigner
-script: jobs/agro_synth/sauron/launch.sh
+script: launch.sh
 env:
   AGRO_PILOT_PER_TYPE: "0"
   AGRO_NO_PUBLISH: "0"

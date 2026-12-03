@@ -34,18 +34,14 @@ if torch.cuda.device_count() != 1 or 'B200' not in torch.cuda.get_device_name(0)
     raise SystemExit('Expected one scheduler-allocated B200; check placement/visibility.')
 print('Allocated GPU:', torch.cuda.get_device_name(0), flush=True)
 PY
+mkdir -p runs/agro-b200-v2/setup
+"$server_python" -m jobs.agro_synth.sauron.server_preflight \
+    > "runs/agro-b200-v2/setup/$AGRO_JOB_STARTED_AT.server.json"
 
-# Keep client dependencies separate; the server executable retains its image interpreter.
-# All three local packages must be resolved together to use this fork's exact source.
-client_venv=.venv-sauron-vllm030
-if [[ ! -x "$client_venv/bin/python3" ]]; then
-    "$server_python" -m venv --without-pip --system-site-packages "$client_venv"
-fi
-source "$client_venv/bin/activate"
-python3 -m pip install \
-    ./packages/data-designer-config \
-    ./packages/data-designer-engine \
-    ./packages/data-designer
+# Install/check the client without inheriting or modifying server packages.
+bash jobs/agro_synth/sauron/install_client.sh
+source .venv-sauron-client/bin/activate
+export TIKTOKEN_CACHE_DIR="$PWD/.cache/agro-tiktoken"
 
 python3 jobs/agro_synth/download_chunks.py --output inputs
 exec python3 -m jobs.agro_synth.sauron.supervise

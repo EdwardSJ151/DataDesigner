@@ -16,6 +16,8 @@ import pytest
 import yaml
 
 from jobs.agro_synth.sauron import supervise
+from jobs.agro_synth.sauron.preflight import verify_versions
+from jobs.agro_synth.sauron.server_preflight import OFFICIAL_NCCL_OVERRIDE, validate_pip_check
 
 
 def test_server_and_client_context_and_model_match() -> None:
@@ -40,12 +42,14 @@ def test_sauron_yaml_uses_supported_fields_and_bounded_allocations() -> None:
     root = Path(__file__).parents[1]
     allowed = {"name", "image", "gpus", "vram", "memory", "max_time", "workspace", "script", "env"}
     for name, limit in (("pilot", "2h"), ("full", "48h")):
-        job = yaml.safe_load((root / "sauron" / f"{name}.yaml").read_text())
+        yaml_path = root / "sauron" / f"{name}.yaml"
+        job = yaml.safe_load(yaml_path.read_text())
         assert set(job) <= allowed
         assert job["image"] == "vllm/vllm-openai:v0.30.0"
         assert job["gpus"] == 1 and job["max_time"] == limit
         assert "HF_TOKEN" not in job["env"]
-        assert (root.parents[1] / job["script"]).is_file()
+        # Sauron resolves the script relative to the submitted YAML, not the workspace.
+        assert (yaml_path.parent / job["script"]).is_file()
         assert int(job["env"]["AGRO_RUN_SECONDS"]) < int(limit[:-1]) * 3600
 
 
@@ -126,3 +130,27 @@ def test_stop_escalates_when_process_ignores_term() -> None:
     finally:
         supervise.terminate(process, grace_seconds=0.01)
         process.stdout.close()
+
+
+def test_server_dependency_audit_rejects_new_conflicts() -> None:
+    assert validate_pip_check(0, "No broken requirements found.\n") == []
+    assert validate_pip_check(1, OFFICIAL_NCCL_OVERRIDE) == [OFFICIAL_NCCL_OVERRIDE]
+    with pytest.raises(RuntimeError, match="Unexpected server"):
+        validate_pip_check(1, OFFICIAL_NCCL_OVERRIDE + "\nother-package requires missing-library")
+    with pytest.raises(RuntimeError, match="Unexpected server"):
+        validate_pip_check(2, "")
+
+
+def test_client_version_audit_checks_every_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lock = tmp_path / "requirements.lock"
+    lock.write_text("# Comment\nfirst==1.0\nsecond==2.0\n")
+    versions = {
+        "first": "1.0",
+        "second": "2.0",
+        **{name: "0.0.0+agro.local" for name in ("data-designer", "data-designer-config", "data-designer-engine")},
+    }
+    monkeypatch.setattr("importlib.metadata.version", versions.__getitem__)
+    assert verify_versions(lock) == versions
+    versions["second"] = "2.1"
+    with pytest.raises(RuntimeError, match="second"):
+        verify_versions(lock)
