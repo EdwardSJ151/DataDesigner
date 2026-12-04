@@ -17,11 +17,18 @@ import yaml
 
 from jobs.agro_synth.sauron import supervise
 from jobs.agro_synth.sauron.preflight import verify_versions
-from jobs.agro_synth.sauron.server_preflight import OFFICIAL_NCCL_OVERRIDE, validate_pip_check
+from jobs.agro_synth.sauron.runtime import IMAGE, VLLM_VERSION
+from jobs.agro_synth.sauron.server_preflight import (
+    OFFICIAL_NCCL_OVERRIDE,
+    OFFICIAL_TELEMETRY_WARNINGS,
+    validate_pip_check,
+)
 
 
 def test_server_and_client_context_and_model_match() -> None:
     command = supervise.server_command("/image/bin/vllm")
+    assert command[:2] == ["/image/bin/vllm", "serve"]
+    assert VLLM_VERSION.replace(".", "") in supervise.SERVED_MODEL
     config = json.loads((Path(__file__).parents[1] / "config.qwen.example.json").read_text())
     assert command[command.index("--max-model-len") + 1] == "131072"
     assert all(role["context_window"] == 131072 for role in config["models"].values())
@@ -30,6 +37,9 @@ def test_server_and_client_context_and_model_match() -> None:
     assert command[command.index("--served-model-name") + 1] == supervise.SERVED_MODEL
     assert json.loads(command[command.index("--engram-config") + 1]) == {"cpu_offload": True}
     assert command[command.index("--host") + 1] == "127.0.0.1"
+    assert command[command.index("--dtype") + 1] == "bfloat16"
+    assert command[command.index("--kv-cache-dtype") + 1] == "fp8"
+    assert command[command.index("--attention-config.indexer_kv_dtype") + 1] == "fp8"
     pilot, full = supervise.client_command(3, True), supervise.client_command(0, False)
     assert "--no-publish" in pilot and "--no-publish" not in full
     assert "--pilot-per-type" not in full
@@ -45,7 +55,7 @@ def test_sauron_yaml_uses_supported_fields_and_bounded_allocations() -> None:
         yaml_path = root / "sauron" / f"{name}.yaml"
         job = yaml.safe_load(yaml_path.read_text())
         assert set(job) <= allowed
-        assert job["image"] == "vllm/vllm-openai:v0.30.0"
+        assert job["image"] == IMAGE == "vllm/vllm-openai:v0.34.0"
         assert job["gpus"] == 1 and job["max_time"] == limit
         assert "HF_TOKEN" not in job["env"]
         # Sauron resolves the script relative to the submitted YAML, not the workspace.
@@ -135,6 +145,8 @@ def test_stop_escalates_when_process_ignores_term() -> None:
 def test_server_dependency_audit_rejects_new_conflicts() -> None:
     assert validate_pip_check(0, "No broken requirements found.\n") == []
     assert validate_pip_check(1, OFFICIAL_NCCL_OVERRIDE) == [OFFICIAL_NCCL_OVERRIDE]
+    baseline = [OFFICIAL_NCCL_OVERRIDE, *OFFICIAL_TELEMETRY_WARNINGS]
+    assert validate_pip_check(1, "\n".join(baseline)) == baseline
     with pytest.raises(RuntimeError, match="Unexpected server"):
         validate_pip_check(1, OFFICIAL_NCCL_OVERRIDE + "\nother-package requires missing-library")
     with pytest.raises(RuntimeError, match="Unexpected server"):
@@ -154,3 +166,35 @@ def test_client_version_audit_checks_every_pin(tmp_path: Path, monkeypatch: pyte
     versions["second"] = "2.1"
     with pytest.raises(RuntimeError, match="second"):
         verify_versions(lock)
+
+
+def test_failed_server_prints_actual_error_in_batch_log(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("AGRO_VLLM_EXECUTABLE", "unused-in-test")
+    monkeypatch.setenv("AGRO_JOB_STARTED_AT", str(time.time()))
+    monkeypatch.setenv("AGRO_RUN_SECONDS", "10")
+    monkeypatch.setattr(
+        supervise,
+        "server_command",
+        lambda _: [sys.executable, "-c", "print('actual startup failure',flush=True); raise SystemExit(1)"],
+    )
+    monkeypatch.setattr(supervise, "healthy", lambda _: False)
+    handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        with pytest.raises(RuntimeError, match="startup"):
+            supervise.main()
+    finally:
+        for sig, handler in handlers.items():
+            signal.signal(sig, handler)
+    assert "actual startup failure" in capsys.readouterr().err
+
+
+def test_server_log_tail_is_bounded(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    path = tmp_path / "server.log"
+    path.write_text("earliest line\n" + "x\n" * 40000 + "last error\n")
+    supervise.show_server_error(path)
+    output = capsys.readouterr().err
+    assert "last error" in output and "earliest line" not in output
+    assert len(output) < 1000

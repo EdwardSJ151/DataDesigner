@@ -27,9 +27,10 @@ fi
 # Check the allocated GPU and image before downloading data or installing anything.
 "$server_python" - <<'PY'
 from importlib.metadata import version
+from jobs.agro_synth.sauron.runtime import VLLM_VERSION
 import torch
-if version('vllm') != '0.30.0':
-    raise SystemExit('This launcher requires the pinned vLLM 0.30.0 image.')
+if version('vllm') != VLLM_VERSION:
+    raise SystemExit(f'This launcher requires the pinned vLLM {VLLM_VERSION} image.')
 if torch.cuda.device_count() != 1 or 'B200' not in torch.cuda.get_device_name(0):
     raise SystemExit('Expected one scheduler-allocated B200; check placement/visibility.')
 print('Allocated GPU:', torch.cuda.get_device_name(0), flush=True)

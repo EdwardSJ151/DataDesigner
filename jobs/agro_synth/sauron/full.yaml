@@ -1,5 +1,5 @@
 name: agro-v2-b200
-image: vllm/vllm-openai:v0.30.0
+image: vllm/vllm-openai:v0.34.0
 gpus: 1
 vram: 179
 memory: 300g

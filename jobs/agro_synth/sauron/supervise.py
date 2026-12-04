@@ -14,9 +14,11 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
+from jobs.agro_synth.sauron.runtime import IMAGE, VLLM_VERSION
+
 MODEL = "Inferact/Qwen3.8-Flash-Next-NVFP4"
 REVISION = "103a7608316173ca6edd49929544244de7ffda70"
-SERVED_MODEL = f"agro-qwen38-nvfp4-{REVISION[:12]}"
+SERVED_MODEL = f"agro-qwen38-nvfp4-v{VLLM_VERSION.replace('.', '')}-{REVISION[:12]}"
 API_BASE = "http://127.0.0.1:8000/v1"
 
 
@@ -45,6 +47,8 @@ def server_command(executable: str) -> list[str]:
         "--max-num-seqs",
         "32",
         "--enable-prefix-caching",
+        "--dtype",
+        "bfloat16",
         "--kv-cache-dtype",
         "fp8",
         "--attention-config.indexer_kv_dtype",
@@ -146,6 +150,18 @@ def terminate(process: subprocess.Popen | None, *, grace_seconds: float = 30) ->
     process.wait()
 
 
+def show_server_error(path: Path) -> None:
+    """Expose the underlying server error in Sauron logs without reading an entire large log."""
+    try:
+        with path.open("rb") as stream:
+            stream.seek(max(path.stat().st_size - 65536, 0))
+            tail = stream.read().decode("utf-8", errors="replace").splitlines()[-100:]
+        print(f"Last vLLM output ({path}):", file=sys.stderr, flush=True)
+        print("\n".join(tail) or "(server produced no output)", file=sys.stderr, flush=True)
+    except OSError as exc:
+        print(f"Could not read vLLM log {path}: {exc}", file=sys.stderr, flush=True)
+
+
 def main() -> int:
     """Run the local API and DD client within one bounded Sauron allocation."""
     started = float(os.environ.get("AGRO_JOB_STARTED_AT", time.time()))
@@ -167,7 +183,7 @@ def main() -> int:
             {
                 "server_command": server_args,
                 "client_command": client_args,
-                "image": "vllm/vllm-openai:v0.30.0",
+                "image": IMAGE,
                 "model_revision": REVISION,
             },
             indent=2,
@@ -195,6 +211,10 @@ def main() -> int:
             if result in (124, 143):
                 print("Stopping; resubmit the same YAML to resume durable job checkpoints.", flush=True)
             return result
+        except Exception:
+            server_log.flush()
+            show_server_error(Path(server_log.name))
+            raise
         finally:
             terminate(client)
             terminate(server)
