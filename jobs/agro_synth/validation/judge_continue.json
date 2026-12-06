@@ -1,0 +1,45 @@
+{
+  "scope": "Judge-only continuation of the existing saved generation run",
+  "generation_implementation_fingerprint": "23a99c8f65dc67240f659ffa96e8482f983de413b9baf47252762e0fa3cf49a4",
+  "generation_binding": "Original root job implementation/settings/model identity unchanged; validated by original Job constructor",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "agro_judge",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "max_invalid_attempts_per_sample": 10,
+  "checks": {
+    "tests": "51 passed",
+    "preservation": "Fixture raw JSONL, generation checkpoints, original cache responses, binding, selection and pre-existing valid judge score retained byte-for-byte",
+    "cache_recovery": "Existing malformed judge response preserved and bypassed with a new output-format request key",
+    "bounded_retries": "Ten malformed responses maximum per sample across restarts; invalid replies are not converted into low scores",
+    "native_client": "Actual DataDesigner HTTP payload carries the JSON schema and thinking disabled",
+    "vllm": "v0.34.0 ChatCompletionRequest validates the payload; XGrammar accepts the schema",
+    "real_model_inference": "Not run locally for this change"
+  }
+}

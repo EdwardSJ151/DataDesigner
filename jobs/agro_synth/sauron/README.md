@@ -66,6 +66,13 @@ local checks cannot establish these. The runtime recipe requires vLLM >=0.30.0:
 with bounded cleanup. Job checkpoints and cached responses survive interruption; an
 in-flight request may need repeating. No ephemeral/preemptible allocation is requested.
 
+To continue after the generation/raw-upload stage when a judge returned invalid JSON,
+submit `sauron submit -f jobs/agro_synth/sauron/judge.yaml`. It preserves saved scores and
+the original generation binding, enforces the score/reason JSON schema for new judgments,
+and allows up to ten formatting attempts per sample. Invalid replies remain in `requests/`;
+`judge_retries/` records their reasons and request IDs. It makes no generation calls.
+The effective judge output-format policy is recorded locally and in the filtered report.
+
 Local verification (no inference or uploads):
 
 ```bash

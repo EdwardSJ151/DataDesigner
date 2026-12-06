@@ -1,0 +1,12 @@
+name: agro-v2-b200-judge
+image: vllm/vllm-openai:v0.34.0
+gpus: 1
+vram: 179
+memory: 300g
+max_time: 48h
+workspace: DataDesigner
+script: launch.sh
+env:
+  AGRO_STAGE: "judge"
+  AGRO_NO_PUBLISH: "0"
+  AGRO_RUN_SECONDS: "171600"

@@ -81,6 +81,12 @@ def client_command(pilot: int, no_publish: bool) -> list[str]:
         "--output",
         "runs/agro-b200-v2",
     ]
+    stage = os.environ.get("AGRO_STAGE", "all")
+    if stage == "judge":
+        command[2:4] = ["jobs.agro_synth.sauron.judge_continue"]
+        pilot = 0
+    elif stage != "all":
+        raise ValueError(f"Unknown AGRO_STAGE: {stage}")
     if pilot:
         command.extend(["--pilot-per-type", str(pilot)])
     if no_publish:

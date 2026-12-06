@@ -51,7 +51,7 @@ def test_server_and_client_context_and_model_match() -> None:
 def test_sauron_yaml_uses_supported_fields_and_bounded_allocations() -> None:
     root = Path(__file__).parents[1]
     allowed = {"name", "image", "gpus", "vram", "memory", "max_time", "workspace", "script", "env"}
-    for name, limit in (("pilot", "2h"), ("full", "48h")):
+    for name, limit in (("pilot", "2h"), ("full", "48h"), ("judge", "48h")):
         yaml_path = root / "sauron" / f"{name}.yaml"
         job = yaml.safe_load(yaml_path.read_text())
         assert set(job) <= allowed
@@ -61,6 +61,14 @@ def test_sauron_yaml_uses_supported_fields_and_bounded_allocations() -> None:
         # Sauron resolves the script relative to the submitted YAML, not the workspace.
         assert (yaml_path.parent / job["script"]).is_file()
         assert int(job["env"]["AGRO_RUN_SECONDS"]) < int(limit[:-1]) * 3600
+
+
+def test_judge_launcher_selects_only_continuation(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AGRO_STAGE", "judge")
+    command = supervise.client_command(3, False)
+    assert command[2] == "jobs.agro_synth.sauron.judge_continue"
+    assert "run" not in command and "--pilot-per-type" not in command
+    assert command[command.index("--output") + 1] == "runs/agro-b200-v2"
 
 
 def test_startup_and_runtime_fail_on_server_exit(monkeypatch: pytest.MonkeyPatch) -> None:
