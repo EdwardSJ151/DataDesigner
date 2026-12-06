@@ -66,12 +66,19 @@ local checks cannot establish these. The runtime recipe requires vLLM >=0.30.0:
 with bounded cleanup. Job checkpoints and cached responses survive interruption; an
 in-flight request may need repeating. No ephemeral/preemptible allocation is requested.
 
-To continue after the generation/raw-upload stage when a judge returned invalid JSON,
-submit `sauron submit -f jobs/agro_synth/sauron/judge.yaml`. It preserves saved scores and
-the original generation binding, enforces the score/reason JSON schema for new judgments,
-and allows up to ten formatting attempts per sample. Invalid replies remain in `requests/`;
-`judge_retries/` records their reasons and request IDs. It makes no generation calls.
-The effective judge output-format policy is recorded locally and in the filtered report.
+To continue judging, submit `sauron submit -f jobs/agro_synth/sauron/judge.yaml`.
+The judge writes a brief `reason` first and its final `score` last. It evaluates only the
+conversation messages, treating source quotations/annotations as reference material.
+The rubric distinguishes source ambiguity from an actual answer error and does not penalize
+irrelevant omissions. The judge uses the model card's non-thinking sampling profile and a
+2,048-token output allowance. Thinking stays disabled.
+
+Corrected judgments are saved under `judges/reason_first_v1/`; old judgments, conversations
+and cached responses remain untouched. All samples are judged under the corrected policy
+for a consistent filtered set. Retries are saved under `judge_retries/reason_first_v1/`.
+The job first checks the output format, then replays a previously exhausted case and prints
+its reason and score before the main queue. No conversation-generation calls are made.
+The effective judge policy is recorded locally and in the filtered report.
 
 Local verification (no inference or uploads):
 

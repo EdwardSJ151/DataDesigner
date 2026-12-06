@@ -69,6 +69,11 @@ def test_judge_launcher_selects_only_continuation(monkeypatch: pytest.MonkeyPatc
     assert command[2] == "jobs.agro_synth.sauron.judge_continue"
     assert "run" not in command and "--pilot-per-type" not in command
     assert command[command.index("--output") + 1] == "runs/agro-b200-v2"
+    server = supervise.server_command("/image/bin/vllm")
+    assert "--reasoning-parser" not in server
+    assert "--tool-call-parser" not in server
+    assert "--enable-auto-tool-choice" not in server
+    assert json.loads(server[server.index("--default-chat-template-kwargs") + 1]) == {"enable_thinking": False}
 
 
 def test_startup_and_runtime_fail_on_server_exit(monkeypatch: pytest.MonkeyPatch) -> None:

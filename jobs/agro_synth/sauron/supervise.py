@@ -24,7 +24,7 @@ API_BASE = "http://127.0.0.1:8000/v1"
 
 def server_command(executable: str) -> list[str]:
     """Keep the model, tokenizer and served identity pinned across resumed jobs."""
-    return [
+    command = [
         executable,
         "serve",
         MODEL,
@@ -57,12 +57,21 @@ def server_command(executable: str) -> list[str]:
         '{"cpu_offload":true}',
         "--speculative-config",
         '{"method":"mtp","num_speculative_tokens":3}',
-        "--enable-auto-tool-choice",
-        "--tool-call-parser",
-        "qwen3_coder",
-        "--reasoning-parser",
-        "qwen3",
     ]
+    if os.environ.get("AGRO_STAGE", "all") == "judge":
+        command.extend(
+            [
+                "--default-chat-template-kwargs",
+                '{"enable_thinking":false}',
+                "--structured-outputs-config",
+                '{"backend":"xgrammar","disable_any_whitespace":true}',
+            ]
+        )
+    else:
+        command.extend(
+            ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder", "--reasoning-parser", "qwen3"]
+        )
+    return command
 
 
 def client_command(pilot: int, no_publish: bool) -> list[str]:
