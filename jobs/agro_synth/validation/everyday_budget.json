@@ -1,0 +1,1 @@
+{"assistant_calls_maximum":4380,"blueprint_calls_maximum":438,"groups":126,"judge_calls_maximum":438,"note":"Topic caps, not quotas; native format corrections and transport retries are additional.","planned_conversations_maximum":438,"probe_calls_maximum":126,"total_calls_maximum":9762,"user_calls_maximum":4380}

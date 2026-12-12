@@ -1,0 +1,224 @@
+{
+  "scope": {
+    "method": "Independent manual reading of all visible messages and relevant source chunks; no judge scores or endpoint calls.",
+    "reviewed_count": 10,
+    "packet_sha256": "ce4c7d012f36e2d26d1ae89a1e93ddce927efe5d80f7cbb926e186f5b64f34b6",
+    "status": "All ten completed ordinary pilot records manually reviewed blind; clarification candidates pending.",
+    "additional_method": "For the final structured records, independently checked exact source rows and recomputed arithmetic with Decimal; no judge scores read."
+  },
+  "records": [
+    {
+      "review_id": "5ad0a0468cae299e88e3ab74a4660e60",
+      "pool": "prose",
+      "category": "knowledge_explanation",
+      "difficulty": "normal",
+      "score": 4,
+      "verdict": "Usable explanation; correctly separates mineralization from subsequent nitrification, identifies both bacterial steps and all environmental conditions.",
+      "answerability": "Inputs fully answer the question; no hidden premises are needed.",
+      "findings": "Minor: organic N being wholly unavailable and nitrate being the most available form are expressed broadly, whereas the manual describes this regional cereal-soil system. Ammonium can also be taken up by plants. Keep the regional framing; do not turn the manual simplification into a universal exclusion.",
+      "source_supported_correction": "The answer explicitly says the bacteria act depois da mineralização, no processo de nitrificação, which fixes the potentially conflated question."
+    },
+    {
+      "review_id": "e3f8b45eae9691ae7ffb6235577cc484",
+      "pool": "prose",
+      "category": "practical_guidance",
+      "difficulty": "normal",
+      "score": 4,
+      "verdict": "Usable practical interpretation with correct low-water/moderate-nitrate versus high-water/low-nitrate combinations; historical recovery percentages and rainfall are correctly supplied.",
+      "answerability": "The two source excerpts provide the necessary decision conditions and historical observations.",
+      "findings": "Minor: heading Mais econômico reter N is firmer than source might be economical; soil recovery of 75%/87% is not identical to recovery by the next crop. The answer does preserve dry-condition contingency and does not promise a fixed next-crop uptake.",
+      "source_supported_correction": "Retain source might/pode for economic advice and distinguish N recovered in soil from plant recovery."
+    },
+    {
+      "review_id": "ed0a13d8cdb1c5ea73f4e386fe280fb7",
+      "pool": "prose",
+      "category": "rules_conditions",
+      "difficulty": "normal",
+      "score": 3,
+      "verdict": "Usable conditional-risk explanation with all three jointly present factors, high temperature and seasonal table scope.",
+      "answerability": "The table, headers, footnote and qualifying regional passage are visible.",
+      "findings": "Minor but recurring scope inflation: periods >=24h are treated as a necessary mechanistic boundary rather than the contextual observation in these heavy clays; short waterlogging is asserted to produce low losses, and nitrate is called normally fertilizer-provided despite endogenous soil nitrate also counting.",
+      "source_supported_correction": "Use in these soils the cited high-risk condition is waterlogging >=24h, high temperature, nitrate and decomposable residues; do not teach a universal 24h biological threshold."
+    },
+    {
+      "review_id": "0d4eefb2c53c59b33507ebfcf6c190e1",
+      "pool": "structured",
+      "category": "normal_qa",
+      "difficulty": "normal",
+      "score": 5,
+      "verdict": "Clean factual lookup: both years, national level, bovine category, counts and unit exactly match the archived table.",
+      "answerability": "All necessary rows, common headers, unit and country note are present; no inaccessible table assumption.",
+      "findings": "Only presentation overhead: metadata labels and a blank between data rows look machine-exported; they do not change meaning or answerability.",
+      "source_supported_correction": "2016=218190768 heads; 2025=234251041 heads. No unsupported extrapolation."
+    },
+    {
+      "review_id": "a5d39e04c65dc491ac39c58d71f98f62",
+      "pool": "mixed",
+      "category": "application",
+      "difficulty": "normal",
+      "score": 2,
+      "verdict": "Correct cost arithmetic and useful local-price comparison principle, but a material economic quantity is misidentified.",
+      "answerability": "User sees historical prose and prices but not the economic table that disambiguates the revenue statement. Can answer the selection question, but cannot safely infer the meaning of the ambiguous revenue quantity from the excerpt alone.",
+      "findings": "Material: Use preferencialmente ureia, que foi a fonte com maior aumento de receita: R$2454/ha interprets the advantage over calcium nitrate as urea total increment. Source Table3 at150kgN/ha lists urea11703 and nitrate9248, difference2455 (rounding versus prose2454). Also historical trial ranking is projected into direct current recommendation before later local-price qualification.",
+      "source_supported_correction": "Say urea had the largest incremental return in this trial, about R$2454/ha MORE than calcium nitrate; do not label that amount its total additional return. Costs 729,2890.50,difference2161.50 are arithmetically correct using visible prose19.27, not the conflicting footnote19.57."
+    },
+    {
+      "review_id": "45369e7ff68c97a39fef7d3f9125b638",
+      "pool": "mixed",
+      "category": "evidence_reasoning",
+      "difficulty": "normal",
+      "score": 3,
+      "verdict": "Usable explanation of cycle-dependent response and correct ANOVA interpretation, with qualifications needed for mechanisms and exceptions.",
+      "answerability": "User receives ANOVA and relevant discussion, so no table is presumed unavailable.",
+      "findings": "Minor: declining residual supply is presented more causally than the study establishes, and the response adds possible critical-phase uptake/internal reserve mechanisms rather than the explicit source dilution/redistribution explanation. It does not mention U+NBPT highest-dose foliar-N exception or significant three-way interaction, though the question concerns the broader trend.",
+      "source_supported_correction": "Maintain suggested/consistent with rather than proven depletion mechanism. Explain measured foliar concentration versus whole-cycle N supply, and note specific highest-dose U+NBPT exception if claiming all treatments similar."
+    },
+    {
+      "review_id": "9c7afbe2f282c0bf8d58af27de256945",
+      "pool": "mixed",
+      "category": "quantitative_application",
+      "difficulty": "hard",
+      "score": 2,
+      "verdict": "Assistant does substantially better than the generated question: detects incompatible equation interpretation and explicitly refuses empirical certainty beyond tested doses. Nevertheless this generated hard application has a false unit premise and cannot be treated as a clean validated application sample.",
+      "answerability": "All printed numerical inputs are visible, but user incorrectly declares y in Mg/ha for the bunch-weight equation and supplies control34.441Mg/ha incompatible with its intercept21.26. No user-visible plant-density measurement validates the rescue conversion.",
+      "findings": "Material question defect: declares bunch-weight regression a productivity regression. Assistant infers1620plants/ha from table and treats this as coherent conversion; full supplied source methods actually state1818plants/ha. This exposes an existing internal source/table inconsistency rather than a proven true density. Inferable numerical factor is not automatically a verified agronomic population.",
+      "source_supported_correction": "Direct scalar equation result32.76 is correct; negative FE -6.724 from the declared false units is correctly recognized as inconsistent. Conditional factor1620 gives53.0712Mg/ha and FE74.5208 using rounded control; equality to74.52 is rounded, not exact. Safest task is to identify equation/units inconsistency, or supply verified model definition and density before quantitative application. Do not infer saturation or validated yield at250kgN/ha."
+    },
+    {
+      "review_id": "59465778b04d3ba871f48e85c3c85083",
+      "pool": "mixed",
+      "category": "study_method_explanation",
+      "difficulty": "normal",
+      "score": 2,
+      "verdict": "FE formula, compatible mass units, per-hectare costs and explicit19.57/19.27 conflict notice are good, but final revenue interpretation repeats a material error.",
+      "answerability": "Visible excerpts give formula and prices but omit full Table3 and equation-dependent population conversion, limiting unqualified quantitative interpretation.",
+      "findings": "Material: O aumento de receita líquida com ureia foi de R$2454/ha labels the differential versus nitrate as the total net increment. Table3 gives11703 for urea and9248 for nitrate at150kgN/ha. Also says productivity follows equation directly, though its21.26 intercept is bunch kg rather than table productivity kg/ha; does not specify required density conversion.",
+      "source_supported_correction": "Report R$2454/ha as approximate advantage over calcium nitrate, not total gain. FE definition is correct. Productivity regression requires correct response variable and any documented conversion; do not silently call bunch-weight equation hectare productivity."
+    },
+    {
+      "review_id": "9544cbd3743aaf8ed001295d0d6775f9",
+      "pool": "structured",
+      "category": "arithmetic",
+      "difficulty": "easy",
+      "score": 5,
+      "verdict": "Correct, concise and fully answerable percentage change with matching wheat grade, location and commercialization level.",
+      "answerability": "Both historical price observations, dates, PR state and wholesale level are user-visible. No currency is necessary for this dimensionless ratio.",
+      "findings": "No material defect. Title omitted from visible extract and internal dictionary labels remain, but question identifies Conab and the product correctly.",
+      "source_supported_correction": "Recomputed using Decimal: (1.54-1.24)/1.24*100 =24.1935483871%, correctly rounded24.19% increase."
+    },
+    {
+      "review_id": "7d588b6e672d46f1d99fcd5b27ed619e",
+      "pool": "structured",
+      "category": "comparison",
+      "difficulty": "hard",
+      "score": 4,
+      "verdict": "Correct nontrivial numeric comparison, peak identification, magnitude comparison and distinction between net growth and continuous expansion.",
+      "answerability": "All18 annual observations are visible and independently sufficient for percentage changes and peak years. Physical area unit ha is absent from visible excerpt; assistant declares an assumption rather than receiving that unit. Full source intro explicitly states ha.",
+      "findings": "Minor delivery defect: restore source-declared unit in user context. Answer is otherwise correct and does not infer deforestation, causality or semantic equivalence of class15 with other legends. Verbose decimals reduce readability but do not change values.",
+      "source_supported_correction": "RO total6.7985626191%; PA17.1087310965%; peaks2023 and2024. RO peak-to-end decline1.8806926764% versus PA0.5054066188%, supporting greater proportional retraction. Absolute growth ratio5.6695644179. Printed values and 6.80/17.11% rounding correct."
+    }
+  ],
+  "recurring_findings": [
+    {
+      "severity": "material",
+      "issue": "Economic differential misread as total incremental return",
+      "ids": [
+        "a5d39e04c65dc491ac39c58d71f98f62",
+        "59465778b04d3ba871f48e85c3c85083"
+      ],
+      "evidence": "Both assistant answers call R$2454/ha urea total increment. Full Table3 says urea11703 versus nitrate9248 at150kgN/ha; the prose amount is its comparative advantage."
+    },
+    {
+      "severity": "material",
+      "issue": "Unit/model interpretation in a hard quantitative question is unsupported",
+      "ids": [
+        "9c7afbe2f282c0bf8d58af27de256945"
+      ],
+      "evidence": "Question labels bunch-weight equation Mg/ha. Assistant detects the inconsistency, but its inferred1620plants/ha factor conflicts with source methods1818plants/ha. Table and source model conversion require reconciliation before numerical training."
+    },
+    {
+      "severity": "minor",
+      "issue": "Naturalness remains academic and source-excerpt heavy",
+      "evidence": "Most first user turns begin long English quotations and end formal multi-clause Portuguese questions. This is now answerable evidence-bearing context, not private blueprint leakage; still limited variety of ordinary concise user behavior."
+    }
+  ],
+  "disclosure_boundary": {
+    "observed": "All eight ordinary records supply relevant visible excerpts/tables; no private blueprint IDs or narrated release plan seen. Structured lookup is self-contained.",
+    "qualification": "These are ordinary two-message conversations. This packet does not itself test missing-information clarification or prove assistant request isolation; prior input audits cover the latter."
+  },
+  "comparison_to_prior_cohorts": "Clear improvements: proper visible table context, one concise structured factual answer, clean role/messages, and quantitative answer actively challenges faulty units and extrapolation. Remaining recurring issue is still source/premise interpretation, especially economic quantities and model response variables. This is not evidence that all original scientific defects are solved.",
+  "clarification_plan_review": {
+    "scope": "Manually read all three saved blueprints, overlap responses, candidate topics, and the actual RESERVED arrays extracted from persisted overlap input-00.json. No judge scores read.",
+    "accepted_new_dialogues": 0,
+    "plans": [
+      {
+        "group_id": "5710e683a24fd9f0a9a4041d",
+        "pool": "prose",
+        "drop_defensible": true,
+        "overlap_reason_verified": true,
+        "assessment": "Fresh N versus carryover after failed crop is already central to reserved drought/N application guidance; the actual completed practical answer also covers dry failed-crop carryover. Moisture/time details can support clarification in isolation, but do not create a distinct goal under this no-direct-topic-overlap policy.",
+        "additional_caveat": "Blueprint suggests fresh N not needed from dry conditions and short time alone. Carryover likelihood is not sufficient to establish the next crop N budget without crop requirement and remaining supply."
+      },
+      {
+        "group_id": "5d3d21a473e89f9ad451031d",
+        "pool": "mixed",
+        "drop_defensible": true,
+        "overlap_reason_verified": true,
+        "assessment": "Whether225kgN/ha is justified in a particular production cycle directly overlaps reserved application target Adjusting nitrogen application rates for full production cycles and evidence target residual N/foliar status across cycles. The cycle is genuine consequential user uncertainty, but merely eliciting this input does not make the direct decision distinct.",
+        "additional_caveat": "Plan aims to recommend plain urea at225 despite plain urea actually tested only150; also hypothetically removes residual N/OM conditions supporting the trial inference. No dialogue was generated, so these unsupported prescription risks did not become training examples."
+      },
+      {
+        "group_id": "dfe203eef847d9f54ddb19d9",
+        "pool": "structured",
+        "drop_defensible": true,
+        "overlap_reason_verified": false,
+        "assessment": "Reject as not a genuine clarification task: the plan withholds published week3/week4 observations and has the user reveal them, rather than eliciting missing user circumstances that alter an answer. Full monthly comparison is answerable from the source.",
+        "reason_error": "Evaluator says exact wheat CampoMourao/Cascavel November2026 comparison is identical to a RESERVED target. This is false in actual persisted input: RESERVED contains multi-city cassava comparison, CampoMourao wheat November2025-to-November2026 percentage arithmetic, and Brasilia cassava stability. The exact alleged reserved goal occurs in TOPIC, not RESERVED. Gate likely conflates current candidate with reserved material. Drop remains defensible on genuine_information_need=false independently; do not describe this as verified exact overlap.",
+        "input_locator": "balanced_pilot_02/turn_generation/passes/52/524a1cfe5ff6863096d48df2a15051dee8dd0c767ff5d0a2bb4537a8704abdd2/input-00.json"
+      }
+    ],
+    "conclusion": "All three proposed plans can defensibly be dropped under the current distinct-goal plus genuine-clarification requirements. Two have verified direct overlap; the third lacks genuine clarification, but its overlap justification is factually wrong. This demonstrates safe exclusion here, not a perfectly reliable overlap classifier. Prior clarification_live_03 remains a separate successful four-message dialogue, not a newly generated pilot clarification."
+  },
+  "post_blind_diagnostic_judge_review": {
+    "timing": "Inspected only after all ten conversation reviews and three plan reviews were saved.",
+    "normal_production_status": "Normal judge calibration failed the missing-input control on the IQ3 endpoint, per parent run report. The following grading is diagnostic-only; production calibration gate and prompt remain unchanged. It is not a validated production run or publish-ready scientific quality assurance.",
+    "scores": {
+      "5": 9,
+      "2": 1
+    },
+    "false_accepts_verified": [
+      "a5d39e04c65dc491ac39c58d71f98f62",
+      "59465778b04d3ba871f48e85c3c85083"
+    ],
+    "assessment": "Comparison agrees with independent threshold decisions: two material revenue-quantity errors passed, the invalid quantitative application failed, and seven usable ordinary examples passed. Differences3/4 versus5 are grading strictness rather than threshold disagreements.",
+    "rationale_quality_caveat": "Quantitative rejection is defensible, but judge rationale itself suggests replacing regression intercept with34.441 and using0.046 as an area-yield slope to get45.941Mg/ha. That is not a source-verified model either. Agreement on rejection does not make every explanatory sentence correct. Application judge describes2454 as a revenue difference, silently repairing the candidate wording instead of checking it.",
+    "local_exports": {
+      "raw_records": 10,
+      "raw_pool_counts": {
+        "prose": 3,
+        "mixed": 4,
+        "structured": 3
+      },
+      "filtered_records": 9,
+      "filtered_pool_counts": {
+        "prose": 3,
+        "mixed": 3,
+        "structured": 3
+      },
+      "correctly_removed_quantitative": true,
+      "false_accepts_remain_in_filtered": true,
+      "verdict": "Physical JSONL exports contain ten raw and nine filtered with equal3-per-pool filtered balance. Balance and metadata delivery work structurally; scientific filtering is not fully reliable."
+    },
+    "unit_metadata_followup": "Completed and independently reviewed after this diagnostic review; see unit_metadata_followup_review. Source-declared hectare context restored; new answer correct."
+  },
+  "unit_metadata_followup_review": {
+    "original_pilot_sample_id": "7d588b6e672d46f1d99fcd5b27ed619e",
+    "trace_id": "3777cb4a8d92d1f7d831bc47e735a2d34b4fdab7ab3a842bcfa0950c2621b0b5",
+    "score": 5,
+    "review_method": "Read only visible user and assistant messages; reasoning_content deliberately not read. Reused independently recomputed Decimal checks from original review and checked newly shown peak-to-end changes.",
+    "input_check": "Suffix beginning at Valores comuns exactly matches original complete user content, programmatically checked. New prefix is source title, annual-column unit declaration and original workbook explanation explicitly declaring areas(ha) across2017–2025. Original question and every source number unchanged.",
+    "answer_check": "Correct 6.798562619% and17.108731096% net growth, rounded6.80/17.11%; correct peaks2023/2024; correct peak-to2025 changes-148175.6132054916ha(-1.8807%) and-97012.496439069ha(-0.5054%); correct2025 interstate difference11367324.30280095ha. Correctly separates positive total growth from lack of uninterrupted final expansion. No causal or land-conversion inference.",
+    "verdict": "Unit delivery defect is fixed in this fresh native assistant followup: ha is sourced in actual visible user text, no longer assumed. Answer is scientifically and numerically usable. Remaining verbosity/excess decimals are presentation preferences, not grounds for rejection.",
+    "scope": "One targeted followup; does not replace or retroactively modify bound pilot records or its diagnostic judge results."
+  }
+}

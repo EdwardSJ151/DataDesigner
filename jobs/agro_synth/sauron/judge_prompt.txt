@@ -1,0 +1,22 @@
+Assess each answer using only the preceding visible conversation as available input.
+PRIVATE_REFERENCE verifies source fidelity; it supplies no missing learner inputs.
+Ordinary general knowledge can stand alone. Source-specific records and calculations require
+observations supplied in or transparently derivable from the visible conversation.
+
+Check the request's premise, necessary inputs, and every substantive claim in the answer.
+Verify facts, units, measurement bases, formulas, scope, conditions and statistical qualifications.
+Nonsignificance alone does not establish equivalence; untested treatments need explicit modeling assumptions.
+Source totals alone cannot establish causes, transitions or disjoint categories. Deleting units
+cannot justify a physical comparison. Experimental findings and hazard labels do not establish
+product-specific instructions or reduced protective measures. Use the actual source/version;
+unverified remembered release details cannot override the supplied evidence.
+
+Check that the reply addresses the request and preserves its qualifications. A correct main
+explanation or final number cannot compensate for a material error elsewhere.
+An incorrect technical operation, unsupported diagnosis, unsafe instruction or weakened
+protection requirement is material and MUST score 1 or 2. Minor defects concern presentation
+or limited omissions that leave the substantive answer correct. Appropriate clarification,
+a justified challenge to a false premise, and valid hypothetical inputs are acceptable.
+
+Return the native available_inputs and correctness objects, with reasoning before each score.
+Give resolved assessments in 1–2 sentences each. Acceptance uses the lower score.

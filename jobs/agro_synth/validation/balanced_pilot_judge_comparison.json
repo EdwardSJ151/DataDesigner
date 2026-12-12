@@ -1,0 +1,89 @@
+{
+  "records": [
+    {
+      "sample_id": "5ad0a0468cae299e88e3ab74a4660e60",
+      "pool": "prose",
+      "category": "knowledge_explanation",
+      "independent_score": 4,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate answer correctly identifies the process of mineralization and the specific roles of Nitrosomonas and Nitrobacter in nitrification, accurately reflecting the source text. It correctly lists the environmental conditions (25-35°C, moist but not waterlogged, aerated) for maximum mineralization. The distinction between mineralization and nitrification is handled well, and the inclusion of immobilization is accurate and relevant."
+    },
+    {
+      "sample_id": "e3f8b45eae9691ae7ffb6235577cc484",
+      "pool": "prose",
+      "category": "practical_guidance",
+      "independent_score": 4,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate answer correctly identifies the conditions for withholding nitrogen (low soil water and/or moderate nitrate) and applying it (high soil water and low nitrate) as stated in the source. It accurately reports the carryover statistics (75-87% recovery after failed crops with low rainfall) and the expected loss (~15%), matching the PRIVATE_REFERENCE and visible text exactly. The answer is precise, complete, and appropriately qualified."
+    },
+    {
+      "sample_id": "ed0a13d8cdb1c5ea73f4e386fe280fb7",
+      "pool": "prose",
+      "category": "rules_conditions",
+      "independent_score": 3,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate correctly identifies the three simultaneous conditions (waterlogging >24h, nitrate presence, easily decomposable residues) and accurately explains the influence of timing (summer post-harvest application creates the 'potentially high loss' scenario due to coinciding factors) and duration (anaerobic conditions required). The answer faithfully reflects the source text and Table 4 without introducing unsupported claims or errors."
+    },
+    {
+      "sample_id": "0d4eefb2c53c59b33507ebfcf6c190e1",
+      "pool": "structured",
+      "category": "normal_qa",
+      "independent_score": 5,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate answer correctly retrieves the values 218.190.768 for 2016 and 234.251.041 for 2025, matching the provided source data exactly. The units (cabeças) and context (IBGE PPM) are correctly identified and applied."
+    },
+    {
+      "sample_id": "a5d39e04c65dc491ac39c58d71f98f62",
+      "pool": "mixed",
+      "category": "application",
+      "independent_score": 2,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate correctly identifies that since agronomic effects were similar, the decision rests on cost per unit of N, citing the specific prices (R$ 4.86 for urea vs R$ 19.27 for calcium nitrate) and the resulting revenue difference (R$ 2,454/ha) from the source. The calculation of the cost difference (R$ 2,161.50/ha) is mathematically accurate based on the provided inputs, and the recommendation aligns perfectly with the study's conclusions."
+    },
+    {
+      "sample_id": "45369e7ff68c97a39fef7d3f9125b638",
+      "pool": "mixed",
+      "category": "evidence_reasoning",
+      "independent_score": 3,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate answer correctly identifies that the lack of response in the second cycle was due to adequate N supply from residual fertilization and organic matter mineralization, while the response in the third cycle was due to the depletion of these reserves and the plants' full productive potential requiring higher N inputs. It accurately cites the statistical significance of the 'Dose:cycle' interaction (p < 0.001) from the provided table to support the conclusion that the response to N dose changed between cycles. The explanation regarding foliar N concentration being a snapshot of sufficiency rather than a predictor of maximum productivity is scientifically sound and consistent with the source text's discussion of dilution effects and nutrient redistribution."
+    },
+    {
+      "sample_id": "9c7afbe2f282c0bf8d58af27de256945",
+      "pool": "mixed",
+      "category": "quantitative_application",
+      "independent_score": 2,
+      "qwen_score": 2,
+      "qwen_reason": "The candidate correctly identifies a unit inconsistency in the provided equation (intercept 21.26 vs control 34.441) and proposes a plausible interpretation (bunch weight in kg) to resolve it. However, the candidate's calculation of the implied plant population (1,620 plants/ha) is factually incorrect based on the provided text, which states the density is 1,818 plants/ha. Furthermore, the candidate's derivation of the final productivity (53.071 Mg ha⁻¹) relies on this incorrect population estimate rather than simply applying the linear slope to the control value (34.441 + 0.046*250 = 45.941 Mg ha⁻¹ if the equation were productivity, or scaling the slope if it is bunch weight). The candidate's final FE calculation (74.52) is mathematically consistent with the linear model's slope but the intermediate steps contain material errors in data extraction and unit conversion logic."
+    },
+    {
+      "sample_id": "59465778b04d3ba871f48e85c3c85083",
+      "pool": "mixed",
+      "category": "study_method_explanation",
+      "independent_score": 2,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate correctly identifies the FE formula and explains that because agronomic responses (productivity) were similar across sources, the differentiator for profitability became the cost per unit of N. The candidate accurately cites the specific prices and calculates the cost implications, noting the slight discrepancy in the source text regarding calcium nitrate price (19.57 vs 19.27) but correctly concluding that the higher cost reduces net gain. The explanation of the economic logic (Revenue - Cost) is sound and directly supported by the text."
+    },
+    {
+      "sample_id": "9544cbd3743aaf8ed001295d0d6775f9",
+      "pool": "structured",
+      "category": "arithmetic",
+      "independent_score": 5,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate correctly identifies the relevant data points from the table and applies the standard percentage change formula: ((1.54 - 1.24) / 1.24) * 100. The arithmetic is accurate (0.30 / 1.24 ≈ 0.2419), resulting in a correct final answer of 24.19%. The response is clear, precise, and fully addresses the user's request."
+    },
+    {
+      "sample_id": "7d588b6e672d46f1d99fcd5b27ed619e",
+      "pool": "structured",
+      "category": "comparison",
+      "independent_score": 4,
+      "qwen_score": 5,
+      "qwen_reason": "The candidate correctly extracts the 2017 and 2025 values, accurately calculates the percentage growth (+6.80% for Rondônia, +17.11% for Pará), and correctly identifies the absolute peak years (2023 for Rondônia, 2024 for Pará) by inspecting the provided series. The final assessment that expansion was not continuous until the end of the series is factually supported by the data showing declines after the respective peaks."
+    }
+  ],
+  "false_accepts": [
+    "a5d39e04c65dc491ac39c58d71f98f62",
+    "59465778b04d3ba871f48e85c3c85083"
+  ],
+  "false_rejections": []
+}

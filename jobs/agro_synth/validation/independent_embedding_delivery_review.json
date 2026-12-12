@@ -1,0 +1,296 @@
+{
+  "scope": "Independent static review of embedding/delivery integration and all26 recorded nearest pairs, with existing real-vector worker and delivery audit artifacts inspected. No embedding/model/API calls or production edits. Future balanced-pilot conversations/judge scores not inspected.",
+  "embedding_findings": [
+    {
+      "finding": "Native integration is real",
+      "details": "EmbeddingColumnConfig and EmbeddingCellGenerator call ModelFacade using a local adapter. The worker loads the pinned Qwen0.6B revision. Tokenizer left padding and final-nonpadding-position pooling are consistent; vectors are normalized before and after weighted segment combination."
+    },
+    {
+      "finding": "Projection is request-only",
+      "details": "conversation_text uses saved user_questions matching the user-turn count and omits source attachments, answers and assistant reasoning. Global greedy selection is deterministic by sample_id and compares normalized cosine strictly>.96 against retained samples."
+    },
+    {
+      "finding": "Control removals appropriate, broader duplicate recall limited",
+      "details": "Both recorded threshold removals are justifiable near-copies. Genuine same-goal paraphrases at0.8737 and0.8881 remain. The validation demonstrates near-copy detection on this27-input set, not comprehensive semantic deduplication."
+    },
+    {
+      "finding": "Reference selection precedes quality judgment",
+      "details": "Lexical sample_id order chooses the representative, without considering answer quality. If representative later fails judging, another excluded near-copy is not automatically recovered. That is a coverage tradeoff of the agreed order, not evidence of incorrect cosine implementation."
+    },
+    {
+      "finding": "Context-sensitive distinctness can be excluded from projection",
+      "details": "If two requests have identical bare question text but materially different attached observations or scenario context, they receive identical projection text. This policy therefore removes repeated task wording even when underlying data differ. No false removal of that kind was observed among these two control decisions."
+    },
+    {
+      "finding": "Worker runtime boundaries",
+      "details": "device=auto chooses default CUDA if available, otherwise CPU. It does not choose the least-busy GPU or retry CPU after CUDA OOM. A single segment can be32768tokens despite batch_tokens8192, because that budget limits adding more segments to an initial batch. Real validation used CPU and inputs at most330tokens under request-only projection; CUDA and long-segment behavior were not demonstrated by that artifact."
+    }
+  ],
+  "operational_issue": {
+    "file": "DataDesigner/jobs/agro_synth/sauron/launch.sh",
+    "lines": "22,40",
+    "finding": "AGRO_EMBEDDING_PYTHON honors a custom override but preflight is executed with server_python and validates that interpreter. The default worker is checked, but a supplied custom worker interpreter is not independently preflighted before generation.",
+    "resolution": "Resolved after initial audit: independently reread launch.sh line42, which now runs the actual selected AGRO_EMBEDDING_PYTHON interpreter with embedding_worker --check before generation. Parent reports regression test and 361-suite pass; not independently rerun here.",
+    "status": "resolved"
+  },
+  "delivery_findings": [
+    {
+      "finding": "Attribution fields survive export",
+      "details": "fonte retains actual filename/document title/source URL/source_id; licenca preserves catalogue evidence/status. source_metadata and contributing_sources are real structured training columns. Contributing sources include related normative documents."
+    },
+    {
+      "finding": "Quote repair preserves source representation",
+      "details": "verified_fragments maps whitespace/HTML-equivalent accepted anchors back to original source spans, including exponent markup; reordered table rows export separately rather than as a fictional continuous quote."
+    },
+    {
+      "finding": "Audit checks structure, not scientific correctness or license permission",
+      "details": "validate_row verifies roles, trace indices, metadata equality, evidence presence and judge score agreement. Unknown rights status remains unknown. An empty assistant_reasoning array is not itself rejected, so the audit establishes correctness of present trace links, not guaranteed trace availability for every assistant."
+    },
+    {
+      "finding": "Raw/filter stage integration is correct",
+      "details": "deduplicate follows clarification and precedes raw export/judging. accepted() selects retained IDs without modifying original generation states. Judge-only reruns/resumes bound dedup decisions before judging. Balanced selection occurs within filtered(), before its export/publication."
+    }
+  ],
+  "history_reservation_fix": "Current runner adds pending topic to shared avoidance history for other samples, but filters its ownpending sample_id out before freezing its own generation history. This removes the observed self-avoidance failure without abandoning cross-sample reservations.",
+  "nearest_pair_reviews": [
+    {
+      "pair_index": 0,
+      "cosine_similarity": 0.9999999403953552,
+      "removed_by_threshold": true,
+      "sample_id": "fresh_batch_01:d297d99482f906d29101a9a3f6a54033",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Appropriate exact-copy removal."
+    },
+    {
+      "pair_index": 1,
+      "cosine_similarity": 0.9880458116531372,
+      "removed_by_threshold": true,
+      "sample_id": "diagnostic_question_paraphrase",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Appropriate near-copy removal; this control adds a short prefix rather than performing a broad semantic paraphrase."
+    },
+    {
+      "pair_index": 2,
+      "cosine_similarity": 0.888130247592926,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:d297d99482f906d29101a9a3f6a54033",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Retained by policy; a substantial same-goal paraphrase or closely overlapping request remains below the high cutoff."
+    },
+    {
+      "pair_index": 3,
+      "cosine_similarity": 0.8825147747993469,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:a5d39e04c65dc491ac39c58d71f98f62",
+      "retained_sample_id": "fresh_batch_02:a5d39e04c65dc491ac39c58d71f98f62",
+      "assessment": "Retained by policy; a substantial same-goal paraphrase or closely overlapping request remains below the high cutoff."
+    },
+    {
+      "pair_index": 4,
+      "cosine_similarity": 0.8737172484397888,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:59465778b04d3ba871f48e85c3c85083",
+      "retained_sample_id": "fresh_batch_01:59465778b04d3ba871f48e85c3c85083",
+      "assessment": "Retained by policy; a substantial same-goal paraphrase or closely overlapping request remains below the high cutoff."
+    },
+    {
+      "pair_index": 5,
+      "cosine_similarity": 0.8704615831375122,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_01:a5871c633f1725128712dea57ea7e94b",
+      "retained_sample_id": "fresh_batch_01:59465778b04d3ba871f48e85c3c85083",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 6,
+      "cosine_similarity": 0.8584623336791992,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:59465778b04d3ba871f48e85c3c85083",
+      "retained_sample_id": "fresh_batch_01:59465778b04d3ba871f48e85c3c85083",
+      "assessment": "Retained by policy; a substantial same-goal paraphrase or closely overlapping request remains below the high cutoff."
+    },
+    {
+      "pair_index": 7,
+      "cosine_similarity": 0.8543554544448853,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:95ae0673a90a8ab34a27437c3e9997f8",
+      "retained_sample_id": "fresh_batch_03:0835f16669b6c91d9fd10e4296f1cfe8",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 8,
+      "cosine_similarity": 0.8489506840705872,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:0835f16669b6c91d9fd10e4296f1cfe8",
+      "retained_sample_id": "fresh_batch_01:0835f16669b6c91d9fd10e4296f1cfe8",
+      "assessment": "Retained by policy; a substantial same-goal paraphrase or closely overlapping request remains below the high cutoff."
+    },
+    {
+      "pair_index": 9,
+      "cosine_similarity": 0.8207104206085205,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:a5871c633f1725128712dea57ea7e94b",
+      "retained_sample_id": "fresh_batch_01:a5871c633f1725128712dea57ea7e94b",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 10,
+      "cosine_similarity": 0.8023947477340698,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:aa72d36228ac07ee3c70632b2f888b99",
+      "retained_sample_id": "fresh_batch_02:9c7afbe2f282c0bf8d58af27de256945",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 11,
+      "cosine_similarity": 0.8003023862838745,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:0835f16669b6c91d9fd10e4296f1cfe8",
+      "retained_sample_id": "fresh_batch_01:0835f16669b6c91d9fd10e4296f1cfe8",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 12,
+      "cosine_similarity": 0.7984377145767212,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:45369e7ff68c97a39fef7d3f9125b638",
+      "retained_sample_id": "fresh_batch_02:45369e7ff68c97a39fef7d3f9125b638",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 13,
+      "cosine_similarity": 0.7907136678695679,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:8cbe60de543e6e7af1800dd39174386b",
+      "retained_sample_id": "fresh_batch_03:59465778b04d3ba871f48e85c3c85083",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 14,
+      "cosine_similarity": 0.7905500531196594,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:1dbd1ec526d50505719a8797c54f4409",
+      "retained_sample_id": "fresh_batch_02:1dbd1ec526d50505719a8797c54f4409",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 15,
+      "cosine_similarity": 0.7658393979072571,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:45369e7ff68c97a39fef7d3f9125b638",
+      "retained_sample_id": "fresh_batch_01:59465778b04d3ba871f48e85c3c85083",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 16,
+      "cosine_similarity": 0.761538028717041,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_03:9b65df3227dbad5609faaebdbb2627d8",
+      "retained_sample_id": "fresh_batch_02:9b65df3227dbad5609faaebdbb2627d8",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 17,
+      "cosine_similarity": 0.7360989451408386,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:d297d99482f906d29101a9a3f6a54033",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 18,
+      "cosine_similarity": 0.7059391736984253,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:a5d39e04c65dc491ac39c58d71f98f62",
+      "retained_sample_id": "fresh_batch_02:9c7afbe2f282c0bf8d58af27de256945",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 19,
+      "cosine_similarity": 0.6763115525245667,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:95ae0673a90a8ab34a27437c3e9997f8",
+      "retained_sample_id": "fresh_batch_01:0835f16669b6c91d9fd10e4296f1cfe8",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 20,
+      "cosine_similarity": 0.5962799787521362,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_01:0835f16669b6c91d9fd10e4296f1cfe8",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 21,
+      "cosine_similarity": 0.5767942667007446,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:9c7afbe2f282c0bf8d58af27de256945",
+      "retained_sample_id": "fresh_batch_01:a5871c633f1725128712dea57ea7e94b",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 22,
+      "cosine_similarity": 0.47749876976013184,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:1dbd1ec526d50505719a8797c54f4409",
+      "retained_sample_id": "fresh_batch_02:0835f16669b6c91d9fd10e4296f1cfe8",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 23,
+      "cosine_similarity": 0.32786357402801514,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_02:9b65df3227dbad5609faaebdbb2627d8",
+      "retained_sample_id": "fresh_batch_02:45369e7ff68c97a39fef7d3f9125b638",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 24,
+      "cosine_similarity": 0.2762349247932434,
+      "removed_by_threshold": false,
+      "sample_id": "fresh_batch_01:59465778b04d3ba871f48e85c3c85083",
+      "retained_sample_id": "diagnostic_exact_duplicate",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    },
+    {
+      "pair_index": 25,
+      "cosine_similarity": 0.2663385272026062,
+      "removed_by_threshold": false,
+      "sample_id": "diagnostic_exact_duplicate",
+      "retained_sample_id": "3ef6cce8f12146af62ea2432fc830f91",
+      "assessment": "Retained by policy; source/topic similarity alone does not establish the same requested decision, operation or explanation."
+    }
+  ],
+  "existing_real_vector_validation": {
+    "inputs": 27,
+    "retained": 25,
+    "removed": 2,
+    "projection": "user_requests_v1",
+    "longest_input_tokens": 330,
+    "device": "cpu"
+  },
+  "existing_delivery_audit": {
+    "rows": 25,
+    "by_pool": {
+      "prose": 11,
+      "mixed": 12,
+      "structured": 2
+    },
+    "license_statuses_preserved": {
+      "document_statement": 23,
+      "catalog_declared": 2
+    },
+    "thinking_traces": 26,
+    "errors": [],
+    "passed": true
+  },
+  "independent_test_attempt": "Optional isolated semantic/delivery test run completed4tests then stalled in the next fixture; it was interrupted rather than reported as a pass. No specific code defect was established by that stall. Parent completed360-test suite remains the current recorded suite result.",
+  "code_sha256": {
+    "DataDesigner/jobs/agro_synth/semantic_dedup.py": "1f427b755df31d086d0a44059908e464226eee5f5cbfb3c20f5fcb0c18da2083",
+    "DataDesigner/jobs/agro_synth/embedding_worker.py": "e035510f22eb828253b7d961eb2654d357291d60be65dbeb469495c916e6c42a",
+    "DataDesigner/jobs/agro_synth/delivery_audit.py": "9c3f8a72fa3c86cebef42e1af1b78932b9fae3d6de8f55bb254d0d03c7c9c04c",
+    "DataDesigner/jobs/agro_synth/preparation/quotes.py": "09d5a9b08b50f825872164a2f442bf9d675ffc9df6c2d7b9a3787f4d03d550c5",
+    "DataDesigner/jobs/agro_synth/turns/run.py": "00268cf2733513bab91ea0bf37f7c4bcd9400048ee87c2ebc3563363bc2a6012"
+  }
+}

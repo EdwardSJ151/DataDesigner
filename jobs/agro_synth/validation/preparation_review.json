@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-09",
+  "scope": "Deterministic preparation of existing V2 seeds and diagnostic checks only. V1 synthetic data is discarded. No production generation, publication, commit or push.",
+  "prepared_corpus": "../chunks_v2_anonymized_prepared",
+  "source_catalog": "jobs/agro_synth/preparation/source_catalog.json",
+  "original_input": "../chunks_v2",
+  "sources": 175,
+  "sources_by_category": {
+    "prose": 56,
+    "mixed": 40,
+    "structured": 79
+  },
+  "chunks": 57330,
+  "counts": {
+    "mixed_chunks": 175,
+    "prose_chunks": 500,
+    "structured_chunks": 56655,
+    "structured_records": 1152486
+  },
+  "completed_work": [
+    {
+      "point": 1,
+      "change": "Manually linked all 175 original filenames to actual document or dataset/table titles, URLs and specific archived title evidence. No model assigned document identities."
+    },
+    {
+      "point": 2,
+      "change": "Recorded the available license statement and its source for each file. Separated direct statements, archive labels, normative texts, publisher metadata, missing statements and conflicting terms. Did not invent permissions."
+    },
+    {
+      "point": 3,
+      "change": "Attached the reviewed source metadata to every chunk, prepared source manifest and exported future sample."
+    },
+    {
+      "point": 4,
+      "change": "Added filename plus document title in fonte, full licenca, exact verified quotations with contributing chunk provenance, frente/subtipo, actual visible-context indicators and filtered nota_validador. Declared HF JSONL schemas; tested heterogeneous metadata from every source in raw and filtered."
+    },
+    {
+      "point": 5,
+      "change": "Built exact-key selected-archive lookup for Agrofit registrations/crops, insurance proposals, climate stations, IBGE series and MapBiomas classes/territories. Agrofit evidence includes all recorded pests and crops for relevant registrations, including rows beyond the four-chunk window. Unsupported index requests cannot establish absence. Fixed geography/locality IBGE mismatch and checked every resulting IBGE key."
+    },
+    {
+      "point": 6,
+      "change": "Preserved original Markdown and created readable structured Markdown with shared facts once, source definitions, units, dates and scoped row notes. All selected V2 record values, contexts, missing markers and multiplicity survive. Insurance identities are now pseudonymized and precise property coordinates withheld in explicit separate derivatives; other measurements and source contexts remain unchanged."
+    },
+    {
+      "point": 7,
+      "change": "Recorded exact duplicate chunks/source representations and 141 authority-scoped field definitions with their usages. Deferred broader semantic deduplication; no source meaning inferred from spelling alone."
+    },
+    {
+      "point": 8,
+      "change": "Rendered quantities with exact Decimal Brazilian formatting, keeping identifiers/year-month codes/raw timestamps literal. Preserved qualifiers and original currency units. Final rounding requires an explicit precision; no intermediate rounding."
+    },
+    {
+      "point": 9,
+      "change": "Validated every stored chunk checksum and metadata join, every structured record/context against the auxiliary index, original V2 source coverage, index links and all live-review flags. Added regression tests for actual detected defects."
+    }
+  ],
+  "originals_modified": false,
+  "storage": "Original and readable Markdown/JSONL, with an auxiliary SQLite lookup. No Parquet added.",
+  "binding": {
+    "catalog": "7c1290fa87b6dfbac06c8b816586d265581fcd8eb02b820e74db834ad95fc80e",
+    "code": "9ce5c38518f25170dfb0e2531c00f66cdae48aa9bc21590216b20a577b28033f",
+    "index": "5dc63c14c372877174f145ea3c49a1345d98d6000748d5becc33832565479e92",
+    "manifest": "ae51af17273a29d8ad2eca3c0275411359192b34c296c77b1a4d59abbd418fbb",
+    "row_locations": "28ee83b5839b81499184016e482985ddbae65cdb00b9a5ede586a92d20474bf9",
+    "schema_version": 1
+  },
+  "prepared_index_sha256": "64f8ad456d5350c81cd0c93ea429ea63b3013269b1b09a81be0e8f21907aaf29",
+  "lookup_sha256": "dad6fc283579c7655b91d1612fa9eb2c15efa8448ac72cde581c2d1416783c95",
+  "verification": {
+    "all_chunks": 57330,
+    "by_category": {
+      "prose": 500,
+      "mixed": 175,
+      "structured": 56655
+    },
+    "records_compared_between_typed_markdown_and_index": 1152486,
+    "readable_maximum_tokens": 4819,
+    "readable_above_6000_tokens": [],
+    "checks": [
+      "every original checksum",
+      "every source metadata join",
+      "every readable view checksum",
+      "every decoded record and context versus SQLite",
+      "all decoded semantic checksums"
+    ],
+    "seconds": 79.38
+  },
+  "ibge_index_verification": {
+    "records_checked": 252784,
+    "sources_checked": 24,
+    "every_ibge_key_matches_full_original_table_variable_unit_classification_geography": true,
+    "unindexed_ibge_records": 0,
+    "entity_kind_counts": [
+      {
+        "kind": "ibge_series",
+        "records": 252784,
+        "sources": 24
+      },
+      {
+        "kind": "land_class_territory",
+        "records": 78371,
+        "sources": 6
+      },
+      {
+        "kind": "proposal",
+        "records": 46129,
+        "sources": 1
+      },
+      {
+        "kind": "registration",
+        "records": 282011,
+        "sources": 1
+      },
+      {
+        "kind": "registration_crop",
+        "records": 282011,
+        "sources": 1
+      },
+      {
+        "kind": "station",
+        "records": 103328,
+        "sources": 35
+      }
+    ],
+    "readable_views_and_chunk_metadata_unchanged_by_index_fix": true
+  },
+  "lookup_regression_cases": [
+    {
+      "registration": "10312",
+      "crop": "Soja",
+      "target": "Digitaria horizontalis",
+      "found": true,
+      "records": 132,
+      "chunks": [
+        "d0fa3e0c39be5bbd1441__005556",
+        "d0fa3e0c39be5bbd1441__005557"
+      ],
+      "seconds": 0.0968473800458014
+    },
+    {
+      "registration": "09022",
+      "crop": "Pastagens",
+      "target": "Acanthospermum australe",
+      "found": true,
+      "records": 75,
+      "chunks": [
+        "d0fa3e0c39be5bbd1441__002416",
+        "d0fa3e0c39be5bbd1441__002417"
+      ],
+      "seconds": 0.09343411203008145
+    },
+    {
+      "registration": "35221",
+      "crop": "Trigo",
+      "target": "Acanthospermum australe",
+      "found": true,
+      "records": 54,
+      "chunks": [
+        "d0fa3e0c39be5bbd1441__004816",
+        "d0fa3e0c39be5bbd1441__004817"
+      ],
+      "seconds": 0.09255719400243834
+    }
+  ],
+  "offline_checks": {
+    "pytest_passed": 296,
+    "pytest_warning": "Existing pytest configuration option env is not recognized in this local environment.",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "hf_loading": "Both raw and filtered loaded all 175 source metadata shapes across 25 shards, including empty arrays and optional values.",
+    "runtime_dependencies": "Preparation uses stdlib plus existing pinned tiktoken/PyYAML. HF datasets/pyarrow were used for local export verification, not added as runtime dependencies.",
+    "original_chunking_tests_passed": 8
+  },
+  "live_checks": {
+    "model": "qwen3.8-flash-next-iq3_s",
+    "source_metadata_cases": 175,
+    "source_metadata_initial_flags": 6,
+    "improved_legal_heading_rechecks": 9,
+    "improved_legal_heading_rechecks_passed": 9,
+    "whole_chunk_cases": 451,
+    "unique_sources_in_whole_chunk_cases": 174,
+    "whole_chunk_cases_by_category": {
+      "prose": 106,
+      "mixed": 112,
+      "structured": 233
+    },
+    "whole_chunk_connection_errors": 0,
+    "whole_chunk_initial_flags": 37,
+    "confirmed_identifier_time_display_flags_fixed": 24,
+    "other_initial_flags_manually_resolved_as_false_positives": 13,
+    "corrected_identifier_time_rechecks": 27,
+    "corrected_identifier_time_literal_checks": 130,
+    "recheck_connection_errors": 0,
+    "recheck_model_passes": 19,
+    "recheck_false_positive_flags_manually_resolved": 8,
+    "manual_diagnostic_conversations_read_in_full": 12,
+    "diagnostic_slots_without_conversations": 8,
+    "diagnostic_scope": "Native separate user/assistant passes and native judge, with generic reserved targets rather than the complete production topic-probing pipeline. Not a representative quality estimate.",
+    "diagnostic_thinking": "Assistant answers only; metadata/view checks and judges disabled.",
+    "overload_incident": "Earlier overlapping 64-request diagnostic pools overloaded ngrok and caused connection failures. Those partial/error records were preserved and not counted as completed clean validation.",
+    "connection_fix": "Maximum two in-flight diagnostic requests, explicit semaphore, cross-process exclusive batch lock and client closure. Production concurrency unchanged.",
+    "privacy_delta": "The later insurance pseudonymization was checked against all original affected records and manually reviewed; no Qwen calls were made for that change."
+  },
+  "license_status_counts": {
+    "catalog_declared": 38,
+    "conflicting_source_terms": 3,
+    "document_statement": 40,
+    "not_specified_in_archive": 59,
+    "official_normative_text": 22,
+    "publisher_catalog_statement": 13
+  },
+  "unresolved_license_information": {
+    "not_specified_in_archive": 59,
+    "breakdown": {
+      "INMET": 35,
+      "IBGE": 24
+    },
+    "conflicting_or_restricted_Conab_terms": 3,
+    "handling": "Recorded accurately in metadata; no inferred license grant or hidden exclusion."
+  },
+  "project_excluded_source_ids": [
+    "prose:6a88939f2b098115840e"
+  ],
+  "remaining_llm_phase_work": [
+    "Diagnostic conversations still show overlong artificial user requests and unnecessary table rows.",
+    "Some diagnostic questions make unsupported quantitative or statistical assumptions; a correct abstention does not repair an unsuitable target.",
+    "Some answers overstate associations or weaken simultaneous conditions; the diagnostic judge missed several of these.",
+    "The missing outer overall judge wrapper is recovered structurally when the complete inner object exists. This fixes parsing only, not semantic judging accuracy.",
+    "No production regeneration or new release was launched. A successful endpoint and prepared source corpus do not establish finished synthetic-data quality."
+  ],
+  "manual_evidence_files": [
+    "jobs/agro_synth/validation/preparation_manual_final_view_flags.json",
+    "jobs/agro_synth/validation/preparation_manual_identifier_rechecks.json",
+    "jobs/agro_synth/validation/preparation_manual_diagnostic_review.json",
+    "jobs/agro_synth/validation/chunk_privacy_review.json"
+  ],
+  "docs_rechecked": [
+    "skills/data-designer/SKILL.md",
+    "skills/data-designer/workflows/autopilot.md",
+    "skills/data-designer/references/seed-datasets.md",
+    "fern/versions/latest/pages/concepts/traces.mdx",
+    "fern/versions/latest/pages/concepts/models/inference-parameters.mdx",
+    "packages/data-designer-config/src/data_designer/config/column_configs.py"
+  ],
+  "previous_prepared_corpus": "../chunks_v2_prepared",
+  "clean_chunk_input": "../chunks_v2_anonymized",
+  "privacy_processing": {
+    "status": "complete",
+    "llm_calls": 0,
+    "review": "jobs/agro_synth/validation/chunk_privacy_review.json",
+    "changed_records": 46129,
+    "changed_chunks": 6669,
+    "originals_modified": false
+  },
+  "prior_source_preparation_verification": {
+    "all_chunks": 57330,
+    "by_category": {
+      "prose": 500,
+      "mixed": 175,
+      "structured": 56655
+    },
+    "records_compared_between_typed_markdown_and_index": 1152486,
+    "readable_maximum_tokens": 4039,
+    "readable_above_6000_tokens": [],
+    "checks": [
+      "every original checksum",
+      "every source metadata join",
+      "every readable view checksum",
+      "every decoded record and context versus SQLite",
+      "all decoded semantic checksums"
+    ],
+    "seconds": 97.11
+  }
+}

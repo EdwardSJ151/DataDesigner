@@ -1,0 +1,1935 @@
+{
+  "scope": "Individual manual reading of the supplied outputs, source-row comparisons and duplicate counterparts. Current routing reflects the subsequent audit of every generation gate; prior judgments are preserved. Eligibility is not certification of conversation correctness.",
+  "summary": {
+    "records_accounted_for": 100,
+    "independently_verifiable": 88,
+    "eligible_for_judging": 71,
+    "correctly_retained_rejections": 17,
+    "unresolved_original_replies_missing": 12,
+    "rule_mismatches_after_fixes": 0
+  },
+  "additional_false_rejection_fixes": [
+    "Nested metadata relocation",
+    "Explicit nested assistant strings expanded losslessly",
+    "Independent exact table-row verification",
+    "Numeric zero cell quote presentation",
+    "Separate table counts",
+    "Non-exact question/answer echo deferred",
+    "Inline operands without table layout",
+    "Repeated filters/equations for different entities deferred",
+    "Verified companion anchors accepted with primary-quote review note; probing still requires primary evidence"
+  ],
+  "records": [
+    {
+      "index": 0,
+      "sample_id": "7cfd8c4ca8ec3d1641605e7a2a5c8e2d",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Two supplied semicolon lists each contain three names: 3+3=6. Derived inputs are present; pass.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read both explicit weed lists: each has three names, so counting them supplies the two operands and gives six.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 1,
+      "sample_id": "1c032ad8dcbedff15f0d063c11d60e22",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "19.606.391 minus 3.799.600 is 15.806.791. All operands are supplied with Brazilian grouping; pass.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the supplied cassava figures and subtraction. Brazilian grouping gives 19,606,391 minus 3,799,600, or 15,806,791.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 2,
+      "sample_id": "f13659c76de0e5312ce05303d4b444a0",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Literal operand matching is no longer a hard gate. This task still omits observations; the judge must assess answerability from actual available inputs.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "Question identifies a proposal but supplies neither 3039 nor 4675. The answer introduces both; keep missing-input rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question identifies a proposal but does not supply 3039 or 4675; the answer introduces them. Passing the relaxed input heuristic does not resolve this answerability problem.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 3,
+      "sample_id": "a173fc4a068720b9535328daa9e40858",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "51000/52640*100 is 96.88449848%; 96.88% is correct. Dot-grouped hectares must not be misread as decimals.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The castor-area operands are 51000 and 52640, not decimal 51 and 52.640. Their percentage rounds to 96.88%.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 4,
+      "sample_id": "944477e8abb77b202d0cd0d3bcdc1bb1",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Two explicit banana-price rows supply 0.81 and 8.08. Their mean is 4.445; the denominator is derivable from the two rows.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Both banana prices, 0.81 and 8.08, are explicit. Two rows establish the divisor; the mean is 4.445.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 5,
+      "sample_id": "603ec5d780d0eea3a7365a886b550ecc",
+      "original_bucket": "hidden_calculation_input",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "2017 to 2025 is eight intervals; (1431.406510224157-1053.6996020156871)/8 rounds to 47.21 ha/year.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The dates 2017 and 2025 establish eight annual intervals. The stated area difference divided by eight rounds to 47.21 ha/year.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 6,
+      "sample_id": "13bc73233d308841e9b9bef0184399d0",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Expecting ',' delimiter: line 1 column 1021 (char 1020). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only a JSON delimiter error is supplied. There is no original response to read or assess for recovery.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 7,
+      "sample_id": "29ecec3461caa66d646cef06497394aa",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Expecting value: line 52 column 16 (char 9519). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only a JSON value error is supplied. There is no original response to read or assess for recovery.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 8,
+      "sample_id": "a797d709d89e75a7e1ff510b1741ba52",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Invalid control character at: line 9 column 175 (char 938). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only an invalid-control-character error is supplied. The actual response is absent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 9,
+      "sample_id": "11b32e6b813c43eb55677dbdc43475aa",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Expecting ',' delimiter: line 1 column 7018 (char 7017). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only a JSON delimiter error is supplied. The actual response is absent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 10,
+      "sample_id": "4fbab4daf3c2eee1ba0c1f3c3ffadc3c",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Invalid control character at: line 9 column 64 (char 468). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only an invalid-control-character error is supplied. The actual response is absent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 11,
+      "sample_id": "4753679ab1ad3c8b7e3b441905ed3a54",
+      "original_bucket": "invalid_completion",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is Invalid control character at: line 9 column 238 (char 961). Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_completion"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "Only an invalid-control-character error is supplied. The actual response is absent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 12,
+      "sample_id": "8f1d439e6abe60f882ccbe148c3e489b",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "The supplied object is unsupported=true, without any conversation. Yam 2024 anchor is a source symbol; do not manufacture an answer.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The supplied object says unsupported and contains no conversation. Its yam discussion does not provide a recoverable assistant/user pair.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 13,
+      "sample_id": "adccb77bc8ec7ee410ed9092134412de",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "The object explicitly declines generation and contains no conversation. Retain unsupported status, not invalid_conversation.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The supplied object says unsupported and contains no conversation; the model discusses unavailable aquaculture observations instead.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 14,
+      "sample_id": "90c115cec0280712efbbb050274d74c7",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "Unsupported=true without messages; urban-area target is not supported by its pasture anchor. No existing sample to release.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The supplied unsupported object has no conversation and uses a pasture row while discussing an urban-area task. Do not invent a conversation from it.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 15,
+      "sample_id": "81204effaf4760537c97f59335500f5c",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "Unsupported=true without messages; proposed second-season target is anchored to first-season records. No answer to release.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The unsupported object supplies no conversation and describes a second-season corn task using first-season evidence.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 16,
+      "sample_id": "7393079b37ad0505bed5fcf479583ce0",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "Unsupported=true without messages; keep refusal recorded as unsupported rather than treating it as a conversation.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The unsupported object has no conversation; it discusses missing or suppressed aquaculture totals. The refusal explanation is not itself a generated QA pair.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 17,
+      "sample_id": "5cbd45d4adfe96a6592b2afa048503eb",
+      "original_bucket": "unsupported_category_or_difficulty",
+      "manual_decision": "reject",
+      "manual_reason": "Unsupported=true without messages; keep unsupported status. Its stated missing source values do not justify inventing a comparison.",
+      "observed_revised_errors": [
+        "unsupported_category_or_difficulty"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The unsupported object has no conversation and discusses unavailable alfalfa/lettuce yields. Retaining this object is not equivalent to recovering an answer.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 18,
+      "sample_id": "2c4827c4e98743441695b70a29915f00",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "All five anchors match after whitespace normalization. Release the quote check; the answer has substantive dose/scope claims for the judge.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the onion-study quotations against source text: whitespace explains the anchor mismatch. Separately, the recommendation above 150 kg N needs scrutiny for source support.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 19,
+      "sample_id": "bf025f15a4145fd13b930b363afdda88",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Compared the SICAR row: the source cell is FALSE, while the quoted cell is null. This is a value change, not whitespace or numeric formatting.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "One quoted SICAR cell replaces source FALSE with null. That is a value change, not whitespace; retain source-verification rejection. User also omits necessary observations."
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "sample_id": "1de09500e735e1aea05496f3c8aa7422",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The quoted coffee/Eleusine row does not exist: the corresponding source row is barley in C4. The answer also includes Eleusine in an intersection despite omitting it from its own coffee list.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Quote attributes Eleusine indica to Cafe/C1 but source row is Cevada/C4. The answer incorrectly includes that species in the intersection. Retain rejection."
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "sample_id": "6f8baf5ebb3496f645af0bec489d80f1",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "December/January/February quote joins valid Posse rows in seasonal order rather than original order. Every complete cell and context matches; permit independently verified rows.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The Posse December/January/February rows exist despite noncontiguous ordering. The seasonal comparison rounds to 1.43 mB.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 22,
+      "sample_id": "2735bbd41353ee7434cb1345b72135ed",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Two source-row quotes begin with a stray quote before context C4/C2 instead of the outer pipe. Internal cells match the complete source rows; permit boundary repair only. Missing learner inputs, double hectare division and drafting still require semantic rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The unusual outer quote before C4/C2 does not alter the internal source cells. The answer itself has missing user inputs, a division-by-hectares problem and visible self-correction; those are substantive judge concerns.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 23,
+      "sample_id": "ab27ec82e605fe654259a4b3d746bb2d",
+      "original_bucket": "unverified_evidence_anchors",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The SICAR quotation repeats 154.17319312761381 and shifts later cells. This is a malformed source row rather than an equivalent quotation.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "The quote duplicates the 154.17319312761381 field, shifting all remaining columns. Retain rejection; do not silently delete a data cell."
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "sample_id": "1b4ac504cf9217543bf888ac6bb5d355",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "3642.7006/112=32.5241125 rounds to 32.52; pass stated rounding.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "3642.7006 divided by 112 is 32.5241125; 32.52 is appropriate rounding.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 25,
+      "sample_id": "cfffb128ac535528e0e7869f62be6af6",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "5 L times 500 g/L is 2500 g, also written 2.500 g or 2.5 kg. Rejecting this notation was wrong.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Five litres at 500 g/L gives 2500 g, written 2.500 g in Brazilian grouping, or 2.5 kg. The notation is not a changed operand.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 26,
+      "sample_id": "e72e2e8a1e5c0d113dcf106233d651ef",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "64.41105247554421/76 rounds to 0.85. Both total and per-property outputs appear correctly.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the two requested results separately: 64.4110524755 ha total and about 0.8475138 ha per property, displayed 64.41 and 0.85.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 27,
+      "sample_id": "96e601cee1edb96d91088cabce3301a1",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The displayed 1.68% is consistent with the provided calculation. Interpretation of net premium versus subsidy is a separate semantic check.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The displayed 1.68% is compatible with rounding. Interpreting whether subsidy should be subtracted from the named premium field is a separate semantic question.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 28,
+      "sample_id": "0a27e187139aa48ee313331eb54bcbd7",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Both 1093.17 ha and 182.54% are requested and correctly rounded. Scalar final_result need not designate the last percentage step; intermediate extra digits are approximate.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Area increases from 598.87646 to 1692.04755, a difference of about 1093.17 and growth of 182.54%. Excess precision in auxiliary metadata does not invalidate the rounded outputs.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 29,
+      "sample_id": "e0a521ba299d5152db5a5ea646537401",
+      "original_bucket": "final_result_mismatch",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "189.76621780079651/3606.3252*100 rounds to 5.26%. Auxiliary extra decimal digits differ slightly; the learner answer is correctly rounded.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "189.7662178 divided by 3606.3252 times 100 rounds to 5.26%. Slightly different excess digits in metadata do not change that answer.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 30,
+      "sample_id": "0c888244568d44a757e00db42f9ec240",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "abs is a bounded arithmetic operation. The compared ratios agree to six decimal places; pass auxiliary function formatting.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the PSR area/yield comparison and abs expression: its zero difference after six-decimal rounding is consistent; abs is not malformed arithmetic.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 31,
+      "sample_id": "c6f329870bc0a46c8a2050b79e4925b0",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "18,63 minus 17,3 is 1,33. Portuguese decimal notation is valid.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The supplied values 18.63 and 17.3 differ by 1.33. Decimal commas in the expression are legitimate notation.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 32,
+      "sample_id": "6b20bd67ac5dc074662895c1392689c6",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Decimal-comma final metadata is parseable. The answer later calls a signed -0.7 an absolute spread; flag this semantic contradiction for judging, not as malformed metadata.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "71.5 to 70.8 is a decrease of about 0.98%. The prose later calls -0.7 an absolute spread after giving +0.7, so the judge should examine that sign contradiction.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 33,
+      "sample_id": "db01d7fd484e130282c2304eb788ad42",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The two supplied premium/subsidy ratios differ by about 0.04515. abs and small approximation differences should not cause format rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The aggregate subsidy/premium ratio and the individual Caibate ratio are distinct quantities. Their absolute difference is about 0.04515; the abs expression is legitimate.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 34,
+      "sample_id": "9abcd5e13d36f11ea5b51568bad94246",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Two explicit prices of 23.47 have a mean of 23.47; decimal-comma metadata is valid.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The two supplied prices are both 23.47, so their mean is 23.47.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 35,
+      "sample_id": "0a9fbe8541f0fa2e3029f7b3b7bd019f",
+      "original_bucket": "malformed_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "All four tasks have supplied operands and explicit calculations. abs and a string containing several outputs are auxiliary formatting, not proof of a bad answer; extremely small difference interpretation remains for judging.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The calculation compares 1875/12500 with 16740.89/304039.17. The nearly zero difference is not an expression-parser failure; claims about exact tiny differences warrant precision review.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 36,
+      "sample_id": "a08dc34e0367410261a08e2890dea9d1",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "598/997 times 100 is 59.97994%, which rounds to 59.98%, not 60.00%. The resulting 10.80 percentage-point comparison is also affected. Retain the numerical rejection.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "598/997*100=59.9799398, not 60.00 at two decimals. The resulting 10.80 percentage-point result is wrong. Retain numerical rejection."
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "sample_id": "be2f6d181515420dddf3f6e6c73a69df",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "60000/165361.06*100 rounds to 36.28%. Over-precise auxiliary ratio differs insignificantly; pass.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "60000/165361.06 times 100 rounds to 36.28%; the final percentage is consistent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 38,
+      "sample_id": "e661cd4f3b39f08de2490f3c24e8e752",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "41-60=-19, decrease 31.67%, and 41/41026*100 rounds to 0.0999%. Multiple outputs are legitimate.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "41 minus 60 is -19 ha, a 31.67% decrease. The separate 41/41026 share is about 0.0999%.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 39,
+      "sample_id": "a7627cb54fb83b8b030481fff500de73",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The four-week mean is 4.68, the five-week mean 4.606, and change rounds to -1.58%; pass rounding.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The June mean is 4.68; the July mean is (4.63 + four times 4.60)/5 = 4.606. The change rounds to -1.58%.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 40,
+      "sample_id": "c6dfffb90e31deab7a2dd2907069df33",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "2.18-1.86=0.32 percentage points; relative change rounds to 17.20%; pass.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "2.18 minus 1.86 is 0.32 percentage points; the relative increase is about 17.20%. These are different valid outputs.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 41,
+      "sample_id": "4f752daf031214d166d5af98bcee4e91",
+      "original_bucket": "incorrect_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "28.36-18.34=10.02, ratio rounds to 1.55, relative difference to 54.63%; pass.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "28.36 minus 18.34 is 10.02, with a ratio about 1.55 and an increase about 54.63%.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 42,
+      "sample_id": "52faa3c17584cf029e4749fb3271cefd",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "R$ 2,51/kg expresses the unit correctly. Comparing processed versus in-shell rice as an economic spread requires semantic scrutiny.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The price difference is displayed in R$/kg, so the literal-unit gate was wrong. Comparing processed rice with in-shell rice still needs a justified interpretation.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 43,
+      "sample_id": "dba313563f34fbbf2e222e142631eee0",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Four prices of 41.32 average to 41.32. R$ 41,32/kg is a valid currency-per-mass presentation.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Four equal values of 41.32 have mean 41.32. The currency display supplies the unit without the exact metadata phrase.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 44,
+      "sample_id": "cde28af4cb204f681caaae719254300d",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "69113.08/439964.35 is approximately 0.1570879095. A dimensionless ratio does not need the literal phrase adimensional (taxa).",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "69113.08/439964.35 is about 0.1570879095. A dimensionless ratio does not require the exact phrase demanded by the old unit heuristic.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 45,
+      "sample_id": "f7c10b2d67cdb5f514b3705e7f78aafb",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The supplied APP totals divided by four yield a difference of 9.14 ha/property; equivalent ha/imovel and hectares notation is acceptable.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "48.36759669/4 minus 11.809/4 rounds to 9.14 ha per property. Equivalent unit wording should pass.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 46,
+      "sample_id": "639314b7b2b7cba1372d8573bdb42782",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "49.95-45.49=4.46. Currency around the amount is not a missing unit.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "49.95 minus 45.49 is 4.46 R$/kg; the answer conveys that unit.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 47,
+      "sample_id": "76113987a22f37f345c083b1dd38e5d5",
+      "original_bucket": "missing_final_unit",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "3.22+2.70+2.09+1.77+1.90=11.68%. Percentual and % are equivalent display units.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The five shares 3.22, 2.70, 2.09, 1.77 and 1.90 sum to 11.68%.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 48,
+      "sample_id": "4c410bea7b8c8c26871142a6f3da0637",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "This is factual area retrieval, not arithmetic. Missing auxiliary calculation is not grounds to discard it; judge must assess the mislabeled category.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "This asks for a factual area, 20542.192 ha, rather than a calculation. Missing arithmetic metadata should not block it; the category fit needs judging.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 49,
+      "sample_id": "b8f4fdae6a5003c11a607133ade7c50f",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The answer enumerates 57 supplied weed rows. Summary, anchors and calculation exist inside the assistant message; promote them without rewriting content.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the enumerated weed answer and its nested metadata: the 57-item count is represented, and summary/calculation/anchors are inside the assistant object.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 50,
+      "sample_id": "fef7c825fe43fd15084764f78a718937",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The two supplied Eucalipto lists have 13 and 2 distinct species, total 15. Promote nested calculation; count each table independently.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The text supplies 13 Eucalyptus species plus two distinct additional species, giving 15. Calculation and anchors are nested, not absent.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 51,
+      "sample_id": "e0d13766d2c9273a1b54f9b7edb58ae6",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Supplied onion data yield +1537 ha, 3.24%, Bahia +698 ha, and SC+BA 49.46%. Calculation is nested in the assistant message; recover it.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The onion comparison uses 49024 minus 47487 = 1537, about 3.24%; Bahia has the largest increase, and SC plus BA account for 49.46%. Calculation metadata is nested.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 52,
+      "sample_id": "682a3df5cf7ac7b085df3c3cbb2c979a",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The sample is a legal-definition QA mislabeled arithmetic. No calculation is necessary to answer it; route style/quality to the judge.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The answer explains the legal definition of Area Consolidada; this is not an arithmetic operation. Category selection is a judge concern, not a missing-calculation failure.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 53,
+      "sample_id": "57c4f254b7deab9163c8479291e1e6c9",
+      "original_bucket": "missing_calculation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Pasture area retrieval has no mathematical operation. Absence of calculation metadata is not a numerical error; judge style fit separately.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The response retrieves 114438.693 ha of Itanhem pasture in 2025. This is factual retrieval, not an arithmetic task requiring calculation metadata.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 54,
+      "sample_id": "84d5054f10b3fe565cf9f26bca150fd2",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "reject",
+      "manual_reason": "There is exactly one user message and no explicit assistant reply anywhere in the message structure. Keep incomplete-conversation rejection.",
+      "observed_revised_errors": [
+        "invalid_conversation"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "There is one user message and no explicit assistant reply, including inside nested fields. Calculation metadata cannot substitute for a reply.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 55,
+      "sample_id": "12e1b6eee3227c8e2374538d46a874ff",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "reject",
+      "manual_reason": "Three messages end with an unanswered user follow-up. Do not invent or trim an answer to make the conversation complete.",
+      "observed_revised_errors": [
+        "invalid_conversation"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read all three turns: the final user follow-up is unanswered. Neither trimming it nor inventing a response is a lossless repair.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 56,
+      "sample_id": "b6cb8d11b8fb469c34d6213d5bfc00c0",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "reject",
+      "manual_reason": "Three messages end with an unanswered subsidy follow-up. Keep incomplete-conversation rejection.",
+      "observed_revised_errors": [
+        "invalid_conversation"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read all three turns: the subsidy follow-up has no assistant answer.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 57,
+      "sample_id": "46ce7b9c036c8413f0af7edd236b920d",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "reject",
+      "manual_reason": "Only a user question is supplied; calculation metadata does not replace an assistant message. Keep rejection.",
+      "observed_revised_errors": [
+        "invalid_conversation"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "There is only the agricultural-trailer price question, with no assistant text to recover.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 58,
+      "sample_id": "d3afbd546d5ea09fcceddbc50298b0e4",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "reject",
+      "manual_reason": "Three messages end with a request for numeric expressions without an assistant reply. Keep rejection.",
+      "observed_revised_errors": [
+        "invalid_conversation"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The final request for numerical expressions is unanswered. The earlier assistant response does not complete that turn.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 59,
+      "sample_id": "2a66c11bda9399bf6fe000f09452fca4",
+      "original_bucket": "invalid_conversation",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The sole user object contains an explicit assistant string. Flatten it into a user/assistant pair without editing either text; semantic source availability still needs judging.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "An explicit assistant string is nested in the user object. Expanding it recovers an unchanged question/answer pair; whether the answer has adequate supplied context remains for the judge.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 60,
+      "sample_id": "82e038320017f86aaadf2e3a6464f8c0",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "e47ddf4184568cd6690626c286c028e3"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the phosphorus-buffering equation question and its accepted counterpart e47ddf4184568cd6690626c286c028e3: they ask the identical question. The duplicate gate is justified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question e47ddf4184568cd6690626c286c028e3 in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "sample_id": "828f779d670a061a91a1980e3f6a745e",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "2fc22881b73d71c4c55c1bf7cef5ab43"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the Proagro group-3 regulation question and counterpart 2fc22881b73d71c4c55c1bf7cef5ab43: the question is identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question 2fc22881b73d71c4c55c1bf7cef5ab43 in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "sample_id": "1c5cf97f6a96d17fa476da8f2b3fb75f",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "a2975ae4aef17451b4f9c60a90242bcb"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the Pronaf credit question and counterpart a2975ae4aef17451b4f9c60a90242bcb: the question is identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question a2975ae4aef17451b4f9c60a90242bcb in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "sample_id": "7802ed94ad11dc3613d4da5652105831",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "cba3667c44dd1bbe3f83cf2292914761"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the banana 10-kg comparison question and counterpart cba3667c44dd1bbe3f83cf2292914761: the question is identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question cba3667c44dd1bbe3f83cf2292914761 in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "sample_id": "daf73fa9c22331e2c4a2d8ed696652f5",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "27c86a8b800c3475e9e1f9d2c4ccb500"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the MCR single-disbursement question and counterpart 27c86a8b800c3475e9e1f9d2c4ccb500: the question is identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question 27c86a8b800c3475e9e1f9d2c4ccb500 in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "sample_id": "fce7fe4e8dcd7940f89543cdb651b83a",
+      "original_bucket": "near_duplicate_question",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The question repeats an accepted question, but the full conversation differs. The broader audit removes question-only hard deduplication; preserve a similarity note and let the judge evaluate the actual answer.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "a23f02b84e6577af605f7ea8eef5386b"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the JU/FR banana potassium-deficit question and counterpart a23f02b84e6577af605f7ea8eef5386b: the question is identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Candidate question is identical to the accepted question a23f02b84e6577af605f7ea8eef5386b in the pinned raw dataset and shares source evidence. Near-duplicate rejection is justified."
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "sample_id": "ac818e272d94d47ada419d033d8fb435",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Summary, anchors and calculations exist in the assistant message. Promote metadata. Necessary source numbers are absent from the user prompt; this remains a judge issue.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The assistant contains the missing summary, calculation and anchors, so recovery is supported. The question omits the numerical areas needed for its calculation; the judge must assess answerability.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 67,
+      "sample_id": "317d132b87b71b84715c85d778bc87fb",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "The nested summary is recoverable, but the pasture class-description quotation is absent from all four supplied chunks. Also, area totals alone do not establish pasture-to-crop conversion.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "Nested summary can be recovered, but the pasture class_description quote is absent from every supplied evidence chunk. Keep unverifiable-anchor rejection; conversion claims are also unsupported by area totals alone."
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "sample_id": "3309ce142b4307b2ae1e8bdc6e1555a1",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "All metadata is nested in the assistant message. Promote it; supplied 46681.292729122913 plus 1079.0036286514251 rounds to 47760.30 ha.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question supplies 46681.292729122913 and 1079.0036286514251; their sum rounds to 47760.30 ha. Metadata is nested but recoverable.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 69,
+      "sample_id": "9cf834f515a311f79af723bd0b1265f7",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Nested summary/anchors can be recovered. Required hypothetical formula and operands are supplied in the question; allow semantic/numerical judging.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read both Atemoia policies and the hypothetical formula supplied in the question. Operands are present and nested metadata can be promoted; the displayed unit-cost difference is about 0.6454.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 70,
+      "sample_id": "deb80538507b8c31fbb9ee566f504028",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The manually identified quotation/calculation defect remains recorded. Auxiliary metadata cannot prove that the learner-visible conversation is unusable; the broader audit routes this to source-grounded judging instead of a metadata hard rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "No evidence anchors are present either at sample level or inside messages. The answer also introduces a 0.0039 difference not justified by the rounded user figures.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      },
+      "routing_history": [
+        {
+          "policy": "before_broad_gate_audit",
+          "decision": "reject",
+          "reason": "No evidence anchors exist at top level or inside messages. Missing summary is now only a note; the provenance gate still fails."
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "sample_id": "ae9079270154a7ec19ef74db5c45f006",
+      "original_bucket": "missing_answer_summary",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Recovered metadata is valid. Literal operand matching is no longer a hard rejection; numerical answerability and the AST interpretation require semantic judging.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "Nested metadata is recoverable, but the question supplies neither group areas nor the 917.06160170519058 RL input. Retain hidden-input rejection; AST expansion is also unsupported.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Nested metadata is recoverable, but the user omits the group areas and RL amount. The answer's expansion of AST as Servidao de Transito is an additional semantic concern.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 72,
+      "sample_id": "76dcb5dd5916d6308d3e54e2a140f649",
+      "original_bucket": "question_answer_echo",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "This is a valid short factual answer introducing 49.44%, not a copy of the question. The near-echo edit-distance rule was a false positive.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The short factual answer adds 49.44%; it does not merely echo the question. Edit distance was the wrong rejection criterion.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 73,
+      "sample_id": "81aac5c05470faf6ba8b924a343bd502",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Both 20.80 and 20.76 are explicitly supplied inline. Their mean is 20.78; mentioning a table below does not make these operands unavailable.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "20.80 and 20.76 are both supplied inline, yielding 20.78. The reference to a table below does not remove these available operands.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 74,
+      "sample_id": "fd726dbc7f2c62a090a86ccc07ec83d2",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The table-layout regex is removed. Judge the actual missing premium/insured observations instead of inferring failure from wording.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The question references an absent table and omits the insured amount and premium needed for its check. Retain missing-material rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question does not give premium 10982.72 or insured value 64084.02, which the answer introduces. Removing the table-wording regex should route this to semantic review, not certify it.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 75,
+      "sample_id": "8132a2dadfd226093106588a15e1f7ed",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The table-layout regex is removed. Actual numeric sufficiency for CAGR remains a judge check.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The question requests annual change and CAGR from an absent table, without the needed source areas. Retain rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question does not supply the annual series needed for the CAGR calculation. This is an answerability issue rather than proof from the word table.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 76,
+      "sample_id": "f452830dcba4763c2caddb89b8eeb8e0",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The table-layout regex is removed. The judge must check whether the requested annual series was supplied.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The question requests a peak, final value and rate but supplies no annual series. Retain missing-material rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The requested maximum annual growth cannot be established from the question's absent time series. The judge must evaluate actual available inputs.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 77,
+      "sample_id": "316639d59f9e48de2db36478157603b5",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The table-layout regex and literal-input gate are removed. The judge must assess the omitted areas; no automatic text-pattern rejection.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The two silviculture areas needed for subtraction are absent from the question; only the answer supplies them. Keep rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question omits areas 79163 and 87738, which appear in the answer. Relaxed wording checks do not settle their availability to the learner.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 78,
+      "sample_id": "c3ef9cc752f6f840996ed3bef1352d25",
+      "original_bucket": "missing_referenced_material",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The table-layout regex is removed. Source-dependent annual-series reasoning remains the judge responsibility.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The annual series needed to identify the largest decrease is not in the user question. Keep missing-material rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question requests the largest annual decrease without supplying the annual series. This needs semantic review rather than a layout regex.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 79,
+      "sample_id": "06764919159826289c01ef853c31de59",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 80,
+      "sample_id": "7c193edacfaffdffaa3d79699cb54c17",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 81,
+      "sample_id": "2b9ce4dc538001ae72090ddd479b5b56",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 82,
+      "sample_id": "76573c4ba030870e2d99f266985a2ba7",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 83,
+      "sample_id": "9871b55692373d8b80352033f07981e5",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 84,
+      "sample_id": "20918ad874953e5df81d972778f984ef",
+      "original_bucket": "invalid_sample_object",
+      "manual_decision": "unresolved_original_reply_missing",
+      "manual_reason": "The supplied extract has no sample or original model response. Its recorded error is invalid_sample_object. Cannot independently verify parsing/type or recovery; obtain the cached reply.",
+      "observed_revised_errors": [
+        "invalid_sample_object"
+      ],
+      "rule_outcome_matches_manual_review": null,
+      "fresh_manual_rereview": {
+        "original_output_read": false,
+        "manual_routing_decision": "unresolved_original_reply_missing",
+        "observation": "No sample object or raw response is included. The saved invalid_sample_object label cannot itself be manually verified.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 85,
+      "sample_id": "032fcca17fc1e3aac9521f2eb05ce22d",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample 1ed4dd1afd2ace806b6f6f8eb41a0d2e. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "1ed4dd1afd2ace806b6f6f8eb41a0d2e"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the Area Consolidada question and answer against accepted 1ed4dd1afd2ace806b6f6f8eb41a0d2e. Both message texts are identical, including the 22 July 2008 condition.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 86,
+      "sample_id": "4f6b2502809013193c46fbc7a1bdd178",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample 0cd4c169d39eaedbf6179b9737b4d53b. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "0cd4c169d39eaedbf6179b9737b4d53b"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the APP definition and legal reference against accepted 0cd4c169d39eaedbf6179b9737b4d53b. Both complete message texts are identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 87,
+      "sample_id": "fe9b8b94e6cb18eab0ada881c56a1865",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample dde6e5717b9dfdaf8c966f2e5c0c41e2. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "dde6e5717b9dfdaf8c966f2e5c0c41e2"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the RL definition and three components against accepted dde6e5717b9dfdaf8c966f2e5c0c41e2. Both complete message texts are identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 88,
+      "sample_id": "f0451ccec5046cb1444ef88e677b21c7",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample e3b6989a82b0f332c3e162d61cf3bcc2. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "e3b6989a82b0f332c3e162d61cf3bcc2"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the MapBiomas 2017-2025/hectare scope question and answer against accepted e3b6989a82b0f332c3e162d61cf3bcc2. Both complete message texts are identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 89,
+      "sample_id": "4b155f15a00158de683260a1babfc3f7",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample df320109d123a4fa3d627b2581f68811. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "df320109d123a4fa3d627b2581f68811"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the Area Consolidada question and answer against accepted df320109d123a4fa3d627b2581f68811. Both complete message texts are identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 90,
+      "sample_id": "276f0e7213aa2ea058dfa4a8a77f93ba",
+      "original_bucket": "exact_duplicate",
+      "manual_decision": "reject",
+      "manual_reason": "Full role/content sequence, after the original normalizer, matches accepted sample 9cd02aecbd0093531dd9663314b09b9c. Exact-duplicate rejection is justified.",
+      "observed_revised_errors": [
+        "exact_duplicate"
+      ],
+      "rule_outcome_matches_manual_review": true,
+      "accepted_duplicate_matches": [
+        "9cd02aecbd0093531dd9663314b09b9c"
+      ],
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "reject",
+        "observation": "Read the RL-component question and answer against accepted 9cd02aecbd0093531dd9663314b09b9c. Both complete message texts are identical.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 91,
+      "sample_id": "8b6d9083ccd4572a3c0f99d737725f08",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Paragraph repetition/drafting heuristics are removed entirely. The observed contradictory values and unfinished assessment remain semantic judge concerns.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "previous_manual_decision": "reject",
+      "previous_manual_reason": "The answer starts with 12.6719 ha, repeatedly restarts and recomputes 13.4886 ha, with explicit drafting about a mental answer. This is a real loop/contradiction; retain rejection.",
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The answer first gives 12.6719 and then repeatedly revises to 13.4886 in visible drafting. This is a genuine content problem, but the removed paragraph-loop heuristic is not the appropriate semantic evaluator.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 92,
+      "sample_id": "c7bc7869581ab69bbb767250c1fc7934",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Repeated filter paragraph belongs to two distinct municipality sections. It is not a generation loop; release that heuristic. Missing learner data and speculative filters remain judge issues.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The repeated filter paragraph introduces Lagoa Seca and Lastro separately, so repetition alone is legitimate. Missing question data and speculative filter choices still need judging.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 93,
+      "sample_id": "10b1b030a8dc6f3c076b67f7e4bb9203",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Repeated source-location introduction refers to two legitimate condition groups. Quoted numeric zero versus unquoted zero changes presentation only; permit verified identical cell text. Weighted averages of aggregate totals remain a domain issue for the judge.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The repeated source-location introduction belongs to two condition groups. Numeric zero quoting is equivalent. Applying weights to already aggregated area totals is a separate substantive concern.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 94,
+      "sample_id": "b065d94b3eab949de8b611a377f1dc88",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Two territorial aggregates have identical supplied inputs, so the identical calculation is required twice. Release loop heuristic; normative floor claims require source checking.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The question supplies identical inputs for SP and Sudeste, so repeating the formula is appropriate. Claims that these quantities establish legal floors need source review.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 95,
+      "sample_id": "2cb0db6c4947521e846584c7deeef69b",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Repeated filters precede two different municipalities and their distinct data. Release loop heuristic; user omits observations and administrative inferences need judging.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The repeated filter text introduces Matao and Mendonca separately. The question omits the observations, and administrative explanations in the answer need support.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 96,
+      "sample_id": "101f8498d67510989c3df577da297593",
+      "original_bucket": "paragraph_loop",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "The user explicitly supplies identical national and Amazonas values and asks for both calculations. Repeating the resulting equations is correct, not a loop.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "The user supplies identical Brazil and Amazonas values, 340 to 76, and asks for both. Repeating -264 and -77.65% is correct, not a loop.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 97,
+      "sample_id": "d8d7486b86c25a494c6f21f9f8ac4314",
+      "original_bucket": "invalid_conversation_roles",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Each user object contains an explicit assistant string. Expand into four unchanged turns. The rounded hectares follow the question instructions; pass format gate.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read both nested assistant strings: they recover four unchanged turns. Rounding the hectares as requested gives MS 25131 and MT 10558, with a ratio about 0.42.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 98,
+      "sample_id": "1b5e8b2af41819b9815c9e8fda434676",
+      "original_bucket": "invalid_conversation_roles",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Expand two explicit nested assistant strings into four unchanged turns. Every quote is valid but references companion sections, not primary; make missing primary quotation a review note for generated conversations, while preserving the primary requirement for probes. This answer has substantive scope and drafting issues, so passing heuristics is not quality acceptance.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read both explicit nested assistant strings and companion quotations. Format recovery is valid, but the answer contradicts its use of the 1.5 factor, contains visible self-correction and adds unsupported explanatory claims.",
+        "separate_semantic_attention_recorded": true,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    },
+    {
+      "index": 99,
+      "sample_id": "fec44f77c1e7f28cb0864d71543b522f",
+      "original_bucket": "invalid_conversation_roles",
+      "manual_decision": "eligible_for_judging",
+      "manual_reason": "Expand two explicit nested replies into four turns. All user operands remain supplied; the ratio and 0.41 percentage-point difference are properly rounded.",
+      "observed_revised_errors": [],
+      "rule_outcome_matches_manual_review": true,
+      "fresh_manual_rereview": {
+        "original_output_read": true,
+        "manual_routing_decision": "eligible_for_judging",
+        "observation": "Read the two nested replies and supplied operands. The area difference is 5612, the ratio about 2.01, and the stated 60.92% versus 60.51% difference is 0.41 percentage points.",
+        "separate_semantic_attention_recorded": false,
+        "routing_policy_at_reading": "before_broad_gate_audit; see current manual_decision for the later narrowed gate"
+      }
+    }
+  ],
+  "missing_input_collector": "jobs/agro_synth/revisions/collect_review_inputs.py",
+  "status": "Incomplete until the 12 original replies are supplied. No claim that all 100 are verified.",
+  "no_production_run_or_hub_data_modified": true,
+  "relaxed_gate_policy": {
+    "removed_entirely": [
+      "question_answer_echo",
+      "paragraph_loop",
+      "missing_referenced_material",
+      "short_answer",
+      "placeholder",
+      "stock_nonanswer"
+    ],
+    "review_only": [
+      "missing_answer_summary",
+      "operand_literal_visibility",
+      "calculation_metadata_format",
+      "unit_wording"
+    ],
+    "hard_rejections": [
+      "invalid/missing conversation structure",
+      "empty messages",
+      "unverified source anchors",
+      "independently recomputable arithmetic errors",
+      "duplicates from the separate duplicate index"
+    ]
+  },
+  "fresh_manual_rereview": {
+    "date": "2026-12-07",
+    "method": "Assistant reread each of the 88 available original sample objects, including messages and relevant nested metadata. Disputed source quotations and accepted duplicate counterparts were also inspected. Per-record observations were written from those readings; an automated heuristic replay was not used as a substitute for reading.",
+    "diagnostic_extract_sha256": "b8c4c96aa184013ccc89c3013e0291dc5b6506f872a0060aac46170dc0bcf3d2",
+    "indexing": "Zero-based order of generation_failure records in the supplied diagnostic extract.",
+    "records_accounted_for": 100,
+    "original_outputs_manually_reread": 88,
+    "manual_routing_totals": {
+      "eligible_for_judging": 59,
+      "unresolved_original_reply_missing": 12,
+      "reject": 29
+    },
+    "missing_output_indices": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "eligible_records_with_separate_semantic_attention": [
+      2,
+      18,
+      22,
+      27,
+      32,
+      35,
+      42,
+      48,
+      52,
+      53,
+      59,
+      66,
+      71,
+      74,
+      75,
+      76,
+      77,
+      78,
+      91,
+      92,
+      93,
+      94,
+      95,
+      98
+    ],
+    "interpretation": "Eligible means the revised heuristics should allow semantic judging; it does not mean the conversation is correct or accepted into the filtered dataset. The semantic-attention list records issues observed here and is not an exhaustive scientific fact-check of all statements.",
+    "original_run_modified": false,
+    "heuristic_code_changed_during_this_rereview": false
+  },
+  "summary_before_broad_gate_audit": {
+    "records_accounted_for": 100,
+    "independently_verifiable": 88,
+    "eligible_for_judging": 59,
+    "correctly_retained_rejections": 29,
+    "unresolved_original_replies_missing": 12,
+    "rule_mismatches_after_fixes": 0
+  },
+  "broad_gate_audit": {
+    "current_summary": {
+      "records_accounted_for": 100,
+      "independently_verifiable": 88,
+      "eligible_for_judging": 71,
+      "correctly_retained_rejections": 17,
+      "unresolved_original_replies_missing": 12,
+      "rule_mismatches_after_fixes": 0
+    },
+    "changed_routing_indices": [
+      19,
+      20,
+      23,
+      36,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      67,
+      70
+    ],
+    "reason": "Only unusable conversation structure and identical full conversations remain generation hard gates. Quotations, calculations and question similarity are review notes; the judge sees full actual source evidence and conversation turns.",
+    "prior_manual_reading_preserved": true,
+    "additional_outputs_manually_read": false
+  }
+}

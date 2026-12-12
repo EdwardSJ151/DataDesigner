@@ -29,6 +29,7 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument("--output", type=Path, required=True)
         if name == "budget":
             command.add_argument("--save", type=Path)
+            command.add_argument("--config", type=Path, default=Path(__file__).with_name("config.example.json"))
         if name == "run":
             command.add_argument("--config", type=Path, default=Path(__file__).with_name("config.example.json"))
             command.add_argument("--stage", choices=("all", "generate", "judge"), default="all")
@@ -83,22 +84,36 @@ def main() -> None:
         return
     groups = corpus.groups()
     if args.source_id:
-        unknown = set(args.source_id) - set(corpus.sources)
+        known = {sid for row in corpus.rows.values() for sid in row.get("source_ids", [row["source_id"]])}
+        unknown = set(args.source_id) - known
         if unknown:
             raise ValueError(f"Unknown source IDs: {sorted(unknown)}")
-        groups = [group for group in groups if group["source_id"] in args.source_id]
+        groups = [
+            group
+            for group in groups
+            if any(
+                sid in args.source_id
+                for key in group["chunk_ids"]
+                for sid in corpus.rows[key].get("source_ids", [group["source_id"]])
+            )
+        ]
     if args.pilot_per_type < 0:
         raise ValueError("pilot-per-type cannot be negative")
     if args.pilot_per_type:
         groups = select_pilot(groups, args.pilot_per_type)
     if args.command == "budget":
-        report = budget(groups)
-        scoped_rows = [row for row in corpus.rows.values() if not args.source_id or row["source_id"] in args.source_id]
+        report = budget(groups, load_settings(args.config))
+        scoped_rows = [
+            row
+            for row in corpus.rows.values()
+            if not args.source_id or set(row.get("source_ids", [row["source_id"]])).intersection(args.source_id)
+        ]
         eligible = Counter(row["category"] for row in scoped_rows)
         used = {chunk_id for group in groups for chunk_id in group["chunk_ids"]}
         report.update(
             corpus_fingerprint=corpus.fingerprint,
             eligible_chunks=dict(eligible),
+            generation_eligible_chunks=dict(Counter(corpus.rows[key]["category"] for key in used)),
             structured_tail_chunks=sum(
                 1 for row in scoped_rows if row["category"] == "structured" and row["chunk_id"] not in used
             )

@@ -1,0 +1,41 @@
+{
+  "scope": "Review of DataDesigner recipes and primary judge-method papers; applied only to the existing judge prompt.",
+  "sources": [
+    {
+      "source": "DataDesigner native judge",
+      "paths": [
+        "packages/data-designer-config/src/data_designer/config/column_configs.py",
+        "packages/data-designer-engine/src/data_designer/engine/column_generators/utils/judge_score_factory.py"
+      ],
+      "finding": "Explicit criteria and score descriptions; native schema puts reasoning before the score. Multiple criteria are supported, not mandatory."
+    },
+    {
+      "source": "DataDesigner chart QA and frontier document QA recipes",
+      "paths": [
+        "docs/assets/recipes/chart_qa/chart_qa.py",
+        "docs/assets/recipes/vlm_long_doc/09-frontier-judge-sdg.py"
+      ],
+      "finding": "Check the question and answer against source evidence and task-specific criteria. Chart recipe includes critical-failure checks and an overall score. Visual-only difficulty criteria do not fit ordinary agronomy QA."
+    },
+    {
+      "source": "Prometheus 2, section 3.1",
+      "url": "https://arxiv.org/html/2405.01535v2#S3.SS1",
+      "finding": "Direct assessment uses explicit rubric, verbal feedback before a 1–5 score, and a reference answer.",
+      "scope_difference": "Our private reference contains source passages, not an independently verified reference answer. We do not reproduce the complete Prometheus method."
+    },
+    {
+      "source": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, sections 3.3–3.4",
+      "url": "https://arxiv.org/html/2306.05685v4",
+      "finding": "Documents verbosity bias and candidate-influenced reasoning errors; reference-guided judging mitigated errors in its experiments.",
+      "implication": "Do not reward length. Prompt compliance and valid JSON alone do not establish accuracy; inspect calibration and numerical judgments."
+    },
+    {
+      "source": "G-Eval",
+      "url": "https://aclanthology.org/2023.emnlp-main.153/",
+      "finding": "Uses explicit evaluation criteria, generated evaluation steps and form filling, with probability-weighted scores.",
+      "scope_difference": "Our simple reason/score JSON is not the complete G-Eval procedure; we did not add chain-of-thought generation or probability-weighted scoring."
+    }
+  ],
+  "decision": "Use the native LLMJudgeColumnConfig with one overall Score. Its description combines the shared checks and only the selected category instructions; options define the 1–5 anchors. Native rendering/schema/parsing replace the flat hand-written response grammar. Durable calls, calibration, validation and export compatibility remain.",
+  "limits": "No source establishes that shorter prompts alone fix this checkpoint. No live B200 inference or before/after quality comparison was performed."
+}

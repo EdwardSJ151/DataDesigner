@@ -13,6 +13,44 @@ from pathlib import Path
 
 from jobs.agro_synth.models import DataDesignerBackend
 from jobs.agro_synth.policy import load_settings
+from jobs.agro_synth.sauron.native_judge import decode_native_judgment, render_judge_prompt
+
+
+def verify_native_judge() -> None:
+    """Exercise the native column renderer and parser without making a model request."""
+    prompt = render_judge_prompt({"category": "knowledge_explanation", "messages": []}, {"chunks": []})
+    if "<response_schema>" not in prompt:
+        raise RuntimeError("Native judge response schema was not rendered")
+    response = decode_native_judgment(
+        {"native_response": json.dumps({"overall": {"reasoning": "Parser dependency check.", "score": 3}})}
+    )
+    if response["score"] != 3:
+        raise RuntimeError("Native judge response parser failed")
+
+
+def verify_separate_turns() -> None:
+    """Check both native column types without generating or contacting a server."""
+    from data_designer.engine.column_generators.utils.prompt_renderer import create_response_recipe
+    from data_designer.engine.models.clients.types import AssistantMessage, ChatCompletionResponse
+    from jobs.agro_synth.turns import native, prompts
+
+    probe = prompts.column("probe")
+    if create_response_recipe(probe).parse('{"topics":[]}') != {"topics": []}:
+        raise RuntimeError("Probe schema/parser failed")
+    completion = ChatCompletionResponse(message=AssistantMessage(content="Dependency check"))
+    if native.RESPONSE.validate_python(native.RESPONSE.dump_python(completion, mode="json")) != completion:
+        raise RuntimeError("Completion-cache codec failed")
+    user = prompts.column("user")
+    assistant = prompts.column("assistant")
+    if create_response_recipe(user).parse('{"question":"Q","context":"Visible data"}')["question"] != "Q":
+        raise RuntimeError("User-turn schema/parser failed")
+    if (
+        create_response_recipe(assistant).parse("Final answer") != "Final answer"
+        or not assistant.extract_reasoning_content
+    ):
+        raise RuntimeError("Assistant text/reasoning configuration failed")
+    if "<response_schema>" in prompts.render("assistant", prompts.assistant_task([{"role": "user", "content": "Q"}])):
+        raise RuntimeError("Assistant stage unexpectedly received a generator output schema")
 
 
 def verify_versions(lock: Path) -> dict[str, str]:
@@ -59,6 +97,9 @@ def main() -> None:
     ):
         importlib.import_module(module)
     with sqlite3.connect(":memory:") as db:
+        assert db.execute(
+            "SELECT json_extract(?, '$.record'), json_array('09022', 'Soja')", ('{"record":1}',)
+        ).fetchone() == (1, '["09022","Soja"]')
         db.execute("CREATE TABLE dependency_check (value TEXT PRIMARY KEY)")
         db.execute("INSERT INTO dependency_check VALUES (?)", ("ok",))
     settings = load_settings(Path("jobs/agro_synth/config.qwen.example.json"))
@@ -73,7 +114,21 @@ def main() -> None:
     )
     backend = DataDesignerBackend(settings)
     asyncio.run(backend.close())
-    print(json.dumps({"python": sys.version, "versions": versions, "client_construction": "passed"}, indent=2))
+    verify_native_judge()
+    if os.environ.get("AGRO_GENERATION_REVISION") == "v3":
+        verify_separate_turns()
+    print(
+        json.dumps(
+            {
+                "python": sys.version,
+                "versions": versions,
+                "client_construction": "passed",
+                "native_judge": "passed",
+                "separate_turns": "passed" if os.environ.get("AGRO_GENERATION_REVISION") == "v3" else "not selected",
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

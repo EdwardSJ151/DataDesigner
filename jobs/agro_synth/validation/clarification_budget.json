@@ -1,0 +1,40 @@
+{
+  "corpus_fingerprint": "5bcae1684a9283e7b4d17f6acee34f03328577e8d683ba751da35f62aa515ee1",
+  "clarification": {
+    "assistant_calls_maximum": 1300,
+    "blueprint_calls_maximum": 130,
+    "corpus_chunks": {
+      "mixed": 175,
+      "prose": 464,
+      "structured": 9644
+    },
+    "count": 130,
+    "enabled": true,
+    "fractions": {
+      "mixed": 0.05,
+      "prose": 0.05,
+      "structured": 0.01
+    },
+    "judge_calls_maximum": 130,
+    "max_exchanges": 10,
+    "max_probe_calls": 260,
+    "notes": [
+      "Fractions apply to distinct eligible primary chunks in the selected inputs, separately per pool; each rounds upward.",
+      "Probes run only within their explicit budget; unsupported topics and rejected conversations are not regenerated.",
+      "Pool budgets are independent ceilings; shortfalls are reported without transfer to another pool.",
+      "A user stop decision is a user-stage call without an exported message; both per-role ceilings remain valid.",
+      "Native formatting corrections and transport retries are additional."
+    ],
+    "planned_conversations": 130,
+    "pool_targets": {
+      "mixed": 9,
+      "prose": 24,
+      "structured": 97
+    },
+    "probe_calls_maximum": 260,
+    "topic_overlap_calls_maximum": 130,
+    "total_calls_maximum": 3250,
+    "user_calls_maximum": 1300
+  },
+  "basis": "Distinct eligible primary chunks from the verified local corpus. This is a planning bound, not generated model data."
+}

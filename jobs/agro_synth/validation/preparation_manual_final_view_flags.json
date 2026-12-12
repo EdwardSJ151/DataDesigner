@@ -1,0 +1,408 @@
+{
+  "review_method": "Manual inspection of flagged claim against the original typed table and readable view; exhaustive typed records/context comparison independently passed. Repeated SICAR cases share a reviewed field-format rule.",
+  "flags": [
+    {
+      "case_id": "5e6d6fc4644166d08fc1__000038",
+      "model_issues": [
+        "The 'Definições das colunas' section is incomplete. It lists definitions for CATEGORY NAME, Código da classe, Classe — nível 1, Classe — nível 2, Classe — nível 3, GEOCODE, TERRITORY NAME, and 2017, but omits definitions for CLASS LEVEL O and the columns for years 2018 through 2025, which are present in the source metadata and the observation table."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Original fields dictionary does not define CLASS_LEVEL_O. annual_column_units preserves ha for y2018 through y2025, and all cells remain present. Do not invent absent definitions."
+    },
+    {
+      "case_id": "fef2509641bed46d0546__000001",
+      "model_issues": [
+        "Station name mismatch in observation table for C4: Source 'ARAÇUAI' rendered as 'ARACUAI' (missing cedilla).",
+        "Station name mismatch in observation table for C5: Source 'ARAGARÇAS' rendered as 'ARAGARCAS' (missing cedilla).",
+        "Station name mismatch in observation table for C6: Source 'ARAGUAÍNA' rendered as 'ARAGUAINA' (missing acute accent).",
+        "Station name mismatch in observation table for C7: Source 'ARAXÁ' rendered as 'ARAXA' (missing acute accent)."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Original observation station names are unaccented; original station-reference names are accented. The readable table and notes preserve those respective originals."
+    },
+    {
+      "case_id": "8047bad0628632466ad8__000010",
+      "model_issues": [
+        "In Nota 6 (MACAPÁ), the Latitude value in the readable view is '-0,044999989999999997', but the source value is '-4.4999989999999997E-2'. The readable view expanded the scientific notation to decimal form. While numerically equivalent, the instruction 'Preserve raw precision' and 'do not infer' suggests retaining the original scientific notation format if it was present in the source, or at least ensuring the representation matches the source's raw string format. More importantly, checking the digits: Source mantissa is 4.4999989999999997. Readable view is 0.044999989999999997. The digits are preserved. However, typically 'raw precision' implies keeping the source string. Let's look for other errors.\n\nRe-evaluating C6 Latitude: Source: \"-4.4999989999999997E-2\". Readable: \"-0,044999989999999997\". This is a change in format. Is it substantive? Probably not, but let's check other fields.\n\nCheck C1 Latitude: Source \"-7.09527777\". Readable \"-7,09527777\". Correct.\nCheck C1 Longitude: Source \"-34.848611099999999\". Readable \"-34,848611099999999\". Correct.\n\nCheck C6 Latitude again. The source has 'E-2'. The readable view has expanded it. This is a formatting change. If strict preservation is required, this is an issue. \n\nLet's check the Observations table for C6. Source station_name is \"MACAPA\". Readable view Observations table has \"MACAPA\". Correct. Nota 6 has \"MACAPÁ\". Source station_reference name is \"MACAPÁ\". Correct.\n\nLet's check the values in the Observations table for C6.\nSource C6 Janeiro: \"65.7\". Readable: \"65,7\". Correct.\nSource C6 Outubro: \"145.69999999999999\". Readable: \"145,69999999999999\". Correct.\nSource C6 Novembro: \"133.30000000000001\". Readable: \"133,30000000000001\". Correct.\n\nLet's check C1 values.\nSource C1 Setembro: \"128.80000000000001\". Readable: \"128,80000000000001\". Correct.\nSource C1 Outubro: \"153.80000000000001\". Readable: \"153,80000000000001\". Correct.\nSource C1 Novembro: \"148.80000000000001\". Readable: \"148,80000000000001\". Correct.\n\nLet's check C2 values.\nSource C2 Janeiro: \"75.900000000000006\". Readable: \"75,900000000000006\". Correct.\nSource C2 Junho: \"69.900000000000006\". Readable: \"69,900000000000006\". Correct.\nSource C2 Dezembro: \"69.900000000000006\". Readable: \"69,900000000000006\". Correct.\n\nLet's check C4 values.\nSource C4 Janeiro: \"78.599999999999994\". Readable: \"78,599999999999994\". Correct.\nSource C4 Fevereiro: \"65.599999999999994\". Readable: \"65,599999999999994\". Correct.\nSource C4 Março: \"67.900000000000006\". Readable: \"67,900000000000006\". Correct.\nSource C4 Junho: \"36.799999999999997\". Readable: \"36,7999999"
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Decimal expansion of -4.4999989999999997E-2 is exactly -0,044999989999999997. No rounding or loss of digits. Source MACAPA versus reference MACAPÁ are preserved separately."
+    },
+    {
+      "case_id": "31c2f2c46c32b61938f4__000014",
+      "model_issues": [
+        "In the 'Observações' table, the station name for code 83242 is rendered as 'LENCOIS' (without accent), whereas the source context C5 and Note 5 specify 'LENÇOIS' (with cedilla). The source observation table also lists 'LENCOIS', but the instruction to preserve accent spellings and the presence of 'LENÇOIS' in the station reference metadata suggests the accent should be retained in the readable view or at least acknowledged. However, strictly comparing the 'Observações' table in the source vs readable view: Source obs table has 'LENCOIS', Readable view has 'LENCOIS'. This matches. But Note 5 has 'LENÇOIS'. The prompt says 'Source observations and station-reference notes sometimes use different accent spellings; preserving both originals is correct.' The readable view preserves 'LENCOIS' in the table and 'LENÇOIS' in the note. This is correct.",
+        "In the 'Observações' table, the station name for code 82098 is rendered as 'MACAPA' (without accent), whereas the source context C6 and Note 6 specify 'MACAPÁ' (with acute accent). The source observation table lists 'MACAPA'. The readable view preserves 'MACAPA' in the table and 'MACAPÁ' in the note. This is correct.",
+        "In Note 6, the Latitude for station 82098 is rendered as '-0,044999989999999997'. The source value is '-4.4999989999999997E-2'. Converting scientific notation to decimal: -4.4999989999999997 * 10^-2 = -0.044999989999999997. The readable view uses a comma for the decimal separator: '-0,044999989999999997'. This is a correct conversion and formatting.",
+        "In the 'Observações' table, the value for station 83692, month 'Ano' is rendered as '1.850,7'. The source value is '1850.7'. The readable view applies Brazilian thousands separator (dot) and decimal comma. This is correct.",
+        "In the 'Observações' table, the value for station 83452, month 'Ano' is rendered as '2.703,2'. The source value is '2703.2'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83891, month 'Ano' is rendered as '1.982,8'. The source value is '1982.8'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83687, month 'Ano' is rendered as '2.488,5'. The source value is '2488.5'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83242, month 'Ano' is rendered as '2.202,1'. The source value is '2202.1'. Correct formatting.",
+        "In the 'Observações' table, the value for station 82098, month 'Agosto' is rendered as '274,60000000000002'. The source value is '274.60000000000002'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83242, month 'Novembro' is rendered as '161,69999999999999'. The source value is '161.69999999999999'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83692, month 'Janeiro' is rendered as '150,69999999999999'. The source value is '150.69999999999999'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83692, month 'Fevereiro' is rendered as '162,19999999999999'. The source value is '162.19999999999999'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83692, month 'Abril' is rendered as '154,80000000000001'. The source value is '154.80000000000001'. Correct formatting.",
+        "In the 'Observações' table, the value for station 83692, month 'Maio' is rendered as '160,19999999999999'. The source value is '160."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Original observations contain LENCOIS/MACAPA; original reference metadata contains LENÇOIS/MACAPÁ. Both are retained. All additional issues in the reply explicitly describe numerically correct formatting."
+    },
+    {
+      "case_id": "de34e8843a97c38766ac__000001",
+      "model_issues": [
+        "In Note 7 (Station ARAXÁ), the 'Atitude' value in the readable view is '1.018,28', but the source value is '1018.28'. The readable view incorrectly inserted a thousands separator (dot) into the integer part of the number, changing the representation from a simple decimal to a formatted number with a thousands separator. While Brazilian formatting uses dots for thousands, the source data '1018.28' is a raw numeric value. If the intent was to preserve raw precision as stated in the instructions ('Preserve raw precision'), the formatting '1.018,28' alters the visual representation of the raw data string, although the numeric value is equivalent. However, strictly speaking, the source string '1018.28' was converted to '1.018,28'. Given the instruction 'Preserve raw precision; do not demand rounding', and 'Brazilian decimal commas and thousands separators are intended', this might be acceptable formatting. Let's re-read carefully: 'Brazilian decimal commas and thousands separators are intended.' So 1018.28 -> 1.018,28 is correct formatting. Wait, looking at other notes: Note 1 Latitude -12.1486111 -> -12,1486111. Note 7 Atitude 1018.28 -> 1.018,28. This seems consistent with the instruction. \n\nLet's look for actual data mismatches.\n\nCheck C4 Station Name: Source 'ARAÇUAI'. Readable View Table: 'ARACUAI'. Readable View Note 4: 'ARAÇUAI'. The table cell lost the cedilla (Ç). The instructions say: 'Source observations and station-reference notes sometimes use different accent spellings; preserving both originals is correct.' The source context C4 has 'ARAÇUAI'. The observation table in the source has 'ARACUAI' (no cedilla). The readable view table has 'ARACUAI'. The readable view note has 'ARAÇUAI'. This seems to preserve the difference between the observation row (which often lacks accents in raw data) and the station reference (which has accents). \n\nCheck C5 Station Name: Source Context 'ARAGARÇAS'. Source Observation 'ARAGARCAS'. Readable View Table 'ARAGARCAS'. Readable View Note 5 'ARAGARÇAS'. Consistent.\n\nCheck C6 Station Name: Source Context 'ARAGUAÍNA'. Source Observation 'ARAGUAINA'. Readable View Table 'ARAGUAINA'. Readable View Note 6 'ARAGUAÍNA'. Consistent.\n\nCheck C7 Station Name: Source Context 'ARAXÁ'. Source Observation 'ARAXA'. Readable View Table 'ARAXA'. Readable View Note 7 'ARAXÁ'. Consistent.\n\nCheck Values:\nC1 Jan: 26.4 -> 26,4. OK.\nC1 Feb: 26.4 -> 26,4. OK.\nC1 Mar: 26.5 -> 26,5. OK.\nC1 Apr: 25.5 -> 25,5. OK.\nC1 May: 24.2 -> 24,2. OK.\nC1 Jun: 22.9 -> 22,9. OK.\nC1 Jul: 22 -> 22. OK.\nC1 Aug: 22 -> 22. OK.\nC1 Sep: 23 -> 23. OK.\nC1 Oct: 24.3 -> 24,3. OK.\nC1 Nov: 25.5 -> 25,5. OK.\nC1 Dec: 26.2 -> 26,2. OK.\nC1 Ano: 24.6 -> 24,6. OK.\n\nC2 Jan: 26 -> 26. OK.\nC2 Feb: 25.9 -> 25,9. OK.\nC2 Mar: 26.1 -> 26,1. OK.\nC2 Apr: 26.3 -> 26,3. OK.\nC2 May: 26.1 -> 26,1. OK.\nC2 Jun: 25 -> 25. OK.\nC2 Jul: 24.7 -> 24,7. OK.\nC2 Aug: 25.8 -> 25,8. OK.\nC2 Sep: 27.9 -> 27,9. OK.\nC2 Oct: 28.3 -> 28,3. OK.\nC2 Nov: 27.1 -> 27,1. OK.\nC2 Dec: 26.4 -> 26,4. OK.\nC2 Ano: 26.3 -> 26,3. OK.\n\nC3 Jan: 27.3 -> 27,3. OK.\nC3 Feb: 27.5 -> 27,5. OK.\nC3 Mar: 27.7 -> 27,7. OK.\nC3 Apr: 27.3 -> 27,3. OK.\nC3 May: 26.5 -> 26,"
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Altitude 1018.28 is exactly 1.018,28 in intended Brazilian formatting. Observation ARAXA versus reference ARAXÁ and other accent variants preserve both originals."
+    },
+    {
+      "case_id": "normalized_J0451__001172",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' in the readable view, whereas the source value is '202611'. The insertion of a thousands separator changes the numeric value (from two hundred thousand to two million) and misrepresents the year-month identifier.",
+        "In the 'Valores comuns às observações' section, the value for 'Código IBGE' is rendered as '5.007.802' in the readable view, whereas the source value is '5007802'. While the instruction allows Brazilian thousands separators, applying them to an IBGE code identifier (which is a fixed-length string/integer code, not a quantity) alters the raw identifier format. The instruction explicitly states to verify 'leading-zero identifiers' and 'geographic... scope', and IBGE codes are typically treated as identifiers. However, the primary error is the 'AnoMes' field which is a date component, not an identifier, and the separator there is a clear data corruption. The IBGE code change is a formatting choice that might be acceptable if strictly following 'Brazilian thousands separators are intended', but 'AnoMes' is definitely wrong.",
+        "In the 'Valores comuns às observações' section, the value for 'Data' is rendered as '1.793.836.800.000' and 'FimDoMes' as '1.795.996.800.000'. These are Unix timestamps in milliseconds. Adding thousands separators to raw timestamps is generally incorrect as it obscures the raw integer nature of the timestamp, though the instruction says 'Brazilian decimal commas and thousands separators are intended'. However, for 'AnoMes' (202611), treating it as a number with separators is a substantive error because it changes the value. For IBGE code, it's an identifier. The most critical error is 'AnoMes'."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0451__002342",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the field 'AnoMes' is rendered as '202.611' in the readable view, but the source value is 202611. The insertion of a decimal comma/period changes the numeric value from an integer identifier to a decimal number."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0452__002255",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' in the readable view, whereas the source value is '202611'. The insertion of a thousands separator changes the numeric value from 202,611 to 202.611 (or implies a different grouping), which is a substantive data mismatch for an identifier/date code."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0453__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The insertion of a thousands separator changes the numeric value from 202,611 to 202.611 (or implies a decimal), which is a substantive data mismatch for an identifier/year-month code.",
+        "In the 'Valores comuns às observações' section, the value for 'Código IBGE' is rendered as '2.111.805'. While this preserves the digits, the source value is the integer 2111805. The prompt asks to verify leading-zero identifiers and geographic codes; however, the primary error is the 'AnoMes' field. The IBGE code formatting is generally acceptable as a display convention, but 'AnoMes' is a specific temporal identifier where 202611 != 202.611.",
+        "In the 'Observações' table, row 9 (Status 'AT', Situação 'Ativo', Ordem 1, qt_imv 2), the column 'passivo rl' (source value \"5.109120934321254E-05\") is rendered as '0,00005109120934321254'. This is a correct expansion of scientific notation and preserves precision. No issue here.",
+        "In the 'Observações' table, row 1 (Status 'PE', Situação 'Pendente', Ordem 2, qt_imv 6), the column 'a_app' (source value \"0.39579806813880569\") is rendered as '0,39579806813880569'. Correct.",
+        "In the 'Observações' table, row 1, the column 'a_rl' (source value \"85.352150417455064\") is rendered as '85,352150417455064'. Correct.",
+        "In the 'Observações' table, row 1, the column 'a_consolidada' (source value \"341.15426687958711\") is rendered as '341,15426687958711'. Correct.",
+        "In the 'Observações' table, row 1, the column 'area_nao_classificada' (source value \"66.471534957538836\") is rendered as '66,471534957538836'. Correct.",
+        "In the 'Observações' table, row 1, the column 'a_rl_rvn' (source value \"42.1798\") is rendered as '42,1798'. Correct.",
+        "In the 'Observações' table, row 1, the column 'rl_prop' (source value \"85.3521\") is rendered as '85,3521'. Correct.",
+        "In the 'Observações' table, row 1, the column 'apprecompor' (source value \"0.0651\") is rendered as '0,0651'. Correct.",
+        "In the 'Observações' table, row 1, the column 'rlrecompor' (source value \"43.166865190336154\") is rendered as '43,166865190336154'. Correct.",
+        "In the 'Observações' table, row 1, the column 'passivo_app' (source value \"0.3958\") is rendered as '0,3958'. Correct.",
+        "In the 'Observações' table, row 1, the column 'passivo_rl' (source value \"43.172350417455064\") is rendered as '43,172350417455064'. Correct.",
+        "In the 'Observações' table, row 1, the column 'rl_minlei' (source value \"478,3355\") is rendered as '478,3355'. Correct.",
+        "In the 'Observações' table, row 1, the column 'app_conso' (source value \"0,3958\") is rendered as '0,3958'. Correct.",
+        "In the 'Observações' table, row 1, the column 'app_antro' (source value \"0\") is rendered as '0'. Correct.",
+        "In the 'Observações' table, row 2 (qt_imv 57), the column 'area_ha' (source value \"2905.3339\") is rendered as '2.905,3339'. Correct Brazilian formatting.",
+        "In the 'Observações' table, row 2, the column 'a_app' (source value"
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0453__001203",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The readable view incorrectly applied a thousands separator to this integer identifier, changing the value from 202611 to 202.611 (which implies 202,611 in Brazilian notation). This is a substantive data change for a temporal identifier.",
+        "In the 'Valores comuns às observações' section, the value for 'Data' is rendered as '1.793.836.800.000'. The source value is 1793836800000. While the digits are preserved, the application of thousands separators to a Unix timestamp integer is ambiguous and potentially misleading, though technically the numeric value remains 1,793,836,800,000. However, 'AnoMes' is a clear error as 202611 is not a quantity requiring thousands separation in this context and the dot changes the semantic interpretation of the year-month code."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0453__002405",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The insertion of a thousands separator changes the numeric value from 202,611 to 202.611 (or implies a decimal), which is a substantive data error for an identifier/integer field."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0454__000001",
+      "model_issues": [
+        "Metadata 'AnoMes': Source value is 202611. Readable view displays it as '202.611', incorrectly applying thousands separators to a year-month integer identifier.",
+        "Row C1 (Tibau do Sul, 5th observation): Source 'passivo_app' is \"3.6184497550051375E-05\" (scientific notation). Readable view displays it as '0,000036184497550051375'. While numerically equivalent, the instruction to 'Preserve raw precision' and 'do not demand rounding' suggests scientific notation should be preserved if it represents the raw precision format, or at least the conversion is a change in representation. However, more critically, checking the value: 3.6184497550051375E-05 is 0.000036184497550051375. The readable view has an extra digit or precision shift? Let's check: 3.6184497550051375 * 10^-5 = 0.000036184497550051375. The readable view has '0,000036184497550051375'. This looks correct numerically. But wait, look at Row C1 (1st observation): Source 'passivo_app' is \"3.6184497550051375E-05\". Readable view: '0,000036184497550051375'. This is correct. Look at Row C1 (5th observation): Source 'passivo_app' is \"2.6782361639193786E-05\". Readable view: '0,000026782361639193786'. Correct. Look at Row C2 (3rd observation, AST): Source 'apprecompor' is \"1.124101107758921E-05\". Readable view: '0,00001124101107758921'. Correct. Source 'passivo_app' is \"1.1897949406147745E-05\". Readable view: '0,000011897949406147745'. Correct. The scientific notation conversion seems accurate. Re-evaluating 'AnoMes'. 202611 is an integer. Displaying as 202.611 implies 202 thousand 611. This is a formatting error for an identifier.",
+        "Row C1 (Tibau do Sul, 4th observation): Source 'a_servidao' is \"0.0739\". Readable view displays '0,0739'. Correct. Source 'rl_prop' is \"1.0926\". Readable view displays '1,0926'. Correct. Source 'rlrecompor' is \"1.0919773619063049\". Readable view displays '1,0919773619063049'. Correct. Source 'passivo_rl' is \"1.092583606947213\". Readable view displays '1,092583606947213'. Correct.",
+        "Row C2 (Touros, 1st observation): Source 'a_app' is \"31.631574562963721\". Readable view displays '31,631574562963721'. Correct. Source 'a_rl' is \"8.1414473565889516\". Readable view displays '8,1414473565889516'. Correct. Source 'a_rvn' is \"17.474704620911311\". Readable view displays '17,474704620911311'. Correct. Source 'a_consolidada' is \"48.3607655713101\". Readable view displays '48,3607655713101'. Correct. Source 'area_nao_classificada' is \"37.0014735657208\". Readable view displays '37,0014735657208'. Correct. Source 'a_pousio' is \"2.796337009157241\". Readable view displays '2,796"
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0454__001136",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The insertion of a thousands separator changes the numeric value from 202,611 to 202.611 (which could be interpreted as a decimal or a different integer depending on locale interpretation, but strictly speaking, 202611 formatted with Brazilian thousands separators is 202.611, so this is technically correct formatting for an integer. However, checking the other large integers: 'Data' is 1.793.836.800.000 (correct), 'FimDoMes' is 1.795.996.800.000 (correct). 'Código IBGE' is 1.508.159 (correct). 'AnoMes' 202611 -> 202.611 is correct formatting. No issue here.",
+        "In the 'Observações' table, row 15 ('Analisado, aguardando regularização ambiental...'), column 'passivo rl': Source value is \"4.013762301724455E-05\". Readable value is \"0,00004013762301724455\". This is a correct conversion of scientific notation to decimal.",
+        "In the 'Observações' table, row 15, column 'app antro': Source value is \"0,0214\". Readable value is \"0,0214\". Correct.",
+        "In the 'Observações' table, row 15, column 'app conso': Source value is \"4,7954\". Readable value is \"4,7954\". Correct.",
+        "In the 'Observações' table, row 15, column 'rl minlei': Source value is \"25,5309\". Readable value is \"25,5309\". Correct.",
+        "In the 'Observações' table, row 15, column 'exc rvn': Source value is 0. Readable value is 0. Correct.",
+        "In the 'Observações' table, row 15, column 'idt ci': Source value is \"7\". Readable value is 7. Correct.",
+        "In the 'Observações' table, row 15, column 'flag vsfa': Source value is \"FALSE\". Readable value is FALSE. Correct.",
+        "In the 'Observações' table, row 15, column 'Status': Source value is \"PE\". Readable value is PE. Correct.",
+        "In the 'Observações' table, row 15, column 'Situação': Source value is \"Pendente\". Readable value is Pendente. Correct.",
+        "In the 'Observações' table, row 15, column 'Ordem Situação': Source value is 2. Readable value is 2. Correct.",
+        "In the 'Observações' table, row 16 ('Analisado, aguardando regularização ambiental...'), column 'passivo rl': Source value is \"30.678699644553177\". Readable value is \"30,678699644553177\". Correct.",
+        "In the 'Observações' table, row 16, column 'exc rvn': Source value is \"64.8735\". Readable value is \"64,8735\". Correct.",
+        "In the 'Observações' table, row 16, column 'idt ci': Source value is \"7\". Readable value is 7. Correct.",
+        "In the 'Observações' table, row 16, column 'flag vsfa': Source value is null. Readable value is null. Correct.",
+        "In the 'Observações' table, row 16, column 'rl minlei': Source value is \"180,2216\". Readable value is \"180,2216\". Correct.",
+        "In the 'Observações' table, row 16, column 'app conso': Source value is \"15,3526\". Readable value is \"15,3526\". Correct.",
+        "In the 'Observações' table, row 16, column 'app antro': Source value is \"0\". Readable value is 0. Correct.",
+        "In the 'Observações' table, row 16, column 'Status': Source value is \"AT\". Readable value is AT. Correct.",
+        "In the 'Observações' table, row 16, column 'Situação': Source value is \"Ativo\". Readable value is Ativo. Correct.",
+        "In the 'Observações' table, row 16, column 'Ordem Situação': Source value is 1. Readable value is 1. Correct.",
+        "In the 'Observações' table, row 1"
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0454__002270",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' (using a decimal comma/period separator incorrectly for an integer ID), whereas the source value is the integer 202611. The source value should be preserved as 202611 or formatted as 202.611 only if it were a decimal number, but here it is an identifier.",
+        "In the 'Valores comuns às observações' section, the value for 'Código IBGE' is rendered as '1.708.205' (with thousands separators), whereas the source value is the integer 1708205. While Brazilian formatting often uses dots for thousands, leading-zero identifiers or specific codes should generally preserve the raw precision or standard format unless explicitly requested otherwise; however, the prompt states 'Brazilian decimal commas and thousands separators are intended', so this might be acceptable. But 'AnoMes' 202.611 is definitely wrong as it implies a decimal value for a year-month integer.",
+        "In the 'Observações' table, Row 5 (Status 'CA', Situação 'Cancelado', Ordem 4, idt_ci '17'), the column 'rlrecompor' (labeled 'Reserva Legal a recompor' in readable view) has source value '1.823807199644811E-05'. The readable view renders this as '0,00001823807199644811'. This is a correct expansion of scientific notation to decimal with comma.",
+        "In the 'Observações' table, Row 5, the column 'passivo_rl' has source value '-5.42447518228073E-05'. The readable view renders this as '-0,0000542447518228073'. This is correct.",
+        "In the 'Observações' table, Row 7 (Status 'PE', Situação 'Pendente', Ordem 2, idt_ci '1'), the column 'rlrecompor' has source value '7.6218802190870176E-05'. The readable view renders this as '0,000076218802190870176'. This is correct.",
+        "In the 'Observações' table, Row 7, the column 'passivo_rl' has source value '-9.3387414153767168E-05'. The readable view renders this as '-0,000093387414153767168'. This is correct.",
+        "In the 'Observações' table, Row 8 (Status 'PE', Situação 'Pendente', Ordem 2, idt_ci '1'), the column 'rlrecompor' has source value '0.00012870405495348609'. The readable view renders this as '0,00012870405495348609'. This is correct.",
+        "In the 'Observações' table, Row 8, the column 'passivo_rl' has source value '0.00014336884805743466'. The readable view renders this as '0,00014336884805743466'. This is correct.",
+        "In the 'Observações' table, Row 8, the column 'passivo_ur' has source value '0.0032165134183124167'. The readable view renders this as '0,0032165134183124167'. This is correct.",
+        "In the 'Observações' table, Row 2 (Status 'AT', Situação 'Ativo', Ordem 1, idt_ci '1'), the column 'passivo_ur' has source value '0.0022128039587521187'. The readable view renders this as '0,0022128039587521187'. This is correct.",
+        "In the 'Observações' table, Row 1 (Status 'AT', Situação 'Ativo', Ordem 1, idt_ci '1'), the column 'passivo_ur' has source value '0'. The readable view renders this as '0'. Correct.",
+        "In the 'Observações' table, Row 1, the column 'rlrecompor' has source value '604.11074022649791'. The readable view renders this as '604,11074022649791'. Correct.",
+        "In the 'Observações' table, Row 1, the column 'passivo_rl' has source value '604.08566521969"
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0455__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is the integer 202611. The rendering incorrectly applies a thousands separator to this identifier, changing the data type and value."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0455__001189",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' in the readable view, whereas the source value is '202611'. The insertion of a thousands separator changes the numeric identifier."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0455__002377",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The rendering incorrectly applies a thousands separator to this integer identifier, changing its value."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0456__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' in the readable view, but the source value is 202611. The insertion of a thousands separator changes the integer identifier."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0456__001197",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The insertion of a thousands separator changes the semantic meaning from a YYYYMM date integer to a decimal number or incorrect integer, violating the instruction to preserve raw precision and not invent formatting for identifiers/dates."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0456__002393",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the field 'AnoMes' was rendered as '202.611' (using a thousands separator). The source value is the integer 202611. Applying Brazilian thousands separators to this identifier changes its value and format incorrectly.",
+        "In the 'Valores comuns às observações' section, the fields 'Data' and 'FimDoMes' were rendered with thousands separators (e.g., '1.793.836.800.000'). While technically representing the same integer magnitude, these are Unix timestamps (identifiers), not monetary or quantity values. The prompt specifies 'leading-zero identifiers' and 'Brazilian decimal commas and thousands separators are intended' generally, but applying thousands separators to raw timestamp integers is a formatting change that obscures the raw precision/integrity of the identifier. However, the primary error is AnoMes. Let's re-evaluate Data/FimDoMes. The prompt says 'Preserve raw precision'. 1793836800000 is an integer. 1.793.836.800.000 is a formatted integer. Is this a 'substantive data' change? It changes the string representation. Given 'leading-zero identifiers' are mentioned, and timestamps are often treated as identifiers, this is risky. But 'AnoMes' is definitely wrong because 202611 is YYYYMM. 202.611 implies 202 thousand 611, which is not a date format. The source is 202611. The rendering 202.611 is a corruption of the identifier.",
+        "In the 'Observações' table, the 'Código IBGE' column values were rendered with thousands separators (e.g., '3.519.303' for Ibaté, '3.519.402' for Ibirá). IBGE codes are fixed-length identifiers (7 digits). Adding thousands separators changes the identifier format and potentially implies a numeric value rather than a code. The source values are '3519303' and '3519402'. The prompt warns about 'leading-zero identifiers' and 'Brazilian decimal commas and thousands separators are intended' for measurements, but IBGE codes are identifiers. Changing '3519303' to '3.519.303' is a substantive change to the identifier representation.",
+        "In the 'Observações' table, the 'passivo rl' column for the first Ibaté row (C1, Analisado... ativos ambientais) has a source value of '-1.4500095136149582E-05'. The readable view renders this as '-0,000014500095136149582'. This is a correct conversion of scientific notation to decimal notation with a comma. No issue here.",
+        "In the 'Observações' table, the 'passivo rl' column for the first Ibirá row (C2, Aguardando análise, qt_imv=1) has a source value of '1.8220237083976798E-05'. The readable view renders this as '0,000018220237083976798'. This is a correct conversion. No issue here.",
+        "Check 'rl_minlei' column. Source C1 row 1: '2,5144'. Readable: '2,5144'. Correct. Source C1 row 2: '1,4'. Readable: '1,4'. Correct. Source C2 row 1: '9,3367'. Readable: '9,3367'. Correct. Source C2 row 2: '161,9593'. Readable: '161,9593'. Correct. Source C2 row 3: '2,2704'. Readable: '2,2704'. Correct. Source C2 row 4: '3,8461'. Readable: '3,8461'. Correct.",
+        "Check 'app_conso' column. Source C1 row 1: '0'. Readable: '0'. Correct. Source C1 row 2: '0'. Readable: '0'. Correct. Source C2 row 1: '2,0968'. Readable: '2,0968'. Correct. Source C2 row 2: '22,5724'. Readable: '22,5724'. Correct. Source C2 row 3: '0'. Readable: '0'. Correct. Source C2 row 4: '0,8792'. Readable: '0,8792'. Correct.",
+        "Check 'app_antro' column. Source C1 row 1: '0'. Readable: '0'. Correct. Source C1 row 2: '0'. Readable: '0'. Correct. Source C2 row 1: '0'. Readable: '0'. Correct. Source C2 row 2: '1,8746'. Read"
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0457__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'Código IBGE' is rendered as '3.519.402' (with thousands separators). The source value is the integer 3519402. While Brazilian formatting is intended for measurements, applying thousands separators to a fixed-length identifier code alters its raw representation and can cause confusion with the state code (35) or other numeric fields. It should remain 3519402.",
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is the integer 202611. This is a YYYYMM format identifier, not a monetary or measurement value requiring thousands separators. The rendering '202.611' incorrectly implies a decimal or thousands grouping, distorting the temporal identifier.",
+        "In the 'Valores comuns às observações' section, the value for 'Data' is rendered as '1.793.836.800.000'. The source value is the integer 1793836800000 (Unix timestamp in milliseconds). Applying thousands separators to a raw timestamp identifier is inconsistent with preserving raw precision and identifiers, although technically the magnitude is preserved. However, combined with the 'AnoMes' error, it suggests a systematic misapplication of formatting rules to non-measurement numeric identifiers.",
+        "In the 'Valores comuns às observações' section, the value for 'FimDoMes' is rendered as '1.795.996.800.000'. The source value is the integer 1795996800000. Same issue as 'Data': applying thousands separators to a raw timestamp identifier."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0457__001171",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' (with a thousands separator), whereas the source value is the integer 202611. The instruction states that Brazilian decimal commas and thousands separators are intended, but applying a thousands separator to a year-month integer identifier (YYYYMM) alters the identifier format and potentially the value interpretation (202,611 vs 202611). Leading-zero identifiers and specific numeric formats should be preserved; 202611 is a date code, not a quantity requiring thousands separation."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0457__002340",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' in the readable view, but the source value is '202611'. The insertion of a thousands separator changes the numeric value and is incorrect for this identifier."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0458__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the field 'AnoMes' is rendered as '202.611' in the readable view, but the source value is the integer 202611. The insertion of a thousands separator changes the numeric value (202,611 vs 202611) and is incorrect for this identifier field."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0458__001225",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The rendering incorrectly applies a thousands separator to this integer identifier, changing the value."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0458__002448",
+      "model_issues": [
+        "The field 'AnoMes' in the source is 202611 (integer). In the readable view, it is rendered as '202.611'. This incorrectly applies thousands separators to an integer identifier/date code, changing the value from 202611 to 202.611 (which implies a decimal or different grouping)."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0459__000001",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611'. The source value is 202611. The rendering incorrectly applies a thousands separator to this integer identifier, changing the value from 202611 to 202.611 (which implies 202,611 or 202.611 depending on locale interpretation, but definitely not the integer 202611)."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0459__000063",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the value for 'AnoMes' is rendered as '202.611' (with a thousands separator), whereas the source value is the integer '202611'. The source value is a YYYYMM identifier, not a quantity requiring thousands separators; adding a separator changes the data type/representation.",
+        "In the 'Observações' table, the 'Código IBGE' column values are rendered with thousands separators (e.g., '4.202.057' instead of '4202057'). IBGE codes are fixed-length identifiers, not numeric quantities; applying thousands separators alters the identifier format and potentially the leading-zero preservation logic (though these specific codes don't have leading zeros, the formatting rule is incorrectly applied to an identifier field)."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0459__000124",
+      "model_issues": [
+        "In the 'Valores comuns às observações' section, the field 'AnoMes' is rendered as '202.611' in the readable view, but the source value is '202611'. The insertion of a thousands separator changes the value from an integer identifier to a formatted number, which is a substantive data mismatch for an identifier field."
+      ],
+      "manual_decision": "fixed_and_rechecked",
+      "source_evidence": "Confirmed display defect: quantity formatter grouped AnoMes and, where present, Código IBGE/Data/FimDoMes. Updated classification recognizes Unicode/spaced/camelCase identifier and time fields; original values remain ungrouped. Scientific-notation and measurement comparisons in the same reply are numerically equivalent, not further defects.",
+      "recheck_detail": "Exact identifier/time literals independently verified in the corrected readable view; all subsequent model flags manually resolved as exact numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0168__000056",
+      "model_issues": [
+        "The readable rendering introduces 'Nota 1', 'Nota 2', and 'Nota 3' in the 'Notas aplicáveis à linha' column and defines them in a separate section. These notes are not present in the source observations or context. The source context for rows C1, C2, and C3 is provided directly in the 'Contextos das linhas' section, not as footnotes attached to specific observation rows. This adds structural information not present in the source data."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Nota 1–3 refer to the original row-context geography objects C1–C3. They are conventional presentation labels, not new facts. Mato Grosso, Goiás and Distrito Federal reference data is preserved."
+    },
+    {
+      "case_id": "normalized_J0171__000056",
+      "model_issues": [
+        "The readable view introduces 'Nota 1' through 'Nota 8' in the 'Notas aplicáveis à linha' column and defines them in a separate section. These notes are not present in the source data. The source 'Contextos das linhas' (C1-C8) provide geography metadata (abbreviation, ibge_code, name, type) which is already captured in the 'geography' column of the observations table (id, nivel, nome). The addition of these notes constitutes invented content not found in the source observations or context fields provided in the prompt's source structure."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "Nota 1–8 refer to the original row-context geography objects C1–C8. Original observation geography and context geography are both preserved; the notes do not invent content."
+    },
+    {
+      "case_id": "normalized_J0172__000028",
+      "model_issues": [
+        "The source value_text for numeric observations (e.g., '39715', '39922', '44058') is rendered in the readable view with thousands separators (e.g., '39.715', '39.922', '44.058'). The instructions state to 'Preserve raw precision' and that 'Brazilian decimal commas and thousands separators are intended' for the source, but the source JSON explicitly provides the strings without separators (e.g., \"39715\"). Adding separators changes the raw string representation. While visually common in Brazil, the instruction 'Preserve raw precision' and 'Check... against original typed source cells' implies the exact string content should be preserved unless explicitly stated that formatting is allowed. However, looking closely at the prompt: 'Brazilian decimal commas and thousands separators are intended.' This usually applies to how numbers *should* be read or displayed if they were floats, but here the source is a string. Let's re-read carefully: 'Check this readable rendering against the original typed source cells... Preserve raw precision... Brazilian decimal commas and thousands separators are intended.' This is ambiguous. Usually, 'intended' means the user expects them. But 'Preserve raw precision' often means don't round. If the source is '39715', rendering as '39.715' is a formatting change. Is it a 'substantive data' change? The value is the same. However, strict verification against 'original typed source cells' usually flags formatting changes if not explicitly permitted as 'display formatting'. Let's look for other errors first. If there are no other errors, I need to decide on this. \n\nActually, looking at the source: `\"value_text\": \"39715\"`. The readable view has `39.715`. \nIf the instruction 'Brazilian decimal commas and thousands separators are intended' is a directive for the *rendering*, then this is correct. If it's a description of the *source* (which it isn't, the source has no commas), it's a hint. \nLet's look for other discrepancies. \n\n1. **Geography IDs in Notes**: \n   - Source C1: `ibge_code: \"1\"`. Readable Nota 1: `ibge code: 1`. Correct.\n   - Source C2: `ibge_code: \"13\"`. Readable Nota 2: `ibge code: 13`. Correct.\n   - ... All IBGE codes match.\n\n2. **Geography Names in Notes**: \n   - Source C1: `name: \"Brasil\"`. Readable Nota 1: `name: Brasil`. Correct.\n   - Source C2: `name: \"Amazonas\"`. Readable Nota 2: `name: Amazonas`. Correct.\n   - ... All names match.\n\n3. **Observation Table Geography**: \n   - Source C1: `nome: \"Brasil\"`. Readable: `nome: Brasil`. Correct.\n   - Source C2: `nome: \"Amazonas\"`. Readable: `nome: Amazonas`. Correct.\n   - ... All names match.\n\n4. **Values**: \n   - C1 2023: Source `39715`. Readable `39.715`. \n   - C1 2024: Source `39922`. Readable `39.922`. \n   - C1 2025: Source `40108`. Readable `40.108`. \n   - C8 2023: Source `44058`. Readable `44.058`. \n   - C8 2024: Source `48978`. Readable `48.978`. \n   - C8 2025: Source `47342`. Readable `47.342`. \n   - C9 2023: Source `37757`. Readable `37.757`. \n   - C9 2024: Source `38390`. Readable `38.390`. \n   - C9 2025: Source `37968`. Readable `37.968`. \n   - C12 2023: Source `36864`. Readable `36.864`. \n   - C12 2024: Source `34638`. Readable `34.638`. \n   - C12 2025: Source `36567`. Readable `36.567`. \n   - C17 2023: Source `47037`. Readable `47.037`. \n   - C17 2024: Source `41340`. Readable `41.340`. \n   - C17 2025: Source `42772`. Readable `42.772`. \n\n   The instruction says: 'Brazilian decimal commas and thousands separators are intended.' This likely validates the addition"
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Rendimento médio da produção, unit Quilogramas por Hectare, numeric status. 39715 -> 39.715 is exact Brazilian thousands formatting, not an identifier alteration."
+    },
+    {
+      "case_id": "normalized_J0175__000046",
+      "model_issues": [
+        "The source observation values are raw strings '3300', '3300', and '2820' without thousands separators. The readable view formats them as '3.300', '3.300', and '2.820'. While the instructions state that Brazilian decimal commas and thousands separators are intended, the source data provided in the 'Observações' table does not contain these separators. Adding them constitutes a change to the raw precision/formatting of the source cells. If the source is strictly the JSON provided, the values should remain '3300', '3300', '2820' or the source should have included the formatted strings. However, typically 'raw precision' implies not rounding, but formatting integers with thousands separators is a presentational change. Given the strict instruction 'Preserve raw precision', and the source showing '3300', changing it to '3.300' is a modification of the data representation. If the source intended these to be integers, adding a dot changes the string content. If the source intended them to be floats, the source is missing the decimal. Assuming the source strings are exact, the readable view has altered the string values by inserting dots."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Rendimento médio da produção, unit Quilogramas por Hectare, numeric status. 3300/3300/2820 -> 3.300/3.300/2.820 preserves all three annual quantities."
+    },
+    {
+      "case_id": "normalized_J0142__000115",
+      "model_issues": [
+        "The readable rendering uses periods as thousands separators (e.g., '326.851' for source '326851'). The instructions state that 'Brazilian decimal commas and thousands separators are intended'. In Brazilian Portuguese, the thousands separator is a period, but the decimal separator is a comma. However, the source values are integers (e.g., '326851'). The rendering '326.851' implies a decimal value of 326.851 if interpreted with standard international notation, or 326,851 if interpreted with Brazilian notation where '.' is thousands. Given the source is 'Mil Reais' (Thousands of Reais), the raw integer '326851' represents 326,851 thousand Reais. The rendering '326.851' is ambiguous and potentially misleading if not explicitly defined as using '.' for thousands. More critically, the instruction says 'Preserve raw precision'. The source '326851' is an integer. The rendering '326.851' introduces a decimal point which is not in the source. If the intent was to format with Brazilian thousands separators, it should be '326.851' (which is correct for Brazilian format for 326851), but the prompt warns about 'Brazilian decimal commas'. Usually, '326.851' in Brazil means 326 thousand 851. This is technically correct formatting for the integer 326851 in Brazil. However, looking at smaller numbers: Source '601' -> Rendered '601'. Source '14428' -> Rendered '14.428'. This is consistent Brazilian formatting. Let's re-read carefully: 'Brazilian decimal commas and thousands separators are intended.' This implies that if a decimal existed, it would be a comma. Since these are integers, the period is the thousands separator. This seems acceptable. \n\nWait, let's look closer at the 'Nota' columns. The source table does not have a 'Notas aplicáveis à linha' column. The readable view adds 'Nota 1', 'Nota 2', etc., and then defines them at the bottom. The source 'Contextos das linhas' provides the geography metadata (C1, C2, etc.). The readable view moves this metadata into footnotes ('Nota 1', etc.) and references them in the table. This is a structural change but preserves the data. \n\nLet's check the values again.\nSource C1 2016: '326851'. Rendered: '326.851'.\nSource C2 2021: '14428'. Rendered: '14.428'.\nSource C11 2018: '51'. Rendered: '51'.\n\nIs there a mismatch in the 'geography' column in the table body? \nSource: {\"id\":\"1\",\"nivel\":{\"id\":\"N1\",\"nome\":\"Brasil\"},\"nome\":\"Brasil\"}\nRendered: id: 1; nivel: Brasil (código N1); nome: Brasil\nThis matches.\n\nSource: {\"id\":\"11\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rondônia\"}\nRendered: id: 11; nivel: Unidade da Federação (código N3); nome: Rondônia\nThis matches.\n\nAre there any missing rows? \nSource has C1 to C12. \nRendered has rows for C1 to C12. \n\nLet's check the 'Nota' definitions against the 'Contextos das linhas'.\nNota 1: ibge code: 1; name: Brasil; type: country. Matches C1.\nNota 2: abbreviation: RO; ibge code: 11; name: Rondônia; type: state. Matches C2.\n...\nNota 12: abbreviation: RN; ibge code: 24; name: Rio Grande do Norte; type: state. Matches C12.\n\nOne potential issue: The source 'Contextos das linhas' for C1 is {\"geography\":{\"ibge_code\":\"1\",\"name\":\"Brasil\",\"type\":\"country\"}}. The observation row for C1 has geography {\"id\":\"1\",\"nivel\":{\"id\":\"N1\",\"nome\":\"Brasil\"},\"nome\":\"Brasil\"}. The readable view table body uses the observation geography, and the footnote uses the context geography. This is a valid separation.\n\nHowever, look at the 'value_text' for C1 2016. Source: '326851'. Rendered: '326.851'.\nIf the instruction 'Brazilian decimal commas and thousands separators are intended' means that the output *should* use Brazilian formatting, then '326.851' is correct for 326851. \n\nLet's check if any values were lost or changed incorrectly.\nAll numeric values match the digits.\nAll source_symbol values ('-') match.\n\nIs there an issue with the 'Nota' column? The source table does not have a 'Nota' column. The readable view adds it. This is an addition of structure, not a loss of data, provided the data is preserved"
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Valor da produção, original unit Mil Reais. 326851 -> 326.851 preserves the integer in that same original unit, without multiplying or converting currencies."
+    },
+    {
+      "case_id": "normalized_J0235__000063",
+      "model_issues": [
+        "The readable view introduces thousands separators (e.g., '3.549' for Mato Grosso do Sul 2016) to the numeric values. The source data provides raw strings without separators (e.g., '3549'). While the prompt notes that Brazilian decimal commas and thousands separators are intended, the source 'value_text' fields are raw strings. Adding formatting changes the literal representation of the data. If the instruction implies preserving the raw precision and exact text of the source cells, these formatted numbers are mismatches. However, usually 'readable rendering' implies formatting. Let's look closer at the prompt: 'Preserve raw precision; do not demand rounding...'. It does not explicitly forbid adding thousands separators for readability, but it says 'Check the supplied preparation result against its source evidence... Report material mismatches only'. Changing '3549' to '3.549' is a formatting change. In many contexts, this is acceptable for 'readable'. However, strict data verification often flags this if the source didn't have it. Let's look for other issues first. If this is the only issue, it might be considered valid formatting. But wait, look at the 'Notas aplicáveis à linha' column. The source has 'Contextos das linhas' (C1, C2, etc.) which contain geography details. The readable view maps these to 'Nota 1', 'Nota 2', etc. This is a structural change but preserves the information. \n\nLet's re-evaluate the numbers. Source: '3549'. Readable: '3.549'. \nSource: '5299'. Readable: '5.299'.\nThis is a consistent formatting change. Is it a 'material mismatch'? The prompt says 'Brazilian decimal commas and thousands separators are intended.' This suggests that the *output* should use them if appropriate. So the formatting is likely correct/intended.\n\nLet's check for missing data or incorrect mappings.\nSource C1 (SC) has periods 2018-2022. Readable view has SC 2018-2022. Correct.\nSource C2 (RS) has periods 2016-2022. Readable view has RS 2016-2022. Correct.\nSource C3 (MS) has periods 2016-2022. Readable view has MS 2016-2022. Correct.\nSource C4 (MT) has periods 2016-2022. Readable view has MT 2016-2022. Correct.\nSource C5 (GO) has periods 2016-2022. Readable view has GO 2016-2022. Correct.\nSource C6 (DF) has periods 2016-2022. Readable view has DF 2016-2022. Correct.\n\nCheck values:\nMS 2016: 3549 -> 3.549. OK.\nMS 2017: 5299 -> 5.299. OK.\nMS 2018: 3872 -> 3.872. OK.\nMS 2019: 5005 -> 5.005. OK.\nMS 2020: 5394 -> 5.394. OK.\nMS 2021: 2722 -> 2.722. OK.\nMS 2022: 5375 -> 5.375. OK.\n\nMT 2016: 4086 -> 4.086. OK.\nMT 2017: 6253 -> 6.253. OK.\nMT 2018: 5923 -> 5.923. OK.\nMT 2019: 6272 -> 6.272. OK.\nMT 2020: 6331 -> 6.331. OK.\nMT 2021: 5516 -> 5.516. OK.\nMT 2022: 5974 -> 5.974. OK.\n\nGO 2016: 3582 -> 3.582. OK.\nGO 2017: 5763 -> 5.763. OK.\nGO 2018: 5678 -> 5.678. OK.\nGO 2019: 7088 -> 7.088. OK.\nGO 2020: 6680 -> 6.680. OK.\nGO 2021: 5502 -> 5.502. OK.\nGO 2022: 5333 -> 5.333. OK.\n\nDF 2016: 2399 -> 2.399. OK.\nDF 2017: 6457 -> 6."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Rendimento médio da produção, unit Quilogramas por Hectare. 3549 -> 3.549 and subsequent integer values are exact Brazilian numeric formatting."
+    },
+    {
+      "case_id": "normalized_J0236__000035",
+      "model_issues": [
+        "The readable rendering introduces thousands separators (dots) to the values in the 'Observações' table (e.g., '4.493' instead of '4493'). The source data provides raw integer strings without separators. While the prompt notes that Brazilian decimal commas and thousands separators are intended for *source* material, the source cells here are raw JSON strings '4493', '5084', '5902'. Adding formatting changes the literal representation of the data. More critically, the prompt states 'Preserve raw precision; do not demand rounding or infer rates from totals' and 'Report changed or lost substantive data'. Changing '4493' to '4.493' is a formatting change that could be interpreted as altering the data type or value if parsed strictly, but primarily it is an unauthorized modification of the raw text provided in the source cells. The source values are '4493', '5084', '5902'. The readable view shows '4.493', '5.084', '5.902'. This is a mismatch in the value_text."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Rendimento médio da produção, unit Quilogramas por Hectare. 4493/5084/5902 -> 4.493/5.084/5.902 preserves all three numeric quantities."
+    },
+    {
+      "case_id": "normalized_J0164__000002",
+      "model_issues": [
+        "The readable rendering adds thousands separators (dots) to the numeric values for Minas Gerais (C8), changing the raw precision and format of the source data. For example, source value '2126' is rendered as '2.126', '2794' as '2.794', etc. The instructions state to preserve raw precision and that Brazilian decimal commas/thousands separators are intended, but the source cells contain raw strings without separators. Adding separators alters the 'value_text' field content."
+      ],
+      "manual_decision": "false_positive",
+      "source_evidence": "The variable is Ovinos tosquiados nos estabelecimentos agropecuários, unit Cabeças. 2126 -> 2.126 and subsequent quantities use exact Brazilian thousands formatting."
+    }
+  ]
+}

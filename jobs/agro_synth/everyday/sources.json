@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "category": "everyday_farming",
+  "scope": "full_documents",
+  "user_language": "Simple natural PT-BR. Assistant keeps its normal response style; optional simplification follow-ups, no fixed dialogue formula.",
+  "sources": [
+    {
+      "source_id": "prose:0494aa9bcbe555610e06",
+      "source_path": "03_technical_manuals_books/002_crop_pests_and_diseases_manual/519-ASHC-manual-English.corrected.pdf",
+      "document_title": "Crop pests and diseases: A manual on the most important pests and diseases of the major food crops grown by smallholder farmers in Africa"
+    },
+    {
+      "source_id": "prose:321817dad7b7d62712f1",
+      "source_path": "03_technical_manuals_books/004_the_nitrogen_book/nitrogen-book-southern-qld-northern-nsw.pdf",
+      "document_title": "The nitrogen book: Principles of soil nitrogen fertility management in southern Queensland and northern New South Wales farming systems"
+    },
+    {
+      "source_id": "prose:2b9b01eaf1950587518a",
+      "source_path": "05_scientific_articles/soybean_beans_and_maize_9/063_soybean_nutrient_omission_study_2022/article_63.pdf",
+      "document_title": "Symptoms and interrelationships of macro and micronutrients available for soybean"
+    },
+    {
+      "source_id": "385b1f9936588999d4ce",
+      "source_path": "05_scientific_articles/soybean_beans_and_maize_9/065_bean_nitrogen_meta_analysis_2022/article_65.xml",
+      "document_title": "Common bean yield responses to nitrogen fertilization in Brazilian no-till soils: A meta-analysis"
+    },
+    {
+      "source_id": "f35f0cb833a12ad57dc6",
+      "source_path": "05_scientific_articles/soil_fertility_fertilization_and_gypsum_9/069_n_p_fertilization_and_cover_crops_2025/article_69.xml",
+      "document_title": "Phosphate and nitrogen fertilization interactions with different cover crops on the yield of main crops in a Brazilian Cerrado Ferralsol"
+    },
+    {
+      "source_id": "ab0bd2663e3aa6dc3813",
+      "source_path": "05_scientific_articles/soil_fertility_fertilization_and_gypsum_9/070_replacement_fertilization_in_cerrado_soils_2025/article_70.xml",
+      "document_title": "Replacement fertilization and nutrient balance in built-up fertility soils: responsible nutritional management in grain production"
+    },
+    {
+      "source_id": "d495331d7604dd6dce3d",
+      "source_path": "05_scientific_articles/soil_fertility_fertilization_and_gypsum_9/074_sulfur_fertilization_systematic_review_2019/article_74.xml",
+      "document_title": "Crop Yield Responses to Sulfur Fertilization in Brazilian No-Till Soils: a Systematic Review"
+    },
+    {
+      "source_id": "567a7a421815cc914aa1",
+      "source_path": "05_scientific_articles/soil_fertility_fertilization_and_gypsum_9/079_boron_recommendations_for_brazilian_crops_2025/article_79.xml",
+      "document_title": "Unfolding boron dynamics at the scale of soil-water-fertilizer-crop systems in the tropics: from soil availability to plant requirements"
+    },
+    {
+      "source_id": "prose:ccefec6a16568c28a3ce",
+      "source_path": "05_scientific_articles/cotton_sugarcane_rice_wheat_and_cassava_8/085_irrigated_rice_soil_acidity_study_2019/article_85.pdf",
+      "document_title": "Teor de cálcio e magnésio e parâmetros de acidez do solo em lavouras arrozeiras de Santa Catarina"
+    },
+    {
+      "source_id": "067dd360ffc7590bd775",
+      "source_path": "05_scientific_articles/pastures_1/091_momba_a_pasture_fertilization_2023/article_91.xml",
+      "document_title": "Recommended fertilization and timing of nitrogen fertilization influences the morphogenesis, structural characteristics, and production efficiency of Mombaça grass"
+    },
+    {
+      "source_id": "prose:9e4590f3a6b48e376714",
+      "source_path": "05_scientific_articles/vegetables_5/096_nitrogen_management_for_onion_2022/article_96.pdf",
+      "document_title": "Uso do clorofilômetro e interpretação das leituras realizadas em tempo real como indicativo de suficiência de nitrogênio para a cultura da cebola"
+    },
+    {
+      "source_id": "ec5f5b3ca81c5a24e934",
+      "source_path": "05_scientific_articles/soybean_beans_and_maize_9/062_soybean_fungal_disease_diagnosis_review_2023/source-page.html",
+      "document_title": "Diagnosis of Soybean Diseases Caused by Fungal and Oomycete Pathogens: Existing Methods and New Developments"
+    }
+  ]
+}

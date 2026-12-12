@@ -60,7 +60,7 @@ class Job:
         save_json(selection_path, sorted(selected))
         self.run_id = digest(self.binding)[:20]
         self.publisher = Publisher(settings["publishing"], output, self.run_id, publish)
-        totals = budget(groups)["totals"]
+        totals = budget(groups, settings)["totals"]
         self.progress = Progress(
             {
                 "sources": len({group["source_id"] for group in groups}),
@@ -116,6 +116,10 @@ class Job:
         primary = set(group["history_chunk_ids"])
         return [item for item in history.values() if primary.intersection(item["chunk_ids"])]
 
+    def generation_slots(self, group: dict, state: dict) -> dict:
+        """Return ordinary category/difficulty slots for this input."""
+        return CATEGORIES[group["content_type"]]
+
     async def generate_group(self, group: dict, history: dict[str, dict]) -> None:
         """Probe categories and fill required difficulty slots using distinct topics."""
         state = self.state(group)
@@ -137,7 +141,7 @@ class Job:
                 self.save(state)
             else:
                 self.progress.advance("probe")
-        for category, difficulties in CATEGORIES[group["content_type"]].items():
+        for category, difficulties in self.generation_slots(group, state).items():
             for difficulty in difficulties:
                 slot_key = f"{category}:{difficulty}"
                 slot = state["slots"].setdefault(slot_key, {"attempts": [], "done": False})
@@ -161,7 +165,11 @@ class Job:
                             for attempt in other["attempts"]
                         }
                         topics = [
-                            topic for topic in state["probes"][category]["topics"] if topic["topic_id"] not in used
+                            topic
+                            for topic in state["probes"][category]["topics"]
+                            if topic["topic_id"] not in used
+                            and difficulty
+                            in topic.get("supported_difficulties", CATEGORIES[group["content_type"]][category])
                         ]
                         if not topics:
                             slot.update(done=True, failure="no_unused_supported_topic")
@@ -175,10 +183,13 @@ class Job:
                             "status": "pending",
                         }
                         slot["attempts"].append(pending)
+                        history[pending["sample_id"]] = self.history_entry(pending, group, category, difficulty)
                         self.save(state)
                     # Freeze history with the reservation so a mid-call restart has the identical request key.
                     if "history" not in pending:
-                        pending["history"] = self.relevant_history(history, group)
+                        pending["history"] = self.relevant_history(
+                            {key: value for key, value in history.items() if key != pending["sample_id"]}, group
+                        )
                         self.save(state)
                     prompt = generation_prompt(
                         group,
@@ -261,7 +272,7 @@ class Job:
         failures: list[dict] = []
         for group in self.groups:
             state = self.state(group)
-            for category, difficulties in CATEGORIES[group["content_type"]].items():
+            for category, difficulties in self.generation_slots(group, state).items():
                 for difficulty in difficulties:
                     slot = state["slots"].get(f"{category}:{difficulty}", {})
                     accepted = any(attempt["status"] == "accepted" for attempt in slot.get("attempts", []))
@@ -296,7 +307,7 @@ class Job:
             if path.exists():
                 self.progress.advance("judge")
                 return
-            evidence = self.corpus.evidence(self.group_lookup[sample["group_id"]])
+            evidence = self.reference(sample)
             response = await self.caller.call("judge", judge_prompt(sample, evidence))
             if (
                 not isinstance(response, dict)
@@ -332,6 +343,25 @@ class Job:
             "by_category_and_difficulty": {key: dict(value) for key, value in by_category.items()},
         }
 
+    async def finish_generation(self) -> None:
+        """Optional categories complete before either subset is exported."""
+
+    def reference(self, sample: dict) -> dict:
+        return self.corpus.evidence(self.group_lookup[sample["group_id"]])
+
+    def require_generation_complete(self) -> None:
+        """Require completed probes before accepting an empty supported-slot allocation."""
+        for group in self.groups:
+            state = self.state(group)
+            probes_done = all(category in state["probes"] for category in CATEGORIES[group["content_type"]])
+            slots_done = all(
+                state["slots"].get(f"{category}:{difficulty}", {}).get("done")
+                for category, difficulties in self.generation_slots(group, state).items()
+                for difficulty in difficulties
+            )
+            if not state.get("blocked_evidence") and not (probes_done and slots_done):
+                raise ValueError("Generation is incomplete; run generate/all before judge")
+
     async def run(self, stage: str = "all") -> dict:
         """Generate/upload raw, then judge/upload filtered, with durable boundaries."""
         try:
@@ -343,17 +373,14 @@ class Job:
                 semaphore = asyncio.Semaphore(workers)
                 tasks = [asyncio.create_task(self.generate_source(groups, semaphore)) for groups in by_source.values()]
                 await self._await_tasks(tasks)
+                await self.finish_generation()
             else:
-                for group in self.groups:
-                    state = self.state(group)
-                    complete = state.get("blocked_evidence") or all(
-                        state["slots"].get(f"{category}:{difficulty}", {}).get("done")
-                        for category, difficulties in CATEGORIES[group["content_type"]].items()
-                        for difficulty in difficulties
-                    )
-                    if not complete:
-                        raise ValueError("Generation is incomplete; run generate/all before judge")
-            report = {"run_id": self.run_id, "coverage": self.coverage_report(), "budget": budget(self.groups)}
+                self.require_generation_complete()
+            report = {
+                "run_id": self.run_id,
+                "coverage": self.coverage_report(),
+                "budget": budget(self.groups, self.settings),
+            }
             size = self.settings["publishing"]["shard_size"]
             report["raw"] = write_shards(self.accepted(), self.output / "exports/raw", size)
             save_json(self.output / "raw_report.json", report)

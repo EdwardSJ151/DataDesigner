@@ -8,7 +8,7 @@
     "probe": {
       "model_env": "AGRO_PROBE_MODEL",
       "context_window": 131072,
-      "max_output_tokens": 2500,
+      "max_output_tokens": 4096,
       "max_parallel_requests": 4,
       "timeout_seconds": 900,
       "temperature": 0.3,
@@ -34,14 +34,15 @@
     "judge": {
       "model_env": "AGRO_JUDGE_MODEL",
       "context_window": 131072,
-      "max_output_tokens": 700,
+      "max_output_tokens": 1200,
       "max_parallel_requests": 4,
       "timeout_seconds": 900,
       "temperature": 0.0,
       "extra_body": {
         "chat_template_kwargs": {
           "enable_thinking": false
-        }
+        },
+        "presence_penalty": 0.0
       }
     }
   },
@@ -49,7 +50,8 @@
     "language": "Brazilian Portuguese",
     "source_workers": 4,
     "max_slot_attempts": 2,
-    "token_encoding": "cl100k_base"
+    "token_encoding": "cl100k_base",
+    "assistant_max_output_tokens": 32768
   },
   "heuristics": {
     "min_answer_chars": 20,
@@ -61,5 +63,33 @@
     "private": true,
     "minimum_judge_score": 3,
     "shard_size": 2000
+  },
+  "clarification": {
+    "enabled": true,
+    "fractions": {
+      "prose": 0.05,
+      "mixed": 0.05,
+      "structured": 0.01
+    },
+    "max_exchanges": 10
+  },
+  "semantic_dedup": {
+    "enabled": true,
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "threshold": 0.96,
+    "device": "auto",
+    "cpu_threads": 4,
+    "batch_tokens": 8192,
+    "max_input_tokens": 32768
+  },
+  "everyday_farming": {
+    "enabled": true,
+    "single_topics": 3,
+    "batch_topics": 5,
+    "max_exchanges": 10
+  },
+  "reasoning_editing": {
+    "enabled": true
   }
 }

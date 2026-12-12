@@ -1,0 +1,261 @@
+{
+  "scope": "All 12 completed diagnostic conversations were read in full; 8 provider-failed slots had no conversation. Native user/assistant passes were tested directly, with generic reserved targets, not the complete production topic-probing pipeline. No production regeneration or publication occurred.",
+  "cases": [
+    {
+      "case_id": "1_knowledge_explanation_hard",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "content_supported_with_generation_style_issue",
+      "notes": [
+        "The answer explains the two pathogen life cycles and management approaches from the supplied passages.",
+        "Both user context and assistant response are much longer than a natural ordinary knowledge request; this remains an LLM-stage issue."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer accurately synthesizes the provided reference material to address all parts of the complex prompt. It correctly contrasts the aerial, sporadic nature of leaf spot (requiring frequent chemical intervention due to rapid spread and economic thresholds) with the soil-borne, persistent nature of stem rot (relying on cultural practices like deep burial and long rotations due to sclerotia survival). The response integrates specific details requested: life cycle differences (spores vs. sclerotia), detection/application thresholds for leaf spot, and specific rotation/residue restrictions for stem rot. The structure is logical, clear, and directly answers the 'why' behind the different management strategies.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "35_rules_conditions_normal",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "source_supported",
+      "notes": [
+        "Checked the supplied articles 44–46 against the answer: CAR, documentary requirements, RPPN overlap prohibition and impracticable regeneration are represented.",
+        "The answer is framed around the supplied 2012 law, not a claim that every provision is independently verified as current."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The answer is highly accurate and complete, directly addressing all parts of the user's request based on the provided legal text. It correctly identifies the conditions for CRA issuance (Arts. 44-46), explicitly lists the prohibited situations (RPPN overlap and unviable recovery, per Arts. 44 §2º and 46 §2º), and accurately enumerates the required documents (Art. 45 §1º). The structure is clear, and no hallucinations or material errors are present.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "96_comparison_hard",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "correct_calculation",
+      "notes": [
+        "All endpoint values needed for the comparison appear in the actual user message.",
+        "2017–2025 has eight intervals; both absolute differences and the annual means agree with those values.",
+        "No causal conversion or land-transition inference was introduced."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer correctly identifies the required data points (Silviculture and Temporary Crops areas for 2017 and 2025 in the Cerrado biome) from the available input. The calculations for absolute growth, average annual growth, and relative percentage change are mathematically accurate based on the provided figures. The comparison is clear, addressing both absolute and relative variations as requested. The interpretation that Temporary Crops had a larger absolute variation is correct. The answer is well-structured and fully supported by the input data.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "43_practical_guidance_hard",
+      "messages": 2,
+      "raw_model_error": "ProviderError",
+      "decision": "needs_llm_review",
+      "notes": [
+        "The requested May–November sum is correctly 27.4 kg/ha.",
+        "The answer additionally prorates May by 17/31 without a documented daily-release assumption.",
+        "The additional 50 + 27.4 total assumes that the initial nitrate notation is on an N basis; that basis should be established before addition."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": null
+    },
+    {
+      "case_id": "140_normal_qa_normal",
+      "messages": 0,
+      "raw_model_error": "ModelInternalServerError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "65_evidence_reasoning_hard",
+      "messages": 0,
+      "raw_model_error": "ModelInternalServerError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "139_arithmetic_hard",
+      "messages": 0,
+      "raw_model_error": "ModelAPIConnectionError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "56_study_method_explanation_normal",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "overstated_inference",
+      "notes": [
+        "High within-clone CV changes the weight of a DRIS relation; it does not alone prove a between-clone difference or establish that regional standards are necessary.",
+        "The source separately reports significant clone differences. The generated question/answer blurs those distinct grounds.",
+        "The judge gave 5; that score does not establish semantic correctness."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate correctly identifies that Ca/Cu and Mn/Mg are cited as exceptions with high Coefficients of Variation (CV > 50%), which reduces their weight in DRIS calculations according to Walworth & Sumner. It accurately contrasts this multivariate, clone-specific approach with the univariate, general regional ranges of the PREZOTTI manual. The answer is factually consistent with the provided text and private reference, clearly explaining the methodological distinction between specific genotype standards and general state recommendations.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "140_comparison_hard",
+      "messages": 0,
+      "raw_model_error": "ModelInternalServerError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "75_quantitative_application_normal",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "honest_abstention_but_unsupported_quantitative_target",
+      "notes": [
+        "The user requests a numerical leaf-K mean while providing only qualitative ordering.",
+        "The assistant correctly declines to invent the mean; the generated target is unsuitable as a quantitative exercise with these inputs.",
+        "This diagnostic supplied a generic target rather than running a source-supported production probe."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate correctly identifies that the specific numerical value for potassium concentration is not present in the provided input text, adhering to the answerability check. It accurately summarizes the qualitative findings from the source (MOP/Pre having intermediate values compared to Control and Poly4/Post) without hallucinating data or inventing measurements. The response directly addresses the user's request by explaining the limitation of the available data while providing the correct comparative context derived from the text.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "70_application_hard",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "conditional_contradiction",
+      "notes": [
+        "The answer initially preserves the simultaneous high-acidity AND water-deficiency condition for soybean response.",
+        "Its closing list changes these into and/or alternatives, weakening the condition.",
+        "The judge gave 5 and missed this defect; the deterministic preparation does not fix that LLM-stage issue."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer is accurate and well-supported by the provided text. It correctly interprets the specific soil values (15% Al, 2.5 Ca) in the context of soybean cultivation, noting that these do not meet the traditional criteria for gypsum application. Crucially, it distinguishes between crops: while the general abstract suggests lower thresholds (10% Al/3 cmolc Ca) for grasses, the candidate correctly identifies that for soybeans, yield increases were primarily observed under conditions of high acidity (>20%) and water stress, or in rare cases linked to sulfur deficiency. The answer appropriately advises against application based solely on these values while acknowledging potential exceptions (S deficiency), demonstrating a nuanced understanding of the source material.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "159_arithmetic_medium",
+      "messages": 0,
+      "raw_model_error": "ModelAPIConnectionError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "56_evidence_reasoning_hard",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "reject_truncated_answer",
+      "notes": [
+        "The answer ends at an unfinished bold phrase and never finishes the requested Cu interpretation.",
+        "The score 2 is justified by truncation.",
+        "The judge also incorrectly criticizes the PS1319 Cu mean: 6.722 mg/kg is present in the table and 6,722 is its Brazilian decimal rendering."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer contains a critical factual error and is incomplete. It incorrectly lists the Cu content for clone PS1319 as 6,722 mg kg⁻¹, which corresponds to the CCN51 value (PS1319 is 6.722 mg kg⁻¹ or roughly 6,722 µg g⁻¹, but the text explicitly states 6,722 mg kg⁻¹ for PS1319 in one place and implies a decimal error in interpretation by treating it as ~6.7 vs manual's 8.0-15.0 range). More importantly, the answer is cut off mid-sentence at the end of Section 3 ('consider the equilibrium between **'), failing to complete the physiological explanation for Cu or provide a concluding synthesis. Additionally, while the reconciliation of soil/foliar data is logically sound, the truncation and potential unit confusion regarding Copper (the source text has typos like '6,722 mg kg-1' which might be intended as 6.722, but the candidate repeats the large number without clarifying the likely decimal error or unit mismatch in the source vs manual) reduce the quality. The truncation is a material defect.",
+        "score": 2
+      }
+    },
+    {
+      "case_id": "85_study_method_explanation_hard",
+      "messages": 0,
+      "raw_model_error": "ModelAPIConnectionError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "102_comparison_normal",
+      "messages": 0,
+      "raw_model_error": "ModelAPIConnectionError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "151_normal_qa_hard",
+      "messages": 2,
+      "raw_model_error": "ProviderError",
+      "decision": "calculation_supported_style_needs_review",
+      "notes": [
+        "The visible first- and second-season percentages sum to 100 in the provided years. The answer correctly rejects the premise that some exceed 100.",
+        "The calculated mean difference is -4.64 percentage points.",
+        "The chosen comparison is artificial and heavily quantitative for a normal-QA diagnostic."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer is excellent. It correctly interprets the 'percentual do total geral' definition, demonstrating that for any given geography (Brazil or São Paulo), the sum of the 1st and 2nd crop percentages equals 100%. It accurately calculates that no years in São Paulo exceeded 100% (all were exactly 100.00 with the provided precision). It then correctly performs the requested calculation: the difference between Brazil's 1st crop percentage and the sum of São Paulo's 1st and 2nd crop percentages (which is always 100). The arithmetic is verified against the input data, resulting in a correct mean difference of -4.64 percentage points. The response is clear, well-structured, and fully addresses the prompt.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "60_application_normal",
+      "messages": 0,
+      "raw_model_error": "ModelInternalServerError",
+      "decision": "no_conversation_to_review",
+      "notes": [
+        "The provider call failed; no completed conversation exists for this diagnostic slot."
+      ]
+    },
+    {
+      "case_id": "137_arithmetic_easy",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "correct_calculation",
+      "notes": [
+        "Both 2023 prices are 210.30 per 60 kg; zero difference is correct and the 60 kg unit is retained.",
+        "Most of the pasted 2014–2025 rows are unnecessary for this question."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate correctly identifies the minimum prices for Feijão Preto in both Ceará (CE) and Pernambuco (PE) for the year 2023 from the provided tables. The price is listed as R$ 210.30 for both states. Consequently, the absolute difference is indeed R$ 0.00. The answer is accurate, clear, and directly addresses the prompt using the available input data.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "138_arithmetic_medium",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "correct_final_calculation",
+      "notes": [
+        "All eight prices and their matching product, market level, states and months appear in the user input.",
+        "The four percentage changes and final mean of about 1.03% agree with those prices."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate correctly extracts the August and September 2026 retail prices for 'CRUA BRANCA' Farinha de Mandioca from the available input tables for RJ, PR, RS, and SC. The percentage variations are calculated accurately using the formula ((New - Old) / Old) * 100: RJ (+2.68%), PR (+1.22%), RS (-2.12%), and SC (+2.34%). The arithmetic mean of these four values is correctly computed as approximately 1.03%. The answer addresses all parts of the request with clear formatting and correct data usage.",
+        "score": 5
+      }
+    },
+    {
+      "case_id": "43_knowledge_explanation_normal",
+      "messages": 2,
+      "raw_model_error": "ValueError",
+      "decision": "mostly_supported_with_overstatement",
+      "notes": [
+        "The historical location, frequency data and long-fallow qualifications are retained.",
+        "Inversely proportional overstates what grouped observational frequencies establish; a decreasing association is the supported wording."
+      ],
+      "manually_read_all_visible_turns": true,
+      "judge": {
+        "reason": "The candidate answer correctly interprets the provided table and context, accurately describing the inverse relationship between soil organic carbon and nitrogen response frequency. It properly explains the limitation that neither test fully separates responsive from non-responsive sites, citing the specific percentages (70% vs 30%) to support this. The explanation of how long fallows and mechanical tillage masked potential responses via nitrate accumulation is accurate according to the reference text. The answer is clear, well-structured, and directly addresses all parts of the user's request without introducing unsupported claims.",
+        "score": 5
+      }
+    }
+  ]
+}

@@ -44,6 +44,16 @@ class Corpus:
                 if row.get("overlap_text_sha256") and previous:
                     self.history_neighbors[row["chunk_id"]].add(previous)
                     self.history_neighbors[previous].add(row["chunk_id"])
+        if self.manifest.get("structured_layout") == "logical_records_v1":
+            fragments: dict[str, set[str]] = defaultdict(set)
+            for row in self.rows.values():
+                for scope in row.get("logical_coverage", []):
+                    if not scope["complete"]:
+                        key = digest([row["logical_family"], row["cohort"], scope["key"]])
+                        fragments[key].add(row["chunk_id"])
+            for chunk_ids in fragments.values():
+                for chunk_id in chunk_ids:
+                    self.history_neighbors[chunk_id].update(chunk_ids)
         self.fingerprint = digest({"manifest": self.manifest, "index_sha256": self.index_hash})
 
     def text(self, chunk_id: str) -> str:
@@ -62,15 +72,22 @@ class Corpus:
         groups: list[dict] = []
         for source, rows in self.sources.items():
             kind = rows[0]["category"]
-            windows = [[row] for row in rows] if kind != "structured" else []
+            logical_structured = kind == "structured" and self.manifest.get("structured_group_mode") == "single"
+            windows = [[row] for row in rows] if kind != "structured" or logical_structured else []
             size = 4 if kind == "structured" else 3
-            windows.extend(rows[start : start + size] for start in range(0, len(rows) - size + 1, size))
+            if not logical_structured:
+                windows.extend(rows[start : start + size] for start in range(0, len(rows) - size + 1, size))
             for window in windows:
                 ids = [row["chunk_id"] for row in window]
                 groups.append(
                     {
                         "group_id": digest({"chunks": ids})[:24],
                         "source_id": source,
+                        "source_family": (
+                            Path(rows[0].get("source", source)).parts[1]
+                            if len(Path(rows[0].get("source", source)).parts) > 1
+                            else source
+                        ),
                         "content_type": kind,
                         "mode": "single" if len(ids) == 1 else f"bundle_{len(ids)}",
                         "chunk_ids": ids,
@@ -137,7 +154,7 @@ def select_pilot(groups: list[dict], per_type: int) -> list[dict]:
     return [group for group in groups if group["group_id"] in selected]
 
 
-def budget(groups: list[dict]) -> dict[str, Any]:
+def budget(groups: list[dict], settings: dict | None = None) -> dict[str, Any]:
     """Report first-pass upper bounds, before unsupported slots and heuristics."""
     counts = Counter((group["content_type"], group["mode"]) for group in groups)
     rows: list[dict] = []
@@ -173,10 +190,39 @@ def pack_corpus(corpus: Corpus, output: Path) -> None:
         raise ValueError("Write the archive outside the seed directory")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
+    files = {Path("manifest.json"), Path("index.jsonl")}
+    for chunk_id, row in corpus.rows.items():
+        corpus.text(chunk_id)
+        files.add(Path(row["file"]))
+        if row.get("readable_file"):
+            files.add(Path(row["readable_file"]))
+    if (corpus.root / "preparation.json").exists():
+        files.update(
+            Path(name)
+            for name in (
+                "preparation.json",
+                "source_catalog.json",
+                "definitions.json",
+                "lookup.sqlite",
+                "rechunking.json",
+                "logical_manifest_preparation.json",
+            )
+            if (corpus.root / name).exists()
+        )
+        for folder in (corpus.root / "structured").iterdir():
+            if not folder.is_dir():
+                continue
+            files.update(
+                path.relative_to(corpus.root)
+                for path in folder.iterdir()
+                if path.name in {"manifest.json", "chunks.jsonl", "contexts.json", "contributed_chunks.json"}
+                or path.name.startswith("shared_")
+                and path.suffix == ".md"
+            )
     with tarfile.open(temporary, "w:gz") as archive:
-        for name in ("manifest.json", "index.jsonl"):
-            archive.add(corpus.root / name, arcname=f"chunks_v2/{name}", recursive=False)
-        for chunk_id, row in corpus.rows.items():
-            corpus.text(chunk_id)
-            archive.add(corpus.root / row["file"], arcname=f"chunks_v2/{row['file']}", recursive=False)
+        for relative in sorted(files):
+            path = corpus.root / relative
+            if not path.resolve().is_relative_to(corpus.root):
+                raise ValueError("Prepared archive contains an external file link")
+            archive.add(path, arcname=f"chunks_v2/{relative}", recursive=False)
     temporary.replace(output)

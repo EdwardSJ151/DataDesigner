@@ -116,7 +116,7 @@ class FakeBackend:
         if self.crash_after is not None and len(self.calls) >= self.crash_after:
             raise ConnectionError("simulated interruption")
         self.calls.append((role, prompt))
-        evidence = json.loads(prompt.split("EVIDENCE: ")[-1])
+        evidence, _ = json.JSONDecoder().raw_decode(prompt.split("EVIDENCE: ")[-1])
         if role == "probe":
             category = prompt.split("Category: ")[1].splitlines()[0]
             anchor = {"chunk_id": evidence["chunks"][0]["chunk_id"], "quote": evidence["chunks"][0]["text"]}
@@ -127,6 +127,8 @@ class FakeBackend:
                             "topic_id": f"{category}_{index}",
                             "topic": f"Fictional relevant target {category} {index}",
                             "source_scope": "Fictional fixture",
+                            "supported_difficulties": ["normal", "easy", "medium", "hard"],
+                            "difficulty_basis": "Controlled fixture for native execution tests.",
                             "evidence_anchors": [anchor],
                             "required_companion_evidence": [],
                         }
@@ -400,7 +402,10 @@ def test_datadesigner_adapter_uses_native_configs_async_facades_and_closes_clien
     backend = DataDesignerBackend(settings)
     assert captured["models"]["client_concurrency_mode"] == "async"
     assert captured["constructor"]["model_providers"][0].api_key == "AGRO_API_KEY"
-    assert captured["models"]["model_configs"][0].inference_parameters.max_tokens == 2500
+    assert (
+        captured["models"]["model_configs"][0].inference_parameters.max_tokens
+        == settings["models"]["probe"]["max_output_tokens"]
+    )
     settings["models"]["probe"]["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
     backend = DataDesignerBackend(settings)
     assert captured["models"]["model_configs"][0].inference_parameters.extra_body == {
@@ -529,6 +534,8 @@ def test_mixed_application_has_own_probe_and_two_distinct_difficulty_topics(tmp_
     assert normal["topic"]["topic_id"] != hard["topic"]["topic_id"]
     assert len(normal["history"]) == 6
     assert len(hard["history"]) == 7
+    assert all(item["sample_id"] != normal["sample_id"] for item in normal["history"])
+    assert all(item["sample_id"] != hard["sample_id"] for item in hard["history"])
     assert report["budget"]["totals"]["total_calls_maximum"] == 20
 
 

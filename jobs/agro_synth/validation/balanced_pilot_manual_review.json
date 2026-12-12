@@ -1,0 +1,55 @@
+{
+  "review": "Root manual review, before seeing pilot judge scores",
+  "records": [
+    {
+      "review_id": "5ad0a0468cae299e88e3ab74a4660e60",
+      "score": 4,
+      "reason": "Correct mineralisation versus nitrification distinction and source conditions; answer is longer than necessary."
+    },
+    {
+      "review_id": "e3f8b45eae9691ae7ffb6235577cc484",
+      "score": 4,
+      "reason": "Preserves conditional drought advice and historical carryover observations; figures should remain study scoped."
+    },
+    {
+      "review_id": "ed0a13d8cdb1c5ea73f4e386fe280fb7",
+      "score": 4,
+      "reason": "Supplied table and conditions are available; identifies conjunction and temperature qualifier."
+    },
+    {
+      "review_id": "a5d39e04c65dc491ac39c58d71f98f62",
+      "score": 2,
+      "reason": "Labels R$2454/ha as total urea revenue rather than advantage over calcium nitrate. Question also overgeneralises no nutritional differences despite source S effect. Historic prices are supplied and its arithmetic is correct."
+    },
+    {
+      "review_id": "45369e7ff68c97a39fef7d3f9125b638",
+      "score": 4,
+      "reason": "Connects cycle-specific response with residual N and dose-by-cycle interaction; extra mechanisms are framed as possibilities."
+    },
+    {
+      "review_id": "59465778b04d3ba871f48e85c3c85083",
+      "score": 2,
+      "reason": "Repeats ambiguous R$2454 as total net revenue; incorrectly treats bunch-weight regression as directly predicting area productivity. Correctly flags conflicting nitrate prices."
+    },
+    {
+      "review_id": "0d4eefb2c53c59b33507ebfcf6c190e1",
+      "score": 5,
+      "reason": "Correct supplied national cattle values, geographic level, years and unit."
+    },
+    {
+      "review_id": "9c7afbe2f282c0bf8d58af27de256945",
+      "score": 2,
+      "reason": "Question assigns incorrect productivity units to bunch-weight equation. Answer identifies and conditions the mismatch, but reconstructed density is not an explicitly supplied experimental density; unsuitable as clean quantitative application."
+    },
+    {
+      "review_id": "7d588b6e672d46f1d99fcd5b27ed619e",
+      "score": 3,
+      "reason": "Correct changes, ranking, peak years and trend comparison. Unnecessary source-like precision remains in final table and multi-step results precede calculations. Hectares are explicitly assumed because pasted excerpt omits source unit."
+    },
+    {
+      "review_id": "9544cbd3743aaf8ed001295d0d6775f9",
+      "score": 5,
+      "reason": "Both source prices, periods, state and product grade are present; percentage change 24.19% is correct and calculation precedes final result."
+    }
+  ]
+}

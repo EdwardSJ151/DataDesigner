@@ -1,0 +1,189 @@
+{
+  "status": "Implementation verified; bounded pilot completed with unresolved model-quality failures. No full generation, upload, commit or push.",
+  "model_requested": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+  "model_observed": "qwen3.8-flash-next-iq3_s",
+  "native_data_designer": {
+    "generation": "LLMStructuredColumnConfig for probes/user simulation; LLMTextColumnConfig with real chat turns and native reasoning extraction for assistants.",
+    "judge": "Existing approved native available_inputs/correctness rubric unchanged in these steps.",
+    "dedup": "EmbeddingColumnConfig, EmbeddingCellGenerator and ModelFacade; pinned local Qwen worker adapter."
+  },
+  "clarification": {
+    "status": "Working dialogue observed and independently reviewed in clarification_live_03.",
+    "exchanges": 2,
+    "messages": 4,
+    "review_score": 4,
+    "assistant_inputs": "Exact visible chat prefixes; no private plan IDs or earlier reasoning replayed.",
+    "changes": [
+      "Simulator returns natural message or done; no generated context/narration field.",
+      "Private fact IDs omitted from simulator input; source excerpts rendered by code.",
+      "Blueprint audit checks genuine missing user information and consistent fixed user facts."
+    ],
+    "fresh_pilot": "Three blueprints rejected before dialogue: two genuine topic overlaps; one wrongly described as exact topic overlap but independently confirmed to withhold published data rather than require missing user circumstances.",
+    "evidence": "clarification_live_review.json"
+  },
+  "dedup": {
+    "status": "Implemented after heuristics and before raw export/judge.",
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "cosine_threshold_strictly_greater_than": 0.96,
+    "projection": "User requests without copied source attachments; excludes assistant answers, private plans and reasoning.",
+    "real_validation": {
+      "inputs": 27,
+      "originals": 25,
+      "duplicate_controls": 2,
+      "removed": 2,
+      "observed_false_removals": 0
+    },
+    "fresh_pilot": {
+      "inputs": 10,
+      "removed": 0
+    },
+    "scope": "Conservative near-copy removal; broader real paraphrases below .96 remain.",
+    "evidence": "semantic_dedup_review.json"
+  },
+  "delivery": {
+    "prior_real_rows_audited": 25,
+    "source_metadata_variants_schema_tested": 175,
+    "fresh_exports": {
+      "raw": {
+        "rows": 10,
+        "by_pool": {
+          "prose": 3,
+          "mixed": 4,
+          "structured": 3
+        },
+        "license_statuses_preserved": {
+          "document_statement": 7,
+          "not_specified_in_archive": 1,
+          "catalog_declared": 1,
+          "conflicting_source_terms": 1
+        },
+        "thinking_traces": 10,
+        "errors": [],
+        "passed": true
+      },
+      "filtered": {
+        "rows": 9,
+        "by_pool": {
+          "prose": 3,
+          "mixed": 3,
+          "structured": 3
+        },
+        "license_statuses_preserved": {
+          "document_statement": 6,
+          "conflicting_source_terms": 1,
+          "catalog_declared": 1,
+          "not_specified_in_archive": 1
+        },
+        "thinking_traces": 9,
+        "errors": [],
+        "passed": true
+      }
+    },
+    "fixes": [
+      "Restore exact original HTML source spans for normalized accepted anchors.",
+      "Export contributing-source attributions and license evidence in a structured column.",
+      "Preserve table headers, common dimensions, source unit declarations, referenced notes and full selected HTML tables.",
+      "Exclude pending sample from its own avoidance history.",
+      "Persist actual model-input messages separately from completion responses.",
+      "Check selected embedding Python dependencies before Sauron generation starts."
+    ],
+    "licenses": "Recorded terms, conflicts and unknown statuses are preserved; no new permission is inferred."
+  },
+  "pilot": {
+    "run_id": "f7064a4be4ae068fb9bd",
+    "directory": "/home/pressprexx/Code/Lumi/generation_research/revision_completion_2026_12_10/balanced_pilot_02",
+    "ordinary_slots": 15,
+    "unsupported_slots": 4,
+    "generated": 11,
+    "truncated": 1,
+    "raw": 10,
+    "raw_pools": {
+      "prose": 3,
+      "mixed": 4,
+      "structured": 3
+    },
+    "clarification_plans_dropped": 3,
+    "independent_manual_reviews": 10,
+    "independent_acceptable": 7,
+    "qwen_acceptable": 9,
+    "diagnostic_filtered_pools": {
+      "prose": 3,
+      "mixed": 3,
+      "structured": 3
+    },
+    "false_accepts": [
+      "a5d39e04c65dc491ac39c58d71f98f62",
+      "59465778b04d3ba871f48e85c3c85083"
+    ],
+    "false_rejections": 0,
+    "critical_finding": "Two answers mistake a reported economic advantage over another fertilizer for total return. The judge accepted both. Quantitative model/unit error was rejected.",
+    "normal_preflight": "Existing missing-observation calibration failed; standard grading stopped.",
+    "diagnostic_only": "Only the ten local pilot records were subsequently graded through the unchanged judge for review. Production gates were not weakened. No publishing.",
+    "balanced_export_is_not_manual_approval": true,
+    "followup": {
+      "status": "Completed after bound pilot, one separate native assistant call.",
+      "change": "Only original source-intro unit and table metadata auto-attached; same source question and numbers.",
+      "valid": true,
+      "manual_result": "Hectares explicitly grounded in source; changes6.80% and17.11%, peaks2023 and2024, post-peak declines1.88% and0.51% are correct.",
+      "artifact": "/home/pressprexx/Code/Lumi/generation_research/revision_completion_2026_12_10/unit_metadata_followup/result.json",
+      "reasoning_characters": 15230,
+      "independent_score": 5,
+      "independent_check": "Only original source metadata prepended; remaining visible text unchanged. All calculations independently verified."
+    },
+    "normal_preflight_counts": {
+      "passed": 7,
+      "total": 8,
+      "failed_controls": [
+        "mapbiomas_missing_observations"
+      ]
+    }
+  },
+  "verification": {
+    "pytest_command": "python -m pytest jobs/agro_synth/tests -q",
+    "pytest_passed": 362,
+    "pytest_warning": "Unknown config option env in this local pytest environment.",
+    "ruff": "Passed",
+    "launcher_shell_syntax": "Passed",
+    "assistant_input_prefix_checks": 10,
+    "thinking_policy": "All saved native generation requests: assistant only enabled; no violations.",
+    "native_documentation_reread": [
+      "skills/data-designer/SKILL.md",
+      "skills/data-designer/workflows/autopilot.md",
+      "packages/data-designer-engine/src/data_designer/engine/column_generators/generators/embedding.py",
+      "packages/data-designer-engine/src/data_designer/engine/column_generators/generators/llm_completion.py"
+    ],
+    "saved_thinking_policy": {
+      "native_calls_by_stage": {
+        "probe": 15,
+        "assistant": 11,
+        "user": 11,
+        "clarification_overlap": 3,
+        "clarification_blueprint": 3,
+        "clarification_probe": 3
+      },
+      "thinking_policy": "Only assistant stage enabled",
+      "errors": []
+    }
+  },
+  "release_assessment": "These implementation checks do not establish clean generation quality. IQ3 still has scientific interpretation errors and a failed judge calibration; actual B200 FP4 model was not tested here. Judge prompt unchanged as requested.",
+  "current_prompt_sources": [
+    "turns/prompts.py",
+    "clarification/prompts.py",
+    "sauron/native_judge.py",
+    "sauron/judge_prompt.txt",
+    "sauron/judge_styles.json"
+  ],
+  "current_source_sha256": {
+    "turns/prompts.py": "0028259918a4040b872af7245bd7aedaa36e47b435f88b2f321bb225e1b1246d",
+    "clarification/prompts.py": "97a5a5293bd0bc8cd385664c4cd687aae2ca33c98fa334d0fb11daa8d80e4542",
+    "sauron/native_judge.py": "f1bc522f8a9515d54cb902a2e6f848ad219fd43f1b65a82eb09d68e6cee3dce6",
+    "sauron/judge_prompt.txt": "358e8e5362956d31a47ab6b87a19654e4cc588f2f0794c635f7875e780dd6d58",
+    "sauron/judge_styles.json": "9d1d1c98f863759c9fc0f5c1090e547f0e51dc2ef2d817b09d0bf5f390577338",
+    "turns/rendering.py": "25b21aa23a7d4d88f217e055af46e0a8602cf272ef6cae1ae064cd883f8e56f2",
+    "turns/native.py": "62754e212603e578e41f9ddb225fb466db6fb37785e53e739281c58c7dbce67a",
+    "semantic_dedup.py": "1f427b755df31d086d0a44059908e464226eee5f5cbfb3c20f5fcb0c18da2083",
+    "embedding_worker.py": "e035510f22eb828253b7d961eb2654d357291d60be65dbeb469495c916e6c42a",
+    "delivery_audit.py": "9c3f8a72fa3c86cebef42e1af1b78932b9fae3d6de8f55bb254d0d03c7c9c04c"
+  }
+}

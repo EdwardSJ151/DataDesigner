@@ -124,3 +124,6 @@ graphify-out/
 /inputs/
 /.venv-sauron-vllm030/
 /.venv-sauron-client/
+
+# Private chunk pseudonymization key; never publish or commit.
+**/.agro-privacy-key

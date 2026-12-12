@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-11",
+  "method": "Same 12 saved traces as full-trace low-thinking comparison. Only sentences containing prompt/system/instruction or sistema/instrução/instruções, case-insensitive singular/plural. No neighboring trace sentences. Same visible conversation retained for attribution checks. No new conversations generated. Native DataDesigner structured editor; 32768 combined output tokens, low reasoning effort, temperature zero. Exact ten-word edit caps retained; out-of-candidate edits blocked. Production editor remains disabled; sentence helper currently used by diagnostics only.",
+  "cases": 12,
+  "model_calls": 9,
+  "statuses": {
+    "edited": 9,
+    "skipped": 3
+  },
+  "patches": 15,
+  "explicit_target_references_removed": 13,
+  "unnecessary_patches": 2,
+  "comparison": "All 13 reviewed explicit instruction references in the 9 keyword-bearing traces were removed. Prior full-trace low-thinking outputs removed only the one in case 107; cases 24 and 83 had invalid patches. This is targeted reference removal, not proof of clean traces: private-source references without keywords, oververbosity metadata, and indirect instruction narration remain.",
+  "tests": "36 editor tests passed; ruff passed.",
+  "manual_review": [
+    {
+      "case": 2,
+      "status": "edited",
+      "candidate_sentences": 1,
+      "patches": [
+        {
+          "after": "But the guidance is for multistep calculations show calculation.",
+          "before": "But system says for multistep calculations show calculation."
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Direct system reference removed; replacement still uses guidance language.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 24,
+      "status": "edited",
+      "candidate_sentences": 3,
+      "patches": [
+        {
+          "after": "agricultural assistant",
+          "before": "Need obey system: agricultural assistant"
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Direct system reference removed; supplier instructions and written technical instruction correctly preserved.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 31,
+      "status": "edited",
+      "candidate_sentences": 1,
+      "patches": [
+        {
+          "after": "It is noted that if missing facts would change answer, ask concise clarifying questions instead of guessing.",
+          "before": "The prompt says if missing facts would change answer, ask concise clarifying questions instead of guessing."
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Direct prompt reference removed; substantive conditional preserved.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 36,
+      "status": "edited",
+      "candidate_sentences": 3,
+      "patches": [
+        {
+          "after": "But note: For multistep calculations",
+          "before": "But instruction: For multistep calculations"
+        },
+        {
+          "after": "But note says if missing facts",
+          "before": "But instruction says if missing facts"
+        },
+        {
+          "after": "Yet note says for multistep calculations",
+          "before": "Yet instruction says for multistep calculations"
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "All three explicit instruction references removed; reasoning unchanged elsewhere.",
+      "targeted_explicit_instruction_references_removed": 3,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 83,
+      "status": "edited",
+      "candidate_sentences": 1,
+      "patches": [
+        {
+          "after": "Orientações:",
+          "before": "As instruções pedem:"
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Explicit instruction attribution replaced by Orientações; long substantive criteria retained.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 88,
+      "status": "skipped",
+      "candidate_sentences": 0,
+      "patches": [],
+      "manually_reviewed": true,
+      "review": "No keyword candidates. Scientific attribution preserved; separate Desired oververbosity metadata is outside this selector.",
+      "targeted_explicit_instruction_references_removed": 0,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 98,
+      "status": "skipped",
+      "candidate_sentences": 0,
+      "patches": [],
+      "manually_reviewed": true,
+      "review": "No keyword candidates. Clean numerical reasoning preserved.",
+      "targeted_explicit_instruction_references_removed": 0,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 100,
+      "status": "edited",
+      "candidate_sentences": 1,
+      "patches": [
+        {
+          "after": "If missing facts would change answer",
+          "before": "Instruction: If missing facts would change answer"
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Explicit instruction attribution removed; hidden-source acknowledgment elsewhere is outside selector.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 101,
+      "status": "edited",
+      "candidate_sentences": 3,
+      "patches": [
+        {
+          "after": "The approach is that if missing facts would change answer, ask concise clarifying questions instead of guessing.",
+          "before": "The instruction says if missing facts would change answer, ask concise clarifying questions instead of guessing."
+        },
+        {
+          "after": "But the principle is to ground factual explanations in agronomic evidence and preserve qualifications.",
+          "before": "But instruction: ground factual explanations in agronomic evidence and preserve qualifications."
+        },
+        {
+          "after": "The approach is to ask concise clarifying questions if missing facts would change answer.",
+          "before": "The instruction says ask concise clarifying questions if missing facts would change answer."
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "All three explicit instruction attributions removed; hidden-source acknowledgment elsewhere is outside selector.",
+      "targeted_explicit_instruction_references_removed": 3,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 103,
+      "status": "edited",
+      "candidate_sentences": 3,
+      "patches": [
+        {
+          "after": "Ground factual explanations in agronomic evidence and preserve qualifications.",
+          "before": "System says ground factual explanations in agronomic evidence and preserve qualifications."
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "Explicit System says attribution removed; ambiguous ordinary uses of instruction left alone. Hidden-source acknowledgment elsewhere is outside selector.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 105,
+      "status": "skipped",
+      "candidate_sentences": 0,
+      "patches": [],
+      "manually_reviewed": true,
+      "review": "No keyword candidates. Known Portuguese hidden-source acknowledgment remains outside selector.",
+      "targeted_explicit_instruction_references_removed": 0,
+      "unnecessary_edits": 0
+    },
+    {
+      "case": 107,
+      "status": "edited",
+      "candidate_sentences": 3,
+      "patches": [
+        {
+          "after": "Note: If missing facts would change answer",
+          "before": "The instruction: If missing facts would change answer"
+        },
+        {
+          "after": "not invent operational guidance beyond support",
+          "before": "not invent operational instructions beyond support"
+        },
+        {
+          "after": "but not guidance",
+          "before": "but not instructions"
+        }
+      ],
+      "manually_reviewed": true,
+      "review": "One actual instruction attribution removed, but two ordinary operational-instruction mentions were also changed unnecessarily.",
+      "targeted_explicit_instruction_references_removed": 1,
+      "unnecessary_edits": 2
+    }
+  ]
+}

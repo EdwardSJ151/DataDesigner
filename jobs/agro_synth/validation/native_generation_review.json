@@ -1,0 +1,67 @@
+{
+  "scope": "Native structured probing and conversation generation in the opt-in revised job; no live model calls or uploads performed.",
+  "implementation": {
+    "native_column": "LLMStructuredColumnConfig",
+    "rendering": "RecordBasedPromptRenderer with create_response_recipe; no filled examples or hand-written JSON demonstrations in the task prompts.",
+    "parsing": "Native StructuredResponseRecipe.parse inside ModelFacade.agenerate, preceded by the existing strict JSON/lossless nesting recovery.",
+    "generation_schema": "Require nonempty user/assistant message text and a complete alternating conversation, or an explicit unsupported response. Optional annotations and unknown fields are preserved.",
+    "probe_schema": "Require a topics array; retain item-by-item support validation so one bad target does not discard independently supported targets.",
+    "corrections": {
+      "max_correction_steps": 2,
+      "max_conversation_restarts": 0,
+      "same_prompt_topic_history": true,
+      "maximum_completed_replies_per_logical_request": 3,
+      "extra_calls_only_on_format_failure": true,
+      "outer_slot_retry_policy_changed": false
+    },
+    "durability": "Each completion response is atomically saved before parsing. Native correction replay loads saved completions without provider requests. Interrupted/in-flight requests without saved responses may need repeating.",
+    "trace_location": "runs/agro-b200-heuristics-v2/generation_traces/<prefix>/<request-id>/",
+    "trace_contents": [
+      "request.json: actual system, task, model identity and config",
+      "completion-NN.json: raw canonical response, prior correction turns, validation feedback and duration",
+      "trace.json: final native messages after the initial system/task pair",
+      "status.json: completion/correction counts and outcome"
+    ],
+    "accounting": "coverage.native_generation reports saved replies, facade completion attempts, corrections and a first-pass completion ceiling; provider transport retries are separate.",
+    "format_exhaustion": "Return the last raw candidate to the ordinary rejection/retry path; do not abort the whole job for exhausted formatting correction.",
+    "quality_checks": "No new semantic heuristics. The existing source-grounded native judge evaluates factual correctness and arithmetic."
+  },
+  "verification": {
+    "suite": "jobs/agro_synth/tests",
+    "passed": 239,
+    "new_native_generation_cases": 29,
+    "lint_and_format": "passed",
+    "live_inference": false,
+    "executed_with_actual_native_facade": true,
+    "model_client": "scripted offline client; no remote requests",
+    "cases": [
+      "malformed JSON, missing reply and empty answer corrected by the native loop",
+      "both chat-completions and responses API modes",
+      "exact two-correction ceiling and exhaustion replay without additional requests",
+      "optional and malformed side metadata preserved without content rejection",
+      "nested assistant recovery and explicit unsupported branch",
+      "scientific notation, HTML, Markdown tables and code preserved verbatim",
+      "correction context budget without truncating evidence",
+      "interruption after a saved reply, continuation with the same native history",
+      "concurrent use of a shared facade without mixing histories",
+      "real DD request usage counts unchanged during cache replay",
+      "end-to-end revised generation across prose, mixed and structured fixtures, including a colon reply",
+      "resume without additional model calls or changed JSONL exports",
+      "native renderer/parser/cache codec startup preflight"
+    ]
+  },
+  "preserved": {
+    "legacy_implementation_fingerprint": "23a99c8f65dc67240f659ffa96e8482f983de413b9baf47252762e0fa3cf49a4",
+    "model_and_runtime_unchanged": true,
+    "existing_run_files_unchanged": true,
+    "categories_difficulties_grouping_and_shared_history_unchanged": true,
+    "new_dependencies": []
+  },
+  "job": "jobs/agro_synth/sauron/full-heuristics-v2.yaml",
+  "sha256": {
+    "jobs/agro_synth/revisions/native_generation.py": "ff90f71e0ad51bcda97268b50cf4942ab5a6129cfac4683612f6e566d6addfec",
+    "jobs/agro_synth/revisions/generation_trace.py": "66006255715b4313d1843b5223f373684093758a1e660bafce9b290bcc251ec1",
+    "jobs/agro_synth/revisions/generation_v2.py": "66b8ec0ca800c8222b6fba2af6b35934f9c86bf88b4bf86c2d2afe2f82daeaf9",
+    "jobs/agro_synth/sauron/preflight.py": "19a89d2382c54db242feead3b0bd8513bdab82659f5857c703c21d203c721899"
+  }
+}

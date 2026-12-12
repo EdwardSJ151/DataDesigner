@@ -11,8 +11,9 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 DEFAULT_REPO = "EdwardSJ151/agrodata"
-RELEASE_PREFIX = "releases/v2-chunks"
-DEFAULT_REVISION = "03e2fba1bb5a17d1849ad36c03bcf6d88a3e0a74"
+RELEASE_PREFIX = "releases/v2-chunks-prepared"
+DEFAULT_REVISION = "bd2b74fe86b6a38698b591e599fee9f95a18ef0d"
+DEFAULT_OUTPUT = Path("inputs/ready-v3")
 
 
 def sha256(path: Path) -> str:
@@ -26,8 +27,11 @@ def sha256(path: Path) -> str:
 
 def verify_chunks(root: Path, release: dict, *, full: bool = True) -> int:
     """Verify index identity and optionally every eligible chunk's original text hash."""
-    for name in ("manifest.json", "index.jsonl"):
-        if sha256(root / name) != release["files"][name]:
+    for name, expected in release["files"].items():
+        path = (root / name).resolve()
+        if not path.is_relative_to(root.resolve()):
+            raise ValueError("Release metadata path escapes the downloaded directory")
+        if sha256(path) != expected:
             raise ValueError(f"Downloaded {name} does not match this release")
     count = 0
     with (root / "index.jsonl").open() as stream:
@@ -93,12 +97,19 @@ def install_archive(archive: Path, output: Path, release: dict) -> Path:
     return target
 
 
-def download(repo_id: str, revision: str, output: Path, cache_dir: Path | None = None, verify: bool = False) -> Path:
+def download(
+    repo_id: str,
+    revision: str,
+    output: Path,
+    cache_dir: Path | None = None,
+    verify: bool = False,
+    release_prefix: str = RELEASE_PREFIX,
+) -> Path:
     """Download the pinned release using HF's cache/resume support and existing HF credentials."""
     from huggingface_hub import hf_hub_download
 
     kwargs = {"repo_id": repo_id, "repo_type": "dataset", "revision": revision, "cache_dir": cache_dir}
-    manifest = Path(hf_hub_download(filename=f"{RELEASE_PREFIX}/release.json", **kwargs))
+    manifest = Path(hf_hub_download(filename=f"{release_prefix}/release.json", **kwargs))
     release = json.loads(manifest.read_text())
     existing = output / "chunks_v2"
     if existing.exists():
@@ -115,13 +126,14 @@ def download(repo_id: str, revision: str, output: Path, cache_dir: Path | None =
 def main() -> None:
     """Download this job's input corpus from any working directory."""
     parser = argparse.ArgumentParser(description="Download and verify the V2 generation chunks")
-    parser.add_argument("--output", type=Path, default=Path("inputs"))
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--repo-id", default=DEFAULT_REPO)
     parser.add_argument("--revision", default=DEFAULT_REVISION)
+    parser.add_argument("--release-prefix", default=RELEASE_PREFIX)
     parser.add_argument("--cache-dir", type=Path)
     parser.add_argument("--verify", action="store_true", help="Rehash all chunks when reusing an existing download")
     args = parser.parse_args()
-    download(args.repo_id, args.revision, args.output, args.cache_dir, args.verify)
+    download(args.repo_id, args.revision, args.output, args.cache_dir, args.verify, args.release_prefix)
 
 
 if __name__ == "__main__":

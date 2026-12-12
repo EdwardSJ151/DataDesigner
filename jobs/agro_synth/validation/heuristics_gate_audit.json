@@ -1,0 +1,160 @@
+{
+  "scope": "All generation rejection paths in the opt-in revised job: parsing, topic validation, sample structure, normalization, auxiliary checks and duplicate index. Judge scoring policy was not changed in this audit.",
+  "method": "Read active call sites and validators, identify generic counterexamples beyond the 100 supplied failures, implement conservative routing and exercise positive and negative cases offline.",
+  "rules": [
+    {
+      "rule": "JSON parsing",
+      "current_behavior": "Recover a complete JSON fence, BOM and identical duplicate keys; do not guess truncated data, conflicting keys or non-finite JSON numbers.",
+      "verification": "test_unambiguous_json_format_recovery; test_json_recovery_never_guesses_conflicting_or_incomplete_data"
+    },
+    {
+      "rule": "Sample object and messages",
+      "current_behavior": "Hard gate: require actual nonempty alternating user/assistant turns. No invented or trimmed turns.",
+      "verification": "test_only_unusable_message_structures_fail; test_wrong_auxiliary_arithmetic_is_not_a_structural_rejection"
+    },
+    {
+      "rule": "Unsupported flag",
+      "current_behavior": "An unsupported object without a conversation cannot supply a sample. A contradictory flag must not hide explicit complete turns.",
+      "verification": "test_unsupported_flag_does_not_hide_an_explicit_complete_answer"
+    },
+    {
+      "rule": "Explicit nested replies",
+      "current_behavior": "Losslessly recover existing assistant text; never infer a missing reply.",
+      "verification": "test_explicit_nested_assistant_and_metadata_are_recovered_losslessly; test_malformed_repair_log_does_not_crash_lossless_recovery"
+    },
+    {
+      "rule": "Per-turn metadata",
+      "current_behavior": "Retain distinct annotations and merge existing anchors. Conflicting metadata cannot disappear or block an otherwise usable conversation.",
+      "verification": "test_distinct_turn_metadata_is_retained_and_source_anchors_combined; test_arbitrary_auxiliary_json_never_blocks_the_same_usable_conversation"
+    },
+    {
+      "rule": "Evidence quotations",
+      "current_behavior": "Review notes only for generated conversations. The judge verifies actual messages against full corpus evidence, not generated quotation metadata. Topic probes still require verified primary support.",
+      "verification": "test_auxiliary_quote_defects_are_notes_not_content_rejections; test_unusable_or_unavailable_probe_targets_are_isolated"
+    },
+    {
+      "rule": "Arithmetic expression/result",
+      "current_behavior": "Recompute safely for notes only. Do not reject a correct answer because of incorrect side metadata or ambiguous number notation. The judge recomputes the actual answer.",
+      "verification": "test_auxiliary_arithmetic_never_blocks_a_correct_answer; test_localized_or_unit_bearing_metadata_does_not_discard_conversations; test_unsafe_expressions_cannot_execute"
+    },
+    {
+      "rule": "Literal input visibility",
+      "current_behavior": "Notes only; list counts, intervals and nonliteral derivations cannot be classified by literal matching.",
+      "verification": "test_derived_inputs_and_unseen_observations; test_separate_tables_supply_separate_counts"
+    },
+    {
+      "rule": "Final result and units",
+      "current_behavior": "Notes only; rounding, multiple outputs and equivalent units require semantic interpretation.",
+      "verification": "test_multiple_outputs_and_equivalent_units; test_rounding_preserves_wrong_calculation_rejection (helper-level tolerance test, not a hard conversation gate)"
+    },
+    {
+      "rule": "Answer summary",
+      "current_behavior": "Optional annotation; missing or malformed summary does not reject the conversation.",
+      "verification": "test_arbitrary_auxiliary_json_never_blocks_the_same_usable_conversation"
+    },
+    {
+      "rule": "Minimum answer length",
+      "current_behavior": "Removed; nonempty remains structural.",
+      "verification": "test_removed_content_heuristics_cannot_reject_any_more"
+    },
+    {
+      "rule": "Question/answer edit distance",
+      "current_behavior": "Removed as a rejection rule.",
+      "verification": "test_factual_short_answer_is_not_a_question_echo_and_inline_inputs_suffice"
+    },
+    {
+      "rule": "Repeated paragraphs/drafting regex",
+      "current_behavior": "Removed as a rejection rule. Actual repetition quality is judged semantically.",
+      "verification": "test_repetition_for_distinct_entities_is_not_automatically_a_loop"
+    },
+    {
+      "rule": "Table-layout wording",
+      "current_behavior": "Removed as a rejection rule. Actual operand sufficiency is judged.",
+      "verification": "test_factual_short_answer_is_not_a_question_echo_and_inline_inputs_suffice"
+    },
+    {
+      "rule": "Placeholder regex",
+      "current_behavior": "Removed as a rejection rule.",
+      "verification": "test_removed_content_heuristics_cannot_reject_any_more"
+    },
+    {
+      "rule": "Stock nonanswer regex",
+      "current_behavior": "Removed as a rejection rule.",
+      "verification": "test_removed_content_heuristics_cannot_reject_any_more"
+    },
+    {
+      "rule": "Question-only near duplication",
+      "current_behavior": "Notes only. Matching questions cannot establish identical answers, detail, scope or preceding assistant context.",
+      "verification": "test_duplicate_gate_preserves_distinct_answers_units_and_followups"
+    },
+    {
+      "rule": "Full-conversation duplication",
+      "current_behavior": "Hard gate only for identical role/content sequences. Preserve case, numbers and scientific units. Exclude own ID during resume.",
+      "verification": "test_duplicate_gate_preserves_distinct_answers_units_and_followups"
+    },
+    {
+      "rule": "Probe metadata",
+      "current_behavior": "Repair missing/colliding administrative IDs, derive absent scope from verified chunk IDs, and ignore difficulty annotations. No difficulty is assigned from the probe.",
+      "verification": "test_probe_repairs_ids_and_ignores_difficulty_without_losing_supported_targets"
+    },
+    {
+      "rule": "Probe target support",
+      "current_behavior": "Require a substantive nonempty target, actual primary support and available required chunks. Isolate bad individual topics. Deduplicate only an identical anchored target.",
+      "verification": "test_unusable_or_unavailable_probe_targets_are_isolated; test_probe_repairs_ids_and_ignores_difficulty_without_losing_supported_targets"
+    },
+    {
+      "rule": "Corpus integrity and applicability",
+      "current_behavior": "Retain source checksums, selected-chunk identity and availability checks. These protect the actual supplied inputs rather than judging writing style.",
+      "verification": "existing test_job.py corpus/companion tests"
+    },
+    {
+      "rule": "Integration and resume",
+      "current_behavior": "Install the revised parser, Caller, checks and duplicate index together. Preserve original code fingerprint and forbid binding-incompatible output reuse.",
+      "verification": "test_revision_is_opt_in_and_old_binding_remains_unchanged; test_revised_full_pipeline_uses_native_judge_and_both_exports"
+    }
+  ],
+  "verification": {
+    "pytest_command": "PYTHONPATH=packages/data-designer-config/src:packages/data-designer-engine/src:packages/data-designer/src .venv/bin/python -m pytest -q -o addopts='' jobs/agro_synth/tests",
+    "passed": 210,
+    "additional_test_cases_beyond_previous_suite": 83,
+    "lint": "ruff check",
+    "format": "ruff format --check",
+    "live_inference_performed": false,
+    "no_claim_of_perfect_judge_accuracy": true
+  },
+  "supplied_diagnostics": {
+    "total": 100,
+    "original_outputs_manually_read": 88,
+    "current_eligible_for_judging": 71,
+    "structural_or_exact_copy_rejections": 17,
+    "original_outputs_unavailable": 12,
+    "routing_changes_since_prior_manual_policy": [
+      19,
+      20,
+      23,
+      36,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      67,
+      70
+    ],
+    "exact_copy_counterparts_manually_verified": true
+  },
+  "selection": {
+    "entrypoint": "jobs.agro_synth.revisions.generation_v2",
+    "job": "jobs/agro_synth/sauron/full-heuristics-v2.yaml",
+    "output": "runs/agro-b200-heuristics-v2",
+    "legacy_generation_files_and_original_run_unchanged": true
+  },
+  "implementation_sha256": {
+    "jobs/agro_synth/revisions/collect_review_inputs.py": "143132ca20b985e3dff3e40b8dd4332e3b3d257fb87e50986cb1bd412b502d07",
+    "jobs/agro_synth/revisions/generation_v2.py": "acd60c1807c18a916cad72c8fb85f52f203cd7c8263f4ff95c2d07a27d253b7f",
+    "jobs/agro_synth/revisions/heuristics_v2.py": "a367db2da6bb36941cc81828761230354dbbf7901351c9a78d1765edf0f1fc4b",
+    "jobs/agro_synth/revisions/replay_heuristics.py": "e835243b45d028226e55962a150c23fdfcd1d24f31f7af28ad182ab74dac1fcb",
+    "jobs/agro_synth/revisions/validation.py": "fa74d1da3c57d64a429aec6186bf3b1b6a9a22aa614c3deb97778abfa0142668"
+  }
+}

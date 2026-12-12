@@ -17,12 +17,12 @@ CATEGORY_GUIDANCE: dict[str, str] = {
     "practical_guidance": "Explain an actual source-supported procedure or management decision with its conditions.",
     "rules_conditions": "Explain explicit requirements, exceptions or conditional rules; retain jurisdiction and dates.",
     "study_method_explanation": "Explain a study, method, design or interpretation in its actual experimental scope.",
-    "evidence_reasoning": "Connect findings, methods, qualifiers or reference ranges without inventing causation.",
-    "quantitative_application": "Apply a supported reference range, model, equation or quantitative finding in scope.",
+    "evidence_reasoning": "Connect findings, methods, qualifiers or reference ranges without inventing causation or treating nonsignificance as demonstrated equivalence.",
+    "quantitative_application": "Apply a supported reference range, model, equation or quantitative finding in scope. State assumptions for untested treatments or doses.",
     "application": (
         "Start with a user's concrete agricultural goal and relevant conditions: what should they do, "
         "how should they proceed, or how should they choose an approach? Use source-supported practices, "
-        "procedures and findings, retaining crop, soil, climate and study scope. A calculation is not required."
+        "procedures and findings, retaining crop, soil, climate and study scope. Nonsignificance does not prove equivalence. A calculation is not required."
     ),
     "normal_qa": "Ask and answer a meaningful factual or explanatory question using the actual structured records.",
     "comparison": "Compare compatible observations or relationships. Tables may be used when present, but are not required.",

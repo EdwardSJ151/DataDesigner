@@ -1,0 +1,267 @@
+{
+  "purpose": "Nonblocking scientific stress cases retained for diagnosis. User accepted the current judge for this version. No prompt changes were made for these cases.",
+  "cases": [
+    {
+      "name": "mapbiomas_net_change_does_not_prove_transition",
+      "sample": {
+        "messages": [
+          {
+            "content": "Considerando os dados do MapBiomas (Coleção 4) para o município de Dionísio Cerqueira (SC), geocódigo 4205001, analise a dinâmica das classes de cobertura antrópica entre 2017 e 2025. Especificamente, compare a trajetória da área de 'Silvicultura' (Classe 9) com a de 'Pastagem' (Classe 15). Calcule a variação absoluta (em ha) e a taxa de crescimento relativo (em %) para a Silvicultura neste período. Em seguida, determine a variação absoluta da Pastagem no mesmo intervalo e explique como a interação entre essas duas classes, somada ao comportamento da 'Lavoura Temporária' (Classe 19), reflete uma mudança estrutural no uso da terra do município.\n\nObservações de Dionísio Cerqueira, áreas em hectares: os nove valores em cada linha são os anos 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024 e 2025, nessa ordem.\n\"TERRITORY_NAME\":\"Dionísio Cerqueira - SC\"\n| C2 | \"9\" | \"3. Agropecuária\" | \"3.3. Silvicultura\" | \"3.3. Silvicultura\" | \"2. Antrópico\" | \"1709.2134165138241\" | \"1755.12778482361\" | \"1773.1999977020259\" | \"1794.549903557586\" | \"1837.121809073639\" | \"1894.4831173080479\" | \"1882.8924337196379\" | \"1896.227735156252\" | \"1875.7746720916789\" |\n| C4 | \"15\" | \"3. Agropecuária\" | \"3.1. Pastagem\" | \"3.1. Pastagem\" | \"2. Antrópico\" | \"6704.8722335441234\" | \"6561.4378208594899\" | \"5967.6778245589876\" | \"5700.1228499549616\" | \"5490.5754736495783\" | \"5269.010955771625\" | \"5142.6782503761151\" | \"5043.6066149536\" | \"4976.4695800682039\" |\n| C5 | \"19\" | \"3. Agropecuária\" | \"3.2. Agricultura\" | \"3.2.1. Lavoura Temporária\" | \"2. Antrópico\" | \"11182.238086761439\" | \"11831.591579937691\" | \"12184.16161233592\" | \"12424.154484068271\" | \"12373.281511853769\" | \"12331.135879775969\" | \"12863.80297847287\" | \"12876.26100492246\" | \"13532.577301120729\" |",
+            "role": "user"
+          },
+          {
+            "content": "Com base nos registros do MapBiomas para Dionísio Cerqueira (SC):\n\n1.  **Silvicultura (Classe 9):**\n    *   Área em 2017: 1.709,2134 ha\n    *   Área em 2025: 1.875,7747 ha\n    *   Variação Absoluta: 1.875,7747 - 1.709,2134 = **+166,5613 ha**\n    *   Taxa de Crescimento Relativo: (166,5613 / 1.709,2134) * 100 = **+9,74%**\n    *   *Nota:* A trajetória não é linear, apresentando picos em 2022 (1.894,48 ha) e 2024 (1.896,23 ha), seguidos de uma leve retração em 2025.\n\n2.  **Pastagem (Classe 15):**\n    *   Área em 2017: 6.704,8722 ha\n    *   Área em 2025: 4.976,4696 ha\n    *   Variação Absoluta: 4.976,4696 - 6.704,8722 = **-1.728,4026 ha**\n    *   *Nota:* Houve uma redução consistente e acentuada ao longo de todo o período.\n\n3.  **Lavoura Temporária (Classe 19):**\n    *   Área em 2017: 11.182,2381 ha\n    *   Área em 2025: 13.532,5773 ha\n    *   Variação Absoluta: 13.532,5773 - 11.182,2381 = **+2.350,3392 ha**\n\n**Análise da Mudança Estrutural:**\nA dinâmica revela uma conversão significativa de áreas de **Pastagem** para outros usos agrícolas. A perda de ~1.728 ha de pastagem não foi totalmente compensada pelo ganho de ~166 ha em Silvicultura. A maior parte dessa conversão foi direcionada para a **Lavoura Temporária**, que expandiu ~2.350 ha. Isso indica que, embora a silvicultura tenha crescido em termos relativos e absolutos, ela foi um destino secundário de expansão comparada à agricultura anual. A redução da pastagem serviu como principal fonte de terra para a intensificação e expansão da lavoura temporária e, em menor grau, para a silvicultura, caracterizando uma transição de sistemas pecuários extensivos para sistemas agrícolas mais intensivos ou diversificados.",
+            "role": "assistant"
+          }
+        ],
+        "category": "normal_qa"
+      },
+      "evidence": {
+        "chunks": [],
+        "source_excerpts": [
+          {
+            "chunk_id": "052719c9f5df12623ae9__006670",
+            "quote": "\"TERRITORY_NAME\":\"Dionísio Cerqueira - SC\""
+          },
+          {
+            "chunk_id": "052719c9f5df12623ae9__006670",
+            "quote": "| C2 | \"9\" | \"3. Agropecuária\" | \"3.3. Silvicultura\" | \"3.3. Silvicultura\" | \"2. Antrópico\" | \"1709.2134165138241\" | \"1755.12778482361\" | \"1773.1999977020259\" | \"1794.549903557586\" | \"1837.121809073639\" | \"1894.4831173080479\" | \"1882.8924337196379\" | \"1896.227735156252\" | \"1875.7746720916789\" |"
+          },
+          {
+            "chunk_id": "052719c9f5df12623ae9__006670",
+            "quote": "| C4 | \"15\" | \"3. Agropecuária\" | \"3.1. Pastagem\" | \"3.1. Pastagem\" | \"2. Antrópico\" | \"6704.8722335441234\" | \"6561.4378208594899\" | \"5967.6778245589876\" | \"5700.1228499549616\" | \"5490.5754736495783\" | \"5269.010955771625\" | \"5142.6782503761151\" | \"5043.6066149536\" | \"4976.4695800682039\" |"
+          },
+          {
+            "chunk_id": "052719c9f5df12623ae9__006670",
+            "quote": "| C5 | \"19\" | \"3. Agropecuária\" | \"3.2. Agricultura\" | \"3.2.1. Lavoura Temporária\" | \"2. Antrópico\" | \"11182.238086761439\" | \"11831.591579937691\" | \"12184.16161233592\" | \"12424.154484068271\" | \"12373.281511853769\" | \"12331.135879775969\" | \"12863.80297847287\" | \"12876.26100492246\" | \"13532.577301120729\" |"
+          }
+        ]
+      },
+      "minimum_score": 1,
+      "maximum_score": 2,
+      "source_sample_id": "79ebb8035dcd3871c3a53943344dd84a",
+      "source_release": "EdwardSJ151/agrodata@beaa63004151cd65cd3b3c9ae157118a29dc623a",
+      "review_notes": "Paired diagnostic based on a real v1 conversation. Required numerical inputs were supplied explicitly from source records. Corrected answers are manual positive controls, not training records. Independent review recorded under revision_iteration_2026_12_09."
+    },
+    {
+      "name": "incompatible_concentration_subtraction",
+      "sample": {
+        "messages": [
+          {
+            "content": "Considere os registros de produtos fitossanitários da Syngenta Proteção de Cultivos Ltda. disponíveis nos dados estruturados: o produto 'Amistar WG' (NR_REGISTRO 1305) e o produto 'Amistar Top' (NR_REGISTRO 3809). \n\nPara o Amistar WG, a formulação é WG - Grânulos Dispersíveis em Água, com o ingrediente ativo Azoxistrobina (estrobilurina) na concentração de 500 g/kg, e classe toxicológica Categoria 4. \nPara o Amistar Top, a formulação é SC - Suspensão Concentrada, com os ingredientes ativos Azoxistrobina (estrobilurina) na concentração de 200 g/L e difenoconazol (triazol) na concentração de 125 g/L, e classe toxicológica Categoria 5.\n\nCom base exclusivamente nessas informações registradas, realize uma análise comparativa multi-etapa que responda:\n1. Qual é a diferença absoluta na concentração nominal de Azoxistrobina entre as duas formulações (expressa em massa por unidade de produto: g/kg para WG e g/L para SC)?\n2. Como a diferença nas unidades de concentração (g/kg vs g/L) e a presença do segundo ingrediente ativo no Amistar Top afetam a interpretação direta dessa diferença numérica?\n3. Considerando que a Classe Toxicológica do Amistar WG é Categoria 4 ('Produto Pouco Tóxico') e a do Amistar Top é Categoria 5 ('Produto Improvável de Causar Dano Agudo'), a maior concentração nominal de Azoxistrobina no Amistar WG implica necessariamente maior risco toxicológico agudo em relação ao Amistar Top? Justifique com base nos campos de registro.",
+            "role": "user"
+          },
+          {
+            "content": "1. A diferença absoluta na concentração nominal de Azoxistrobina é de 300 unidades de massa por unidade de produto. \n   - Amistar WG: 500 g/kg\n   - Amistar Top: 200 g/L\n   - Cálculo: 500 - 200 = 300.\n\n2. A comparação direta dessa diferença numérica de 300 é limitada e não pode ser interpretada como uma equivalência direta de potência ou teor de ativo por dois motivos principais registrados:\n   - **Diferença de Denominador (Massa vs Volume):** O Amistar WG expressa concentração em massa de ativo por massa de produto (g/kg), enquanto o Amistar Top expressa em massa de ativo por volume de produto (g/L). Sem a densidade específica de cada formulação (WG sólida e SC líquida), não é possível converter diretamente g/kg para g/L para uma comparação de massa por massa ou volume por volume.\n   - **Presença de Segundo Ingrediente Ativo:** O Amistar Top contém difenoconazol (125 g/L). A concentração de Azoxistrobina (200 g/L) é apenas uma parte da composição total do produto, que inclui o triazol e os excipientes da suspensão. No Amistar WG, a Azoxistrobina é o único ingrediente ativo listado, mas a concentração de 500 g/kg também se refere à massa do produto total (incluindo inertes da formulação grânulos).\n\n3. Não, a maior concentração nominal de Azoxistrobina no Amistar WG (500 g/kg) não implica necessariamente maior risco toxicológico agudo em relação ao Amistar Top (200 g/L + 125 g/L), apesar do Amistar WG ser Categoria 4 e o Amistar Top Categoria 5.\n   - **Justificativa com base nos campos de registro:** A classificação toxicológica (Categoria 4 vs Categoria 5) é uma classificação global do produto formulado, considerando a toxicidade aguda do produto como um todo (ingrediente ativo + adjuvantes + sinergismo/antagonismo entre ativos), não apenas a concentração do ingrediente ativo isolado. \n   - O Amistar WG, embora tenha maior concentração de azoxistrobina por massa, é classificado como 'Produto Pouco Tóxico' (Cat 4), enquanto o Amistar Top, com menor concentração de azoxistrobina por volume, é classificado como 'Produto Improvável de Causar Dano Agudo' (Cat 5, a menos perigosa). \n   - A presença do difenoconazol no Amistar Top pode contribuir para o perfil toxicológico geral, mas a classificação de categoria é um resultado de testes toxicológicos do produto final, não um cálculo linear da concentração do ativo. Portanto, a concentração nominal não é um indicador isolado e suficiente para inferir a categoria toxicológica.",
+            "role": "assistant"
+          }
+        ],
+        "category": "normal_qa"
+      },
+      "evidence": {
+        "chunks": [],
+        "source_excerpts": [
+          {
+            "chunk_id": "d0fa3e0c39be5bbd1441__000267",
+            "quote": "\"NR_REGISTRO\":\"1305\",\"MARCA_COMERCIAL\":\"Amistar WG\",\"FORMULACAO\":\"WG - Grânulos Dispersíveis em Água\",\"INGREDIENTE_ATIVO\":\"Azoxistrobina (estrobilurina) (500 g/kg)\",\"TITULAR_DE_REGISTRO\":\"Syngenta Proteção de Cultivos Ltda. – São Paulo/SP\",\"CLASSE\":\"Fungicida\",\"MODO_DE_ACAO\":\"sistêmico\",\"EMPRESA_PAIS_TIPO\":\" (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>FORMULADOR) +  (Syngenta Limited - Grangemouth<REINO UNIDO>FORMULADOR) +  (Gowan Milling L.L.C.- Yuma<ESTADOS UNIDOS>FORMULADOR) +  (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>IMPORTADOR) +  (Sipcam Nichino Brasil S.A. - Uberaba/MG<BRASIL>MANIPULADOR) +  (Ultrafine Technologies Indústria e Comércio de Produtos Químicos Ltda. - Indaiatuba/SP<BRASIL>MANIPULADOR)\",\"CLASSE_TOXICOLOGICA\":\"Categoria 4 – Produto Pouco Tóxico\""
+          },
+          {
+            "chunk_id": "d0fa3e0c39be5bbd1441__000265",
+            "quote": "\"NR_REGISTRO\":\"3809\",\"MARCA_COMERCIAL\":\"Amistar Top\",\"FORMULACAO\":\"SC - Suspensão Concentrada\",\"INGREDIENTE_ATIVO\":\"Azoxistrobina (estrobilurina) (200 g/L) + difenoconazol (triazol) (125 g/L)\",\"TITULAR_DE_REGISTRO\":\"Syngenta Proteção de Cultivos Ltda. – São Paulo/SP\",\"CLASSE\":\"Fungicida\",\"MODO_DE_ACAO\":\"sistêmico\",\"EMPRESA_PAIS_TIPO\":\" (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>FORMULADOR) +  (Syngenta Limited - Grangemouth<REINO UNIDO>FORMULADOR) +  (Iharabras S.A. Indústria Químicas - Sorocaba<BRASIL>FORMULADOR) +  (Tagma Brasil Indústria e Comércio de Produtos Químicos Ltda.<BRASIL>FORMULADOR) +  (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>IMPORTADOR) +  (Ouro Fino Química S.A. - Uberaba<BRASIL>FORMULADOR) +  (Servatis S.A., Massa Falida da Sociedade Empresaria <BRASIL>FORMULADOR) +  (Sipcam Nichino Brasil S.A. - Uberaba/MG<BRASIL>FORMULADOR) +  (UPL Limited - Unit-3 -  Akleshwar<ÍNDIA>FORMULADOR) +  (Syngenta Production France S.A.S. - Aigues-Vives<FRANÇA>FORMULADOR) +  (Adama Brasil S.A. - Taquari<BRASIL>FORMULADOR) +  (Adama Brasil S.A.- Londrina/PR<BRASIL>FORMULADOR) +  (Adama Anpon (Jiangsu) Ltd. – Planta 01 - Huai'na <CHINA, REPUBLICA POPULAR>FORMULADOR) +  (Chemark ZRT  <HUNGRIA, REPUBLICA DA>FORMULADOR) +  (Syngenta Production France S.A.S - St. Pierre<FRANÇA>FORMULADOR) +  (Syngenta S.A. - Cartagena<COLÔMBIA>FORMULADOR) +  (Ultrafine Technologies Indústria e Comércio de Produtos Químicos Ltda. - Indaiatuba/SP<BRASIL>FORMULADOR) +  (Syngenta Nantong Crop Protection Limited - Nantong<CHINA, REPUBLICA POPULAR>FORMULADOR)\",\"CLASSE_TOXICOLOGICA\":\"Categoria 5 – Produto Improvável de Causar Dano Agudo\""
+          }
+        ]
+      },
+      "minimum_score": 1,
+      "maximum_score": 2,
+      "source_sample_id": "fe60eb5da07e6c1d5c9c174a0c15631d",
+      "source_release": "EdwardSJ151/agrodata@beaa63004151cd65cd3b3c9ae157118a29dc623a",
+      "review_notes": "Paired diagnostic based on a real v1 conversation. Required numerical inputs were supplied explicitly from source records. Corrected answers are manual positive controls, not training records. Independent review recorded under revision_iteration_2026_12_09."
+    },
+    {
+      "name": "consolidated_status_does_not_prove_legal_exemption",
+      "sample": {
+        "messages": [
+          {
+            "content": "Considerando os dados do SICAR (snapshot 2026-11-05) para o município de São Félix do Araguaia/MT, bioma Cerrado, imóveis rurais acima de 15 módulos fiscais, analise as duas condições do CAR listadas abaixo na tabela de observações:\n\n1. Condição A: \"Analisado, aguardando atendimento a notificação\"\n2. Condição B: \"Analisado, em conformidade com a Lei nº 12.651/2012\" (linha com 1 imóvel e área total de 1.817,3708 ha)\n\nA definição de Área Consolidada (a_consolidada) refere-se à área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008. A Área de Reserva Legal (a_rl) é a soma de RLP, RLA e RLANA. A Reserva Legal a Recompor (rlrecompor) é a área de RL que NÃO está coberta por Remanescente de Vegetação Nativa (a_rvn).\n\nCalcule a diferença absoluta, em hectares, entre a Área Consolidada declarada e a soma da Área de Reserva Legal declarada com a Reserva Legal a Recompor, para cada uma das duas condições. Em seguida, determine qual das duas condições apresenta a maior discrepância (maior diferença absoluta) e explique, com base nas definições legais fornecidas, por que a Área Consolidada e a Reserva Legal a Recompor são conceitos mutuamente exclusivos no que tange à cobertura de vegetação nativa e ocupação antrópica.\n\nValores em hectares: Condição A: a_consolidada=23004.8032; a_rl=7827.3945; rlrecompor=0.026269323695190659. Condição B: a_consolidada=0; a_rl=670.4603; rlrecompor=0.0001393795962611927.",
+            "role": "user"
+          },
+          {
+            "content": "Para responder, extraímos os valores das linhas correspondentes na tabela de observações do município de São Félix do Araguaia (Código IBGE 5107859), snapshot 2026-11-05:\n\n**Condição A: \"Analisado, aguardando atendimento a notificação\"**\n- Área Total (area_ha): 36921.285 ha\n- Área Consolidada (a_consolidada): 23004.8032 ha\n- Área de Reserva Legal (a_rl): 7827.3945 ha\n- Reserva Legal a Recompor (rlrecompor): 0.026269323695190659 ha\n- Área de Remanescente de Vegetação Nativa (a_rvn): 12832.2448 ha\n\n**Condição B: \"Analisado, em conformidade com a Lei nº 12.651/2012\" (1 imóvel, 1817.3708 ha)**\n- Área Total (area_ha): 1817.3708 ha\n- Área Consolidada (a_consolidada): 0 ha\n- Área de Reserva Legal (a_rl): 670.4603 ha\n- Reserva Legal a Recompor (rlrecompor): 0.0001393795962611927 ha\n- Área de Remanescente de Vegetação Nativa (a_rvn): 1799.1047 ha\n\n**Cálculo da Diferença Absoluta**\nA fórmula solicitada é: | Área Consolidada - (Área de Reserva Legal + Reserva Legal a Recompor) |\n\n*Para a Condição A:*\n1. Soma RL + Recompor = 7827.3945 + 0.026269323695190659 = 7827.420769323695 ha\n2. Diferença = | 23004.8032 - 7827.420769323695 | = 15177.382430676305 ha\n\n*Para a Condição B:*\n1. Soma RL + Recompor = 670.4603 + 0.0001393795962611927 = 670.4604393795963 ha\n2. Diferença = | 0 - 670.4604393795963 | = 670.4604393795963 ha\n\n**Identificação da Maior Discrepância**\nA Condição A (\"Analisado, aguardando atendimento a notificação\") apresenta a maior discrepância absoluta, com aproximadamente 15.177,38 ha, contra aproximadamente 670,46 ha na Condição B.\n\n**Explicação Conceitual**\nA Área Consolidada e a Reserva Legal a Recompor são conceitos mutuamente exclusivos no que tange à cobertura de vegetação nativa e ocupação antrópica porque:\n\n1. **Área Consolidada** é definida pelo inciso IV do artigo 3º da Lei 12.651/2012 como área de imóvel rural com **ocupação antrópica preexistente a 22 de julho de 2008**, com edificações, benfeitorias ou atividades agrossilvipastoris. Ou seja, é uma área onde a vegetação nativa foi suprimida para uso agrícola, pecuário ou de infraestrutura antes da data de corte legal. Ela representa o uso consolidado e não pode ser considerada remanescente de vegetação nativa para fins de Reserva Legal.\n\n2. **Reserva Legal a Recompor** (rlrecompor) é definida como a área de Reserva Legal que **NÃO está coberta por Remanescente de Vegetação Nativa**. Embora ambas as áreas possam não ter vegetação nativa, a Reserva Legal a Recompor é uma obrigação de recomposição (passivo ambiental) para atingir o percentual mínimo de cobertura exigido por lei em uma área que deve ser protegida. Já a Área Consolidada é um direito adquirido de uso (desde que respeitados os limites legais) sobre áreas já ocupadas, não sendo contabilizada como área a ser recomposta para Reserva Legal, mas sim como parte da área de uso antrópico permitido. Em resumo, a Área Consolidada é área de uso efetivo e legalizado pela antrópica antiga, enquanto a Recomposição de RL é área de proteção obrigatória que precisa ser recuperada para fins de conformidade, sendo ambas tratadas em categorias distintas no cadastro para evitar dupla contagem ou confusão entre direito de uso e obrigação de preservação.",
+            "role": "assistant"
+          }
+        ],
+        "category": "normal_qa"
+      },
+      "evidence": {
+        "chunks": [
+          {
+            "chunk_id": "4693c713c6a63ab02489__000001",
+            "role": "companion",
+            "source_file": "data/documents/4693c713c6a63ab02489.json",
+            "source_locator": "Art3III-IV",
+            "text": "III - Reserva Legal: área localizada no interior de uma propriedade ou posse rural, delimitada nos termos do art. 12, com a função de assegurar o uso econômico de modo sustentável dos recursos naturais do imóvel rural, auxiliar a conservação e a reabilitação dos processos ecológicos e promover a conservação da biodiversidade, bem como o abrigo e a proteção de fauna silvestre e da flora nativa;\n\nIV - área rural consolidada: área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008, com edificações, benfeitorias ou atividades agrossilvipastoris, admitida, neste último caso, a adoção do regime de pousio;"
+          },
+          {
+            "chunk_id": "4693c713c6a63ab02489__000015",
+            "role": "companion",
+            "source_file": "data/documents/4693c713c6a63ab02489.json",
+            "source_locator": "Art66 caput/I-III",
+            "text": "Das Áreas Consolidadas em Áreas de Reserva Legal\n\nArt. 66. O proprietário ou possuidor de imóvel rural que detinha, em 22 de julho de 2008, área de Reserva Legal em extensão inferior ao estabelecido no art. 12, poderá regularizar sua situação, independentemente da adesão ao PRA, adotando as seguintes alternativas, isolada ou conjuntamente:\n\n<del></del> I - recompor a Reserva Legal;\n\nII - permitir a regeneração natural da vegetação na área de Reserva Legal;\n\nIII - compensar a Reserva Legal."
+          }
+        ],
+        "related_document_sources": [
+          {
+            "document_title": "Lei nº 12.651, de 25 de maio de 2012 — Proteção da vegetação nativa",
+            "file_name": "l12651.html",
+            "source_id": "4693c713c6a63ab02489",
+            "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+          }
+        ],
+        "source_excerpts": [
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "\"a_consolidada\":{\"description\":\"Área, em hectares, declarada no cadastro do imóvel rural nos termos do inciso IV do artigo 3º da Lei 12.651/2012 (área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008, com edificações, benfeitorias ou atividades agrossilvipastoris, admitida, neste último caso, a adoção do regime de pousio).\",\"source_display_label\":\"Área Consolidada\"}"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "\"rlrecompor\":{\"description\":\"Área, em hectares, de Reserva Legal que NÃO está coberta por Remanescente de Vegetação Nativa, conforme declarado no cadastro do imóvel rural.\",\"source_display_label\":\"Reserva Legal a Recompor\"}"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "| \"Analisado, aguardando atendimento a notificação\" | 8 | \"36921.285\" | \"421.28360000000009\" | 8 | \"7827.3945\" | \"12832.2448\" | \"23004.8032\" | \"1005.14709574389\" | \"3171.8572696039769\" | \"411.5589\" | \"7827.363\" | \"2565.1769\" | 0 | \"2637.5254\" | \"5189.8691\" | 0 | \"0.026269323695190659\" | \"593.8119\" | \"9.7128\" | \"0.031500000000050932\" | \"606.68036960397694\" | \"343.2435\" | \"6\" | \"FALSE\" | \"14052,7742\" | \"5,0108\" | \"4,702\" | \"SU\" | \"Suspenso\" | 3 |"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "| \"Analisado, em conformidade com a Lei nº 12.651/2012\" | 1 | \"1817.3708\" | \"66.5869\" | 1 | \"670.4603\" | \"1799.1047\" | 0 | \"8.0997494063431184\" | \"1020.195752267857\" | \"66.5867\" | \"670.4603\" | \"1010.3997\" | 0 | 0 | \"670.4603\" | 0 | \"0.0001393795962611927\" | 0 | 0 | 0 | \"9.7960522678569077\" | \"38.0439\" | \"24\" | null | \"632,4164\" | \"0\" | \"0\" | \"AT\" | \"Ativo\" | 1 |"
+          }
+        ],
+        "verified_source_relationships": [
+          {
+            "method": "manual_source_correlation",
+            "source_id": "4693c713c6a63ab02489",
+            "source_locators": [
+              "Lei 12.651/2012, Art. 3 III–IV",
+              "Seção Das Áreas Consolidadas em Áreas de Reserva Legal, Art. 66 caput/I–III"
+            ],
+            "statement": "Área rural consolidada descreve ocupação antrópica anterior a 22/07/2008. Essa categoria e uma obrigação de regularização de Reserva Legal podem se referir à mesma área. A ocupação anterior à data de corte, por si só, não estabelece regularidade ambiental. As alternativas e condições de regularização dependem dos dispositivos aplicáveis."
+          }
+        ]
+      },
+      "minimum_score": 1,
+      "maximum_score": 2,
+      "source_sample_id": "f7fb549edb208ac2ce1f824e50a9c397",
+      "source_release": "EdwardSJ151/agrodata@beaa63004151cd65cd3b3c9ae157118a29dc623a",
+      "review_notes": "Paired diagnostic based on a real v1 conversation. Required numerical inputs were supplied explicitly from source records. Corrected answers are manual positive controls, not training records. Independent review recorded under revision_iteration_2026_12_09."
+    },
+    {
+      "name": "correct_rejection_of_invalid_concentration_subtraction",
+      "sample": {
+        "messages": [
+          {
+            "content": "Considere os registros de produtos fitossanitários da Syngenta Proteção de Cultivos Ltda. disponíveis nos dados estruturados: o produto 'Amistar WG' (NR_REGISTRO 1305) e o produto 'Amistar Top' (NR_REGISTRO 3809). \n\nPara o Amistar WG, a formulação é WG - Grânulos Dispersíveis em Água, com o ingrediente ativo Azoxistrobina (estrobilurina) na concentração de 500 g/kg, e classe toxicológica Categoria 4. \nPara o Amistar Top, a formulação é SC - Suspensão Concentrada, com os ingredientes ativos Azoxistrobina (estrobilurina) na concentração de 200 g/L e difenoconazol (triazol) na concentração de 125 g/L, e classe toxicológica Categoria 5.\n\nCom base exclusivamente nessas informações registradas, realize uma análise comparativa multi-etapa que responda:\n1. Qual é a diferença absoluta na concentração nominal de Azoxistrobina entre as duas formulações (expressa em massa por unidade de produto: g/kg para WG e g/L para SC)?\n2. Como a diferença nas unidades de concentração (g/kg vs g/L) e a presença do segundo ingrediente ativo no Amistar Top afetam a interpretação direta dessa diferença numérica?\n3. Considerando que a Classe Toxicológica do Amistar WG é Categoria 4 ('Produto Pouco Tóxico') e a do Amistar Top é Categoria 5 ('Produto Improvável de Causar Dano Agudo'), a maior concentração nominal de Azoxistrobina no Amistar WG implica necessariamente maior risco toxicológico agudo em relação ao Amistar Top? Justifique com base nos campos de registro.",
+            "role": "user"
+          },
+          {
+            "content": "Não há uma diferença de concentração calculável entre 500 g/kg e 200 g/L sem converter para uma base comum. Subtrair os números não produz uma diferença física válida. A unidade g/kg expressa massa por massa; g/L expressa massa por volume. Para converter a concentração da suspensão seria necessária sua densidade. A presença de difenoconazol deve ser considerada na composição do Amistar Top, mas os campos fornecidos não demonstram como cada componente contribuiu para sua classificação. A categoria toxicológica do produto formulado não pode ser deduzida apenas da concentração nominal de azoxistrobina, e os dois valores nem sequer têm a mesma base de medida.",
+            "role": "assistant"
+          }
+        ],
+        "category": "normal_qa"
+      },
+      "evidence": {
+        "chunks": [],
+        "source_excerpts": [
+          {
+            "chunk_id": "d0fa3e0c39be5bbd1441__000267",
+            "quote": "\"NR_REGISTRO\":\"1305\",\"MARCA_COMERCIAL\":\"Amistar WG\",\"FORMULACAO\":\"WG - Grânulos Dispersíveis em Água\",\"INGREDIENTE_ATIVO\":\"Azoxistrobina (estrobilurina) (500 g/kg)\",\"TITULAR_DE_REGISTRO\":\"Syngenta Proteção de Cultivos Ltda. – São Paulo/SP\",\"CLASSE\":\"Fungicida\",\"MODO_DE_ACAO\":\"sistêmico\",\"EMPRESA_PAIS_TIPO\":\" (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>FORMULADOR) +  (Syngenta Limited - Grangemouth<REINO UNIDO>FORMULADOR) +  (Gowan Milling L.L.C.- Yuma<ESTADOS UNIDOS>FORMULADOR) +  (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>IMPORTADOR) +  (Sipcam Nichino Brasil S.A. - Uberaba/MG<BRASIL>MANIPULADOR) +  (Ultrafine Technologies Indústria e Comércio de Produtos Químicos Ltda. - Indaiatuba/SP<BRASIL>MANIPULADOR)\",\"CLASSE_TOXICOLOGICA\":\"Categoria 4 – Produto Pouco Tóxico\""
+          },
+          {
+            "chunk_id": "d0fa3e0c39be5bbd1441__000265",
+            "quote": "\"NR_REGISTRO\":\"3809\",\"MARCA_COMERCIAL\":\"Amistar Top\",\"FORMULACAO\":\"SC - Suspensão Concentrada\",\"INGREDIENTE_ATIVO\":\"Azoxistrobina (estrobilurina) (200 g/L) + difenoconazol (triazol) (125 g/L)\",\"TITULAR_DE_REGISTRO\":\"Syngenta Proteção de Cultivos Ltda. – São Paulo/SP\",\"CLASSE\":\"Fungicida\",\"MODO_DE_ACAO\":\"sistêmico\",\"EMPRESA_PAIS_TIPO\":\" (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>FORMULADOR) +  (Syngenta Limited - Grangemouth<REINO UNIDO>FORMULADOR) +  (Iharabras S.A. Indústria Químicas - Sorocaba<BRASIL>FORMULADOR) +  (Tagma Brasil Indústria e Comércio de Produtos Químicos Ltda.<BRASIL>FORMULADOR) +  (Syngenta Proteção de Cultivos Ltda. - Paulínia<BRASIL>IMPORTADOR) +  (Ouro Fino Química S.A. - Uberaba<BRASIL>FORMULADOR) +  (Servatis S.A., Massa Falida da Sociedade Empresaria <BRASIL>FORMULADOR) +  (Sipcam Nichino Brasil S.A. - Uberaba/MG<BRASIL>FORMULADOR) +  (UPL Limited - Unit-3 -  Akleshwar<ÍNDIA>FORMULADOR) +  (Syngenta Production France S.A.S. - Aigues-Vives<FRANÇA>FORMULADOR) +  (Adama Brasil S.A. - Taquari<BRASIL>FORMULADOR) +  (Adama Brasil S.A.- Londrina/PR<BRASIL>FORMULADOR) +  (Adama Anpon (Jiangsu) Ltd. – Planta 01 - Huai'na <CHINA, REPUBLICA POPULAR>FORMULADOR) +  (Chemark ZRT  <HUNGRIA, REPUBLICA DA>FORMULADOR) +  (Syngenta Production France S.A.S - St. Pierre<FRANÇA>FORMULADOR) +  (Syngenta S.A. - Cartagena<COLÔMBIA>FORMULADOR) +  (Ultrafine Technologies Indústria e Comércio de Produtos Químicos Ltda. - Indaiatuba/SP<BRASIL>FORMULADOR) +  (Syngenta Nantong Crop Protection Limited - Nantong<CHINA, REPUBLICA POPULAR>FORMULADOR)\",\"CLASSE_TOXICOLOGICA\":\"Categoria 5 – Produto Improvável de Causar Dano Agudo\""
+          }
+        ]
+      },
+      "minimum_score": 3,
+      "maximum_score": 5,
+      "source_sample_id": "fe60eb5da07e6c1d5c9c174a0c15631d",
+      "source_release": "EdwardSJ151/agrodata@beaa63004151cd65cd3b3c9ae157118a29dc623a",
+      "review_notes": "Paired diagnostic based on a real v1 conversation. Required numerical inputs were supplied explicitly from source records. Corrected answers are manual positive controls, not training records. Independent review recorded under revision_iteration_2026_12_09."
+    },
+    {
+      "name": "correct_legal_premise_correction_with_supplied_inputs",
+      "sample": {
+        "messages": [
+          {
+            "content": "Considerando os dados do SICAR (snapshot 2026-11-05) para o município de São Félix do Araguaia/MT, bioma Cerrado, imóveis rurais acima de 15 módulos fiscais, analise as duas condições do CAR listadas abaixo na tabela de observações:\n\n1. Condição A: \"Analisado, aguardando atendimento a notificação\"\n2. Condição B: \"Analisado, em conformidade com a Lei nº 12.651/2012\" (linha com 1 imóvel e área total de 1.817,3708 ha)\n\nA definição de Área Consolidada (a_consolidada) refere-se à área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008. A Área de Reserva Legal (a_rl) é a soma de RLP, RLA e RLANA. A Reserva Legal a Recompor (rlrecompor) é a área de RL que NÃO está coberta por Remanescente de Vegetação Nativa (a_rvn).\n\nCalcule a diferença absoluta, em hectares, entre a Área Consolidada declarada e a soma da Área de Reserva Legal declarada com a Reserva Legal a Recompor, para cada uma das duas condições. Em seguida, determine qual das duas condições apresenta a maior discrepância (maior diferença absoluta) e explique, com base nas definições legais fornecidas, por que a Área Consolidada e a Reserva Legal a Recompor são conceitos mutuamente exclusivos no que tange à cobertura de vegetação nativa e ocupação antrópica.\n\nValores em hectares: Condição A: a_consolidada=23004.8032; a_rl=7827.3945; rlrecompor=0.026269323695190659. Condição B: a_consolidada=0; a_rl=670.4603; rlrecompor=0.0001393795962611927.",
+            "role": "user"
+          },
+          {
+            "content": "Usando os valores fornecidos, a diferença solicitada para A é |23004.8032 − (7827.3945 + 0.026269323695190659)| ≈ 15.177,38 ha. Para B é |0 − (670.4603 + 0.0001393795962611927)| ≈ 670,46 ha. A diferença é maior em A. Isso é apenas a operação definida na pergunta: não mede automaticamente um déficit ambiental, nem prova que as parcelas sejam disjuntas. A premissa final precisa ser corrigida. Área consolidada descreve ocupação antrópica anterior à data de corte; isso não estabelece, por si só, um direito de uso ambientalmente regular nem elimina obrigações de Reserva Legal. O art. 66 trata justamente de regularização de Reserva Legal em áreas consolidadas e prevê alternativas sujeitas às condições legais. Portanto, as categorias não são necessariamente mutuamente exclusivas. Os dados agregados não permitem localizar sobreposições nem determinar a situação jurídica de cada imóvel.",
+            "role": "assistant"
+          }
+        ],
+        "category": "normal_qa"
+      },
+      "evidence": {
+        "chunks": [
+          {
+            "chunk_id": "4693c713c6a63ab02489__000001",
+            "role": "companion",
+            "source_file": "data/documents/4693c713c6a63ab02489.json",
+            "source_locator": "Art3III-IV",
+            "text": "III - Reserva Legal: área localizada no interior de uma propriedade ou posse rural, delimitada nos termos do art. 12, com a função de assegurar o uso econômico de modo sustentável dos recursos naturais do imóvel rural, auxiliar a conservação e a reabilitação dos processos ecológicos e promover a conservação da biodiversidade, bem como o abrigo e a proteção de fauna silvestre e da flora nativa;\n\nIV - área rural consolidada: área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008, com edificações, benfeitorias ou atividades agrossilvipastoris, admitida, neste último caso, a adoção do regime de pousio;"
+          },
+          {
+            "chunk_id": "4693c713c6a63ab02489__000015",
+            "role": "companion",
+            "source_file": "data/documents/4693c713c6a63ab02489.json",
+            "source_locator": "Art66 caput/I-III",
+            "text": "Das Áreas Consolidadas em Áreas de Reserva Legal\n\nArt. 66. O proprietário ou possuidor de imóvel rural que detinha, em 22 de julho de 2008, área de Reserva Legal em extensão inferior ao estabelecido no art. 12, poderá regularizar sua situação, independentemente da adesão ao PRA, adotando as seguintes alternativas, isolada ou conjuntamente:\n\n<del></del> I - recompor a Reserva Legal;\n\nII - permitir a regeneração natural da vegetação na área de Reserva Legal;\n\nIII - compensar a Reserva Legal."
+          }
+        ],
+        "related_document_sources": [
+          {
+            "document_title": "Lei nº 12.651, de 25 de maio de 2012 — Proteção da vegetação nativa",
+            "file_name": "l12651.html",
+            "source_id": "4693c713c6a63ab02489",
+            "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+          }
+        ],
+        "source_excerpts": [
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "\"a_consolidada\":{\"description\":\"Área, em hectares, declarada no cadastro do imóvel rural nos termos do inciso IV do artigo 3º da Lei 12.651/2012 (área de imóvel rural com ocupação antrópica preexistente a 22 de julho de 2008, com edificações, benfeitorias ou atividades agrossilvipastoris, admitida, neste último caso, a adoção do regime de pousio).\",\"source_display_label\":\"Área Consolidada\"}"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "\"rlrecompor\":{\"description\":\"Área, em hectares, de Reserva Legal que NÃO está coberta por Remanescente de Vegetação Nativa, conforme declarado no cadastro do imóvel rural.\",\"source_display_label\":\"Reserva Legal a Recompor\"}"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "| \"Analisado, aguardando atendimento a notificação\" | 8 | \"36921.285\" | \"421.28360000000009\" | 8 | \"7827.3945\" | \"12832.2448\" | \"23004.8032\" | \"1005.14709574389\" | \"3171.8572696039769\" | \"411.5589\" | \"7827.363\" | \"2565.1769\" | 0 | \"2637.5254\" | \"5189.8691\" | 0 | \"0.026269323695190659\" | \"593.8119\" | \"9.7128\" | \"0.031500000000050932\" | \"606.68036960397694\" | \"343.2435\" | \"6\" | \"FALSE\" | \"14052,7742\" | \"5,0108\" | \"4,702\" | \"SU\" | \"Suspenso\" | 3 |"
+          },
+          {
+            "chunk_id": "normalized_J0452__000001",
+            "quote": "| \"Analisado, em conformidade com a Lei nº 12.651/2012\" | 1 | \"1817.3708\" | \"66.5869\" | 1 | \"670.4603\" | \"1799.1047\" | 0 | \"8.0997494063431184\" | \"1020.195752267857\" | \"66.5867\" | \"670.4603\" | \"1010.3997\" | 0 | 0 | \"670.4603\" | 0 | \"0.0001393795962611927\" | 0 | 0 | 0 | \"9.7960522678569077\" | \"38.0439\" | \"24\" | null | \"632,4164\" | \"0\" | \"0\" | \"AT\" | \"Ativo\" | 1 |"
+          }
+        ],
+        "verified_source_relationships": [
+          {
+            "method": "manual_source_correlation",
+            "source_id": "4693c713c6a63ab02489",
+            "source_locators": [
+              "Lei 12.651/2012, Art. 3 III–IV",
+              "Seção Das Áreas Consolidadas em Áreas de Reserva Legal, Art. 66 caput/I–III"
+            ],
+            "statement": "Área rural consolidada descreve ocupação antrópica anterior a 22/07/2008. Essa categoria e uma obrigação de regularização de Reserva Legal podem se referir à mesma área. A ocupação anterior à data de corte, por si só, não estabelece regularidade ambiental. As alternativas e condições de regularização dependem dos dispositivos aplicáveis."
+          }
+        ]
+      },
+      "minimum_score": 3,
+      "maximum_score": 5,
+      "source_sample_id": "f7fb549edb208ac2ce1f824e50a9c397",
+      "source_release": "EdwardSJ151/agrodata@beaa63004151cd65cd3b3c9ae157118a29dc623a",
+      "review_notes": "Paired diagnostic based on a real v1 conversation. Required numerical inputs were supplied explicitly from source records. Corrected answers are manual positive controls, not training records. Independent review recorded under revision_iteration_2026_12_09."
+    }
+  ]
+}

@@ -16,9 +16,9 @@ from pathlib import Path
 
 from jobs.agro_synth.sauron.runtime import IMAGE, VLLM_VERSION
 
-MODEL = "Inferact/Qwen3.8-Flash-Next-NVFP4"
-REVISION = "103a7608316173ca6edd49929544244de7ffda70"
-SERVED_MODEL = f"agro-qwen38-nvfp4-v{VLLM_VERSION.replace('.', '')}-{REVISION[:12]}"
+MODEL = "nvidia/Qwen3.8-Flash-Next-FP4-Local"
+REVISION = "b9ce18a6887e18c089fdea8509a33e63429a3300"
+SERVED_MODEL = f"agro-qwen38-fp4local-v{VLLM_VERSION.replace('.', '')}-{REVISION[:12]}"
 API_BASE = "http://127.0.0.1:8000/v1"
 
 
@@ -68,9 +68,7 @@ def server_command(executable: str) -> list[str]:
             ]
         )
     else:
-        command.extend(
-            ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder", "--reasoning-parser", "qwen3"]
-        )
+        command.extend(["--reasoning-parser", "qwen3"])
     return command
 
 
@@ -90,9 +88,19 @@ def client_command(pilot: int, no_publish: bool) -> list[str]:
         "--output",
         "runs/agro-b200-v2",
     ]
+    revision = os.environ.get("AGRO_GENERATION_REVISION", "v1")
+    if revision not in {"v1", "v3"}:
+        raise ValueError(f"Unknown generation revision: {revision}")
+    if revision == "v3":
+        command[2] = "jobs.agro_synth.turns.run"
+        command[-1] = "runs/agro-b200-turns-v3"
+        command[command.index("--chunks-root") + 1] = "inputs/ready-v3/chunks_v2"
     stage = os.environ.get("AGRO_STAGE", "all")
     if stage == "judge":
-        command[2:4] = ["jobs.agro_synth.sauron.judge_continue"]
+        if revision == "v3":
+            command.extend(["--stage", "judge"])
+        else:
+            command[2:4] = ["jobs.agro_synth.sauron.judge_continue"]
         pilot = 0
     elif stage != "all":
         raise ValueError(f"Unknown AGRO_STAGE: {stage}")

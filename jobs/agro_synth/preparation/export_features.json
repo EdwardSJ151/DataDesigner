@@ -1,0 +1,688 @@
+{
+  "schema_version": 3,
+  "columns": [
+    "sample_id",
+    "group_id",
+    "source_id",
+    "content_type",
+    "mode",
+    "category",
+    "difficulty",
+    "chunk_ids",
+    "evidence_chunk_ids",
+    "messages",
+    "assistant_reasoning",
+    "assistant_reasoning_raw",
+    "assistant_reasoning_edits",
+    "frente",
+    "subtipo",
+    "com_contexto",
+    "fonte",
+    "licenca",
+    "evidence_quote",
+    "source_metadata",
+    "contributing_sources",
+    "nota_validador",
+    "judge",
+    "topic",
+    "source_release",
+    "user_questions",
+    "turn_trace_id",
+    "pass_trace_ids",
+    "context_message_indices",
+    "answer_summary",
+    "answer_summary_is_excerpt",
+    "heuristic_review_notes",
+    "original_heuristic_review_notes",
+    "citacao",
+    "generation_metadata"
+  ],
+  "features": [
+    {
+      "name": "sample_id",
+      "dtype": "string"
+    },
+    {
+      "name": "group_id",
+      "dtype": "string"
+    },
+    {
+      "name": "source_id",
+      "dtype": "string"
+    },
+    {
+      "name": "content_type",
+      "dtype": "string"
+    },
+    {
+      "name": "mode",
+      "dtype": "string"
+    },
+    {
+      "name": "category",
+      "dtype": "string"
+    },
+    {
+      "name": "difficulty",
+      "dtype": "string"
+    },
+    {
+      "name": "chunk_ids",
+      "list": "string"
+    },
+    {
+      "name": "evidence_chunk_ids",
+      "list": "string"
+    },
+    {
+      "name": "messages",
+      "list": [
+        {
+          "name": "role",
+          "dtype": "string"
+        },
+        {
+          "name": "content",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "assistant_reasoning",
+      "list": [
+        {
+          "name": "message_index",
+          "dtype": "int64"
+        },
+        {
+          "name": "reasoning_content",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "assistant_reasoning_raw",
+      "list": [
+        {
+          "name": "message_index",
+          "dtype": "int64"
+        },
+        {
+          "name": "reasoning_content",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "assistant_reasoning_edits",
+      "list": [
+        {
+          "name": "message_index",
+          "dtype": "int64"
+        },
+        {
+          "name": "edits",
+          "list": [
+            {
+              "name": "before",
+              "dtype": "string"
+            },
+            {
+              "name": "after",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "trace_id",
+          "dtype": "string"
+        },
+        {
+          "name": "status",
+          "dtype": "string"
+        },
+        {
+          "name": "error",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "frente",
+      "dtype": "string"
+    },
+    {
+      "name": "subtipo",
+      "dtype": "string"
+    },
+    {
+      "name": "com_contexto",
+      "dtype": "bool"
+    },
+    {
+      "name": "fonte",
+      "struct": [
+        {
+          "name": "arquivo",
+          "dtype": "string"
+        },
+        {
+          "name": "documento",
+          "dtype": "string"
+        },
+        {
+          "name": "url",
+          "dtype": "string"
+        },
+        {
+          "name": "source_id",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "licenca",
+      "struct": [
+        {
+          "name": "archive_declaration",
+          "dtype": "string"
+        },
+        {
+          "name": "attribution",
+          "dtype": "string"
+        },
+        {
+          "name": "evidence_file",
+          "dtype": "string"
+        },
+        {
+          "name": "evidence_quote",
+          "dtype": "string"
+        },
+        {
+          "name": "id",
+          "dtype": "string"
+        },
+        {
+          "name": "label",
+          "dtype": "string"
+        },
+        {
+          "name": "status",
+          "dtype": "string"
+        },
+        {
+          "name": "url",
+          "dtype": "string"
+        },
+        {
+          "name": "status_description",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "evidence_quote",
+      "list": [
+        {
+          "name": "chunk_id",
+          "dtype": "string"
+        },
+        {
+          "name": "evidence_chunk_id",
+          "dtype": "string"
+        },
+        {
+          "name": "source_chunk_ids",
+          "list": "string"
+        },
+        {
+          "name": "representation",
+          "dtype": "string"
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "source_metadata",
+      "struct": [
+        {
+          "name": "source_id",
+          "dtype": "string"
+        },
+        {
+          "name": "source_path",
+          "dtype": "string"
+        },
+        {
+          "name": "file_name",
+          "dtype": "string"
+        },
+        {
+          "name": "document_title",
+          "dtype": "string"
+        },
+        {
+          "name": "source_url",
+          "dtype": "string"
+        },
+        {
+          "name": "publisher_url",
+          "dtype": "string"
+        },
+        {
+          "name": "collected_at",
+          "dtype": "timestamp[s, tz=UTC]"
+        },
+        {
+          "name": "category",
+          "dtype": "string"
+        },
+        {
+          "name": "source_sha256",
+          "dtype": "string"
+        },
+        {
+          "name": "title_review",
+          "struct": [
+            {
+              "name": "archived_identity_file",
+              "dtype": "string"
+            },
+            {
+              "name": "date",
+              "dtype": "date32"
+            },
+            {
+              "name": "evidence_file",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_quote",
+              "dtype": "string"
+            },
+            {
+              "name": "locator",
+              "dtype": "string"
+            },
+            {
+              "name": "method",
+              "dtype": "string"
+            },
+            {
+              "name": "reviewer",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "license",
+          "struct": [
+            {
+              "name": "archive_declaration",
+              "dtype": "string"
+            },
+            {
+              "name": "attribution",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_file",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_quote",
+              "dtype": "string"
+            },
+            {
+              "name": "id",
+              "dtype": "string"
+            },
+            {
+              "name": "label",
+              "dtype": "string"
+            },
+            {
+              "name": "status",
+              "dtype": "string"
+            },
+            {
+              "name": "url",
+              "dtype": "string"
+            },
+            {
+              "name": "status_description",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "project_source_restriction",
+          "struct": [
+            {
+              "name": "excluded_origin",
+              "dtype": "bool"
+            },
+            {
+              "name": "reason",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "edition",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset_scope",
+          "struct": [
+            {
+              "name": "expected_complete",
+              "dtype": "bool"
+            },
+            {
+              "name": "page",
+              "dtype": "int64"
+            },
+            {
+              "name": "partition_date",
+              "dtype": "timestamp[s]"
+            },
+            {
+              "name": "table",
+              "dtype": "string"
+            },
+            {
+              "name": "table_role",
+              "dtype": "string"
+            },
+            {
+              "name": "requested_period_range",
+              "sequence": "string"
+            },
+            {
+              "name": "survey",
+              "dtype": "string"
+            },
+            {
+              "name": "table_id",
+              "dtype": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nota_validador",
+      "dtype": "int64"
+    },
+    {
+      "name": "judge",
+      "struct": [
+        {
+          "name": "reason",
+          "dtype": "string"
+        },
+        {
+          "name": "score",
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "name": "topic",
+      "dtype": "string"
+    },
+    {
+      "name": "source_release",
+      "dtype": "string"
+    },
+    {
+      "name": "user_questions",
+      "list": "string"
+    },
+    {
+      "name": "turn_trace_id",
+      "dtype": "string"
+    },
+    {
+      "name": "pass_trace_ids",
+      "list": [
+        {
+          "name": "stage",
+          "dtype": "string"
+        },
+        {
+          "name": "trace_id",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "context_message_indices",
+      "list": "int64"
+    },
+    {
+      "name": "answer_summary",
+      "dtype": "string"
+    },
+    {
+      "name": "answer_summary_is_excerpt",
+      "dtype": "bool"
+    },
+    {
+      "name": "heuristic_review_notes",
+      "list": "string"
+    },
+    {
+      "name": "original_heuristic_review_notes",
+      "dtype": "string"
+    },
+    {
+      "name": "citacao",
+      "list": [
+        {
+          "name": "chunk_id",
+          "dtype": "string"
+        },
+        {
+          "name": "evidence_chunk_id",
+          "dtype": "string"
+        },
+        {
+          "name": "source_chunk_ids",
+          "list": "string"
+        },
+        {
+          "name": "representation",
+          "dtype": "string"
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        }
+      ]
+    },
+    {
+      "name": "generation_metadata",
+      "dtype": "string"
+    },
+    {
+      "name": "contributing_sources",
+      "list": [
+        {
+          "name": "source_id",
+          "dtype": "string"
+        },
+        {
+          "name": "source_path",
+          "dtype": "string"
+        },
+        {
+          "name": "file_name",
+          "dtype": "string"
+        },
+        {
+          "name": "document_title",
+          "dtype": "string"
+        },
+        {
+          "name": "source_url",
+          "dtype": "string"
+        },
+        {
+          "name": "publisher_url",
+          "dtype": "string"
+        },
+        {
+          "name": "collected_at",
+          "dtype": "timestamp[s, tz=UTC]"
+        },
+        {
+          "name": "category",
+          "dtype": "string"
+        },
+        {
+          "name": "source_sha256",
+          "dtype": "string"
+        },
+        {
+          "name": "title_review",
+          "struct": [
+            {
+              "name": "archived_identity_file",
+              "dtype": "string"
+            },
+            {
+              "name": "date",
+              "dtype": "date32"
+            },
+            {
+              "name": "evidence_file",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_quote",
+              "dtype": "string"
+            },
+            {
+              "name": "locator",
+              "dtype": "string"
+            },
+            {
+              "name": "method",
+              "dtype": "string"
+            },
+            {
+              "name": "reviewer",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "license",
+          "struct": [
+            {
+              "name": "archive_declaration",
+              "dtype": "string"
+            },
+            {
+              "name": "attribution",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_file",
+              "dtype": "string"
+            },
+            {
+              "name": "evidence_quote",
+              "dtype": "string"
+            },
+            {
+              "name": "id",
+              "dtype": "string"
+            },
+            {
+              "name": "label",
+              "dtype": "string"
+            },
+            {
+              "name": "status",
+              "dtype": "string"
+            },
+            {
+              "name": "url",
+              "dtype": "string"
+            },
+            {
+              "name": "status_description",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "project_source_restriction",
+          "struct": [
+            {
+              "name": "excluded_origin",
+              "dtype": "bool"
+            },
+            {
+              "name": "reason",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "edition",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset_scope",
+          "struct": [
+            {
+              "name": "expected_complete",
+              "dtype": "bool"
+            },
+            {
+              "name": "page",
+              "dtype": "int64"
+            },
+            {
+              "name": "partition_date",
+              "dtype": "timestamp[s]"
+            },
+            {
+              "name": "table",
+              "dtype": "string"
+            },
+            {
+              "name": "table_role",
+              "dtype": "string"
+            },
+            {
+              "name": "requested_period_range",
+              "sequence": "string"
+            },
+            {
+              "name": "survey",
+              "dtype": "string"
+            },
+            {
+              "name": "table_id",
+              "dtype": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "json_columns": [
+    "topic",
+    "source_release",
+    "original_heuristic_review_notes"
+  ]
+}

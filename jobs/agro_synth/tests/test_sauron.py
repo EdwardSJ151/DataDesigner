@@ -36,6 +36,8 @@ def test_server_and_client_context_and_model_match() -> None:
     assert command[command.index("--tokenizer-revision") + 1] == supervise.REVISION
     assert command[command.index("--served-model-name") + 1] == supervise.SERVED_MODEL
     assert json.loads(command[command.index("--engram-config") + 1]) == {"cpu_offload": True}
+    assert "--enable-auto-tool-choice" not in command and "--tool-call-parser" not in command
+    assert command[command.index("--reasoning-parser") + 1] == "qwen3"
     assert command[command.index("--host") + 1] == "127.0.0.1"
     assert command[command.index("--dtype") + 1] == "bfloat16"
     assert command[command.index("--kv-cache-dtype") + 1] == "fp8"
@@ -51,7 +53,7 @@ def test_server_and_client_context_and_model_match() -> None:
 def test_sauron_yaml_uses_supported_fields_and_bounded_allocations() -> None:
     root = Path(__file__).parents[1]
     allowed = {"name", "image", "gpus", "vram", "memory", "max_time", "workspace", "script", "env"}
-    for name, limit in (("pilot", "2h"), ("full", "48h"), ("judge", "48h")):
+    for name, limit in (("full", "48h"), ("full-turns-v3", "48h"), ("judge", "48h")):
         yaml_path = root / "sauron" / f"{name}.yaml"
         job = yaml.safe_load(yaml_path.read_text())
         assert set(job) <= allowed
@@ -211,3 +213,32 @@ def test_server_log_tail_is_bounded(tmp_path: Path, capsys: pytest.CaptureFixtur
     output = capsys.readouterr().err
     assert "last error" in output and "earliest line" not in output
     assert len(output) < 1000
+
+
+def test_new_nvidia_model_is_pinned() -> None:
+    assert supervise.MODEL == "nvidia/Qwen3.8-Flash-Next-FP4-Local"
+    assert supervise.REVISION == "b9ce18a6887e18c089fdea8509a33e63429a3300"
+    assert "fp4local" in supervise.SERVED_MODEL
+
+
+def test_separate_turn_launcher_has_separate_checkpoint(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AGRO_GENERATION_REVISION", "v3")
+    command = supervise.client_command(0, False)
+    assert command[2] == "jobs.agro_synth.turns.run"
+    assert command[command.index("--output") + 1] == "runs/agro-b200-turns-v3"
+    assert command[command.index("--chunks-root") + 1] == "inputs/ready-v3/chunks_v2"
+    monkeypatch.setenv("AGRO_STAGE", "judge")
+    command = supervise.client_command(0, True)
+    assert command[2] == "jobs.agro_synth.turns.run"
+    assert command[command.index("--stage") + 1] == "judge"
+    monkeypatch.setenv("AGRO_GENERATION_REVISION", "invalid")
+    with pytest.raises(ValueError, match="revision"):
+        supervise.client_command(0, False)
+
+
+def test_launcher_checks_selected_embedding_interpreter_before_generation() -> None:
+    script = (Path(__file__).parents[1] / "sauron/launch.sh").read_text()
+    selected = '"$AGRO_EMBEDDING_PYTHON" -m jobs.agro_synth.embedding_worker --check'
+    assert selected in script
+    assert script.index(selected) < script.index("source .venv-sauron-client/bin/activate")
+    assert script.index(selected) < script.index("exec python3 -m jobs.agro_synth.sauron.supervise")
