@@ -127,3 +127,5 @@ graphify-out/
 
 # Private chunk pseudonymization key; never publish or commit.
 **/.agro-privacy-key
+
+/jobs/agro_synth/validation/
