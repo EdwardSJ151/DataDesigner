@@ -22,12 +22,12 @@ SERVED_MODEL = f"agro-qwen38-fp4local-v{VLLM_VERSION.replace('.', '')}-{REVISION
 API_BASE = "http://127.0.0.1:8000/v1"
 
 
-def server_command(executable: str) -> list[str]:
+def server_command(executable: str, model_path: Path | None = None) -> list[str]:
     """Keep the model, tokenizer and served identity pinned across resumed jobs."""
     command = [
         executable,
         "serve",
-        MODEL,
+        str(model_path) if model_path is not None else MODEL,
         "--revision",
         REVISION,
         "--tokenizer-revision",
@@ -58,6 +58,8 @@ def server_command(executable: str) -> list[str]:
         "--speculative-config",
         '{"method":"mtp","num_speculative_tokens":3}',
     ]
+    if model_path is not None:
+        command.extend(["--tokenizer", MODEL, "--load-format", "safetensors"])
     if os.environ.get("AGRO_STAGE", "all") == "judge":
         command.extend(
             [
@@ -193,7 +195,13 @@ def main() -> int:
         raise ValueError("Setup consumed the allocation's run budget; resubmit to reuse installed inputs")
     pilot = int(os.environ.get("AGRO_PILOT_PER_TYPE", "3"))
     client_args = client_command(pilot, os.environ.get("AGRO_NO_PUBLISH", "1") == "1")
-    server_args = server_command(os.environ["AGRO_VLLM_EXECUTABLE"])
+    from jobs.agro_synth.sauron.model_view import prepare_model
+
+    model_path = prepare_model(MODEL, REVISION, Path("inputs/model-views") / MODEL.replace("/", "--") / REVISION)
+    server_args = server_command(os.environ["AGRO_VLLM_EXECUTABLE"], model_path)
+    remaining = float(os.environ.get("AGRO_RUN_SECONDS", "6600")) - (time.time() - started)
+    if remaining <= 0:
+        raise ValueError("Model download consumed the run budget; resubmit to reuse cached weights")
     stop = threading.Event()
     for signum in (signal.SIGTERM, signal.SIGINT):
         signal.signal(signum, lambda *_: stop.set())

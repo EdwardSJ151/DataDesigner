@@ -97,6 +97,7 @@ def test_startup_and_runtime_fail_on_server_exit(monkeypatch: pytest.MonkeyPatch
 
 
 def test_supervisor_runs_client_and_cleans_up_server(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("jobs.agro_synth.sauron.model_view.prepare_model", lambda *_: tmp_path / "model")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("AGRO_VLLM_EXECUTABLE", "unused-in-test")
     monkeypatch.setenv("AGRO_JOB_STARTED_AT", str(time.time()))
@@ -113,7 +114,7 @@ def test_supervisor_runs_client_and_cleans_up_server(tmp_path: Path, monkeypatch
         return process
 
     monkeypatch.setattr(supervise.subprocess, "Popen", spawn)
-    monkeypatch.setattr(supervise, "server_command", lambda _: [sys.executable, "-c", "import time; time.sleep(30)"])
+    monkeypatch.setattr(supervise, "server_command", lambda *_: [sys.executable, "-c", "import time; time.sleep(30)"])
     code = (
         "import os,json; from pathlib import Path; "
         "Path('env.json').write_text(json.dumps({k:v for k,v in os.environ.items() "
@@ -186,6 +187,7 @@ def test_client_version_audit_checks_every_pin(tmp_path: Path, monkeypatch: pyte
 def test_failed_server_prints_actual_error_in_batch_log(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
+    monkeypatch.setattr("jobs.agro_synth.sauron.model_view.prepare_model", lambda *_: tmp_path / "model")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("AGRO_VLLM_EXECUTABLE", "unused-in-test")
     monkeypatch.setenv("AGRO_JOB_STARTED_AT", str(time.time()))
@@ -193,7 +195,7 @@ def test_failed_server_prints_actual_error_in_batch_log(
     monkeypatch.setattr(
         supervise,
         "server_command",
-        lambda _: [sys.executable, "-c", "print('actual startup failure',flush=True); raise SystemExit(1)"],
+        lambda *_: [sys.executable, "-c", "print('actual startup failure',flush=True); raise SystemExit(1)"],
     )
     monkeypatch.setattr(supervise, "healthy", lambda _: False)
     handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGINT, signal.SIGTERM)}
