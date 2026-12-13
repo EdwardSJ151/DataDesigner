@@ -26,7 +26,7 @@ loads these files without rebuilding them. Precise property coordinates and the 
 pseudonym key are not included in the published generation inputs.
 It preserves the scheduler's GPU mask and shared model caches.
 
-The new full job processes the complete selected corpus and writes `runs/agro-b200-turns-v3/exports/{raw,filtered}/`;
+The new full job processes the complete selected corpus and writes `runs/agro-b200-turns-v3-r2/exports/{raw,filtered}/`;
 server logs are in `runs/agro-b200-v2/launcher/`. Startup failures also print the last
 100 server-log lines directly to Sauron logs.
 
@@ -69,10 +69,13 @@ The full jobs request the allowed 48 hours and stop at 47h40m. Each subprocess i
 with bounded cleanup. Job checkpoints and cached responses survive interruption; an
 in-flight request may need repeating. No ephemeral/preemptible allocation is requested.
 
-To continue judging, submit `sauron submit -f jobs/agro_synth/sauron/judge.yaml`.
+For v3, resubmit `full-turns-v3.yaml` to resume. Generation and raw publication finish before
+the first new grade triggers calibration. A failed control leaves the raw export intact.
+
+For the legacy v2 run only, submit `sauron submit -f jobs/agro_synth/sauron/judge.yaml`.
 The judge uses DataDesigner's native `LLMJudgeColumnConfig` and built-in response recipe,
-renderer and parser, configured in [native_judge.py](native_judge.py). Its single `overall`
-criterion returns `reasoning` followed by a 1–5 `score`. Score descriptions and the shared
+renderer and parser, configured in [native_judge.py](native_judge.py). The judge scores
+`available_inputs` and `correctness` separately and keeps the lower score and its reasoning. Score descriptions and the shared
 and applicable category rubric are embedded in the native schema; no hand-written API
 response grammar is applied. Existing export fields `judge.reason` and `judge.score`
 are retained for compatibility. Each candidate answer
@@ -81,14 +84,14 @@ missing numerical inputs. Such tasks must score below 3, even if their answers m
 The shared rubric is in [judge_prompt.txt](judge_prompt.txt); conversation-specific checks are
 in [judge_styles.json](judge_styles.json). Neither contains prompt examples. Thinking stays disabled.
 
-New judgments go to `judges/native_overall_v4/<policy-key>/`; old judgments, raw conversations and cached
-responses are preserved. All samples are re-evaluated under the new policy. Invalid reasons
+New judgments go to `judges/native_inputs_correctness_v5/<policy-key>/`; old judgments, raw conversations and cached
+responses are preserved. Completed grades under the same policy are reused. Invalid reasons
 (punctuation, embedded JSON, overlong or unfinished self-corrections) are retried up to ten times,
 with specific validation feedback. Truncated replies and hidden reasoning are also rejected.
 Before bulk judging, eight source-backed positive/negative controls must pass, including the
 actual MapBiomas missing-input failure and the same task with its inputs supplied. A failure
 stops the job and saves the replies for inspection. These controls do not establish perfect
-accuracy across the dataset. No conversation-generation calls are made. The policy and rubric
+accuracy across the dataset. Calibration uses saved conversations. The policy and rubric
 hashes are recorded in the report, and filtered publication occurs only after judging completes.
 
 Local verification (no inference or uploads):
@@ -136,7 +139,7 @@ The job reports user/assistant pass counters and updated call bounds.
 | Job | Local checkpoint | Generation |
 |---|---|---|
 | `full.yaml` | `runs/agro-b200-v2` | Original frozen job |
-| **`full-turns-v3.yaml`** | **`runs/agro-b200-turns-v3`** | **Separate native user/assistant passes; assistant thinking only** |
+| **`full-turns-v3.yaml`** | **`runs/agro-b200-turns-v3-r2`** | **Separate native user/assistant passes; assistant thinking only** |
 
 Keep the original job YAML for an original-run continuation. The new protocol has a
 separate binding and output directory; old samples, caches and judgments are preserved.

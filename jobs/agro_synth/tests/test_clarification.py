@@ -382,7 +382,6 @@ def test_native_job_includes_clarification_in_raw_and_filtered_and_never_regener
     async def gate(*args: Any) -> None:
         return None
 
-    monkeypatch.setattr(turn_run, "check_output_contract", gate)
     monkeypatch.setattr(turn_run, "check_semantic_calibration", gate)
     turn_run.install()
 

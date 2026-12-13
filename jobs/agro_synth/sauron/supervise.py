@@ -95,7 +95,7 @@ def client_command(pilot: int, no_publish: bool) -> list[str]:
         raise ValueError(f"Unknown generation revision: {revision}")
     if revision == "v3":
         command[2] = "jobs.agro_synth.turns.run"
-        command[-1] = "runs/agro-b200-turns-v3"
+        command[-1] = "runs/agro-b200-turns-v3-r2"
         command[command.index("--chunks-root") + 1] = "inputs/ready-v3/chunks_v2"
     stage = os.environ.get("AGRO_STAGE", "all")
     if stage == "judge":

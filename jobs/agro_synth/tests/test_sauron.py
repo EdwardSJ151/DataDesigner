@@ -227,7 +227,7 @@ def test_separate_turn_launcher_has_separate_checkpoint(monkeypatch: pytest.Monk
     monkeypatch.setenv("AGRO_GENERATION_REVISION", "v3")
     command = supervise.client_command(0, False)
     assert command[2] == "jobs.agro_synth.turns.run"
-    assert command[command.index("--output") + 1] == "runs/agro-b200-turns-v3"
+    assert command[command.index("--output") + 1] == "runs/agro-b200-turns-v3-r2"
     assert command[command.index("--chunks-root") + 1] == "inputs/ready-v3/chunks_v2"
     monkeypatch.setenv("AGRO_STAGE", "judge")
     command = supervise.client_command(0, True)

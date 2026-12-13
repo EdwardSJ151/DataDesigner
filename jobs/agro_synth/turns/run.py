@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
+import asyncio
 import itertools
 import json
 import os
@@ -23,7 +24,6 @@ from jobs.agro_synth.revisions import heuristics_v2, validation
 from jobs.agro_synth.sauron.judge_continue import (
     ContinuingJudgeJob,
     JudgeOnlyBackend,
-    check_output_contract,
     check_semantic_calibration,
     constrained_settings,
 )
@@ -181,6 +181,7 @@ class TurnJob(ContinuingJudgeJob):
         if isinstance(self.caller.backend, TurnBackend):
             self.caller.backend.turn_root = self.output / "turn_generation"
             self.caller.backend.turn_progress = self.progress
+        self._calibration: asyncio.Task[None] | None = None
         self.clarification = ClarificationJob(self)
         self.everyday = everyday.EverydayJob(self)
         bound = self.clarification.report()["budget"]
@@ -398,6 +399,15 @@ class TurnJob(ContinuingJudgeJob):
             )
         return evidence
 
+    async def judge_one(self, sample: dict, semaphore: asyncio.Semaphore) -> None:
+        # The runner schedules grading only after raw publication. Concurrent workers
+        # share one calibration result, including any failure, before the first new grade.
+        if not self.judgment_path(sample).exists():
+            if self._calibration is None:
+                self._calibration = asyncio.create_task(check_semantic_calibration(self.caller.backend, self.output))
+            await self._calibration
+        await super().judge_one(sample, semaphore)
+
     async def run(self, stage: str) -> dict:
         if stage == "judge":
             self.require_generation_complete()
@@ -411,9 +421,6 @@ class TurnJob(ContinuingJudgeJob):
                 raise ValueError("Complete clarification generation before running judge-only")
         if stage == "judge":
             await self.deduplicate()
-        if stage in {"all", "judge"}:
-            await check_output_contract(self.caller.backend, self.output)
-            await check_semantic_calibration(self.caller.backend, self.output)
         report = await super().run(stage)
         if hasattr(self, "balance_report"):
             from jobs.agro_synth.policy import save_json

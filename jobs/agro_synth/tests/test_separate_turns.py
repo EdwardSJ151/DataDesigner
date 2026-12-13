@@ -267,7 +267,7 @@ def test_real_call_budget_and_launcher_select_separate_output(monkeypatch: pytes
     monkeypatch.setenv("AGRO_ASSISTANT_THINKING", "1")
     monkeypatch.setenv("AGRO_MAX_USER_TURNS", "4")
     command = client_command(0, False)
-    assert command[2] == "jobs.agro_synth.turns.run" and command[-1] == "runs/agro-b200-turns-v3"
+    assert command[2] == "jobs.agro_synth.turns.run" and command[-1] == "runs/agro-b200-turns-v3-r2"
     assert options() == (True, 4)
     counts = call_budget(
         make_corpus(tmp_path / "seed", {"prose": 1}).groups(), {"reasoning_editing": {"enabled": True}}
@@ -338,25 +338,31 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
                 )
             )
 
-    class Backend(TurnBackend):
-        async def complete(self, role: str, prompt: str) -> str:
-            if role == "judge":
-                return canonical(
-                    {
-                        "native_response": canonical(
-                            {
-                                "overall": {
-                                    "reasoning": "The supplied fictional observations support the calculation and the response answers the actual user request clearly.",
-                                    "score": 4,
-                                }
-                            }
-                        )
-                    }
-                )
-            return await super().complete(role, prompt)
+    controls = {
+        render_judge_prompt(case["sample"], case["evidence"]): case["minimum_score"]
+        for case in read_json(Path(__file__).parents[1] / "sauron/judge_calibration.json")
+    }
+    checks = []
 
-    async def gate(*args: Any) -> None:
-        return None
+    class Judge:
+        async def acompletion(self, request: Any) -> ChatCompletionResponse:
+            task = request.messages[1]["content"][0]["text"]
+            assert request.extra_body["chat_template_kwargs"]["enable_thinking"] is False
+            assert read_json(output / "raw_report.json")["raw"]["samples"] == 15
+            assert next((output / "exports/raw").glob("*.jsonl")).is_file()
+            if task in controls:
+                checks.append(task)
+                score = 5 if len(checks) == 1 else controls[task]
+            else:
+                assert len(checks) == 2 * len(controls)
+                score = 4
+            criterion = {
+                "reasoning": "The controlled response checks the conversation against the supplied observations and required inputs.",
+                "score": score,
+            }
+            return ChatCompletionResponse(
+                message=AssistantMessage(content=canonical(dict(available_inputs=criterion, correctness=criterion)))
+            )
 
     for name in (
         "check_sample",
@@ -373,8 +379,6 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
     monkeypatch.setattr(models, "DataDesignerBackend", models.DataDesignerBackend)
     monkeypatch.setattr(models, "parse_json_response", models.parse_json_response)
     monkeypatch.setattr(publishing, "dataset_card", publishing.dataset_card)
-    monkeypatch.setattr(turn_run, "check_output_contract", gate)
-    monkeypatch.setattr(turn_run, "check_semantic_calibration", gate)
     old_binding = turn_run.original_fingerprint()
     corpus = make_corpus(tmp_path / "seed", {"prose": 1, "mixed": 1, "structured": 4})
     legacy_settings = load_settings(Path(__file__).parents[1] / "config.example.json")
@@ -392,7 +396,8 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
             corpus, corpus.groups(), legacy_settings, tmp_path / "legacy", FakeBackend(), {}, publish=False, quiet=True
         )
     assert legacy_path.read_bytes() == saved_legacy_binding
-    backend = Backend.__new__(Backend)
+    backend = TurnBackend.__new__(TurnBackend)
+    backend.response_diagnostics = {}
     backend.settings = load_settings(Path(__file__).parents[1] / "config.example.json")
     backend.settings["clarification"] = {"enabled": False}
     backend.identity = {
@@ -402,6 +407,7 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
         "max_user_turns": 4,
     }
     backend.models = {role: facade(Scripted(role), role) for role in ("probe", "generation")}
+    backend.models["judge"] = facade(Judge(), "judge")
     for model in backend.models.values():
         model._model_config.inference_parameters.extra_body = {"chat_template_kwargs": {"enable_thinking": False}}
     backend.encoder = Encoder()
@@ -411,7 +417,18 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
     job = runner.Job(
         corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
     )
+    with pytest.raises(RuntimeError, match="failed semantic calibration"):
+        asyncio.run(job.run("all"))
+    assert checks == list(controls)
+    assert not list((output / "judges").rglob("*.json"))
+    assert not (output / "exports/filtered").exists()
+    generated_calls = len(calls)
+    job = runner.Job(
+        corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
+    )
     report = asyncio.run(job.run("all"))
+    assert checks == list(controls) * 2
+    assert len(calls) == generated_calls
     assert report["raw"]["samples"] == 15
     assert report["filtered"]["samples"] == 3
     assert report["coverage"]["separate_turn_generation"]["by_role"]["user"]["completed_model_replies"] == 15
@@ -432,6 +449,7 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
         corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
     )
     asyncio.run(judge_only.run("judge"))
+    assert checks == list(controls) * 2
     assert len(calls) == count
     assert not list(output.rglob("*.parquet"))
     assert "assistant_reasoning" in (output / "exports/README.md").read_text()
