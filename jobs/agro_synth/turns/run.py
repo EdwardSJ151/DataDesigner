@@ -27,6 +27,7 @@ from jobs.agro_synth.sauron.judge_continue import (
     check_semantic_calibration,
     constrained_settings,
 )
+from jobs.agro_synth.sauron.resume import upgrade_template_binding
 from jobs.agro_synth.turns import native, pipeline, prompts, reasoning
 from jobs.agro_synth.turns.selection import structured_candidates
 
@@ -176,8 +177,19 @@ class TurnBackend(JudgeOnlyBackend):
 
 
 class TurnJob(ContinuingJudgeJob):
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        corpus: runner.Corpus,
+        groups: list[dict],
+        settings: dict,
+        output: Path,
+        backend: Any,
+        identity: dict,
+        **kwargs: Any,
+    ) -> None:
+        if (output / "binding.json").exists():
+            upgrade_template_binding(output, runner.code_fingerprint(), corpus.fingerprint, settings, identity, groups)
+        super().__init__(corpus, groups, settings, output, backend, identity, **kwargs)
         if isinstance(self.caller.backend, TurnBackend):
             self.caller.backend.turn_root = self.output / "turn_generation"
             self.caller.backend.turn_progress = self.progress

@@ -13,7 +13,9 @@ from pydantic import TypeAdapter
 
 from data_designer.config import ModelConfig
 from data_designer.config.run_config import RunConfig
+from data_designer.config.utils.errors import UserJinjaTemplateSyntaxError
 from data_designer.engine.column_generators.registry import create_default_column_generator_registry
+from data_designer.engine.column_generators.utils.errors import PromptTemplateRenderError
 from data_designer.engine.column_generators.utils.prompt_renderer import (
     PromptType,
     RecordBasedPromptRenderer,
@@ -25,12 +27,14 @@ from data_designer.engine.models.errors import ModelGenerationValidationFailureE
 from data_designer.engine.models.parsers.errors import ParserException
 from data_designer.engine.models.registry import ModelRegistry
 from data_designer.engine.models.utils import ChatMessage
+from data_designer.engine.processing.ginja.exceptions import RecordContentsError, UserTemplateError
 from data_designer.engine.resources.resource_provider import ResourceProvider
 from data_designer.engine.secret_resolver import EnvironmentResolver
 from data_designer.engine.storage.artifact_storage import ArtifactStorage
 from jobs.agro_synth.policy import canonical, digest, read_json, save_json
 from jobs.agro_synth.turns import prompts
 
+TEMPLATE_ERRORS = (UserJinjaTemplateSyntaxError, PromptTemplateRenderError, UserTemplateError, RecordContentsError)
 MAX_CORRECTIONS = 2
 EXECUTION_POLICY = "native_pass_inference_v2"
 RESPONSE = TypeAdapter(ChatCompletionResponse)
@@ -70,13 +74,21 @@ async def run(
         raise ValueError("Only assistant-answer columns accept technical reference evidence")
     projected = prompts.assistant_reference(reference) if reference is not None else None
     column = column_config if column_config is not None else prompts.column(stage, max_user_turns)
+    record = {"task": task}
     if projected is not None:
         if column_config is not None:
             raise ValueError("Grounded assistants use the shared native text column")
-        column = prompts.grounded_assistant_column(projected)
-    prompt = RecordBasedPromptRenderer(response_recipe=create_response_recipe(column)).render(
-        prompt_template=column.prompt, record={"task": task}, prompt_type=PromptType.USER_PROMPT
-    )
+        column = prompts.grounded_assistant_column()
+        record["agronomy"] = prompts.assistant_background(projected)
+    render_error = None
+    try:
+        prompt = RecordBasedPromptRenderer(response_recipe=create_response_recipe(column)).render(
+            prompt_template=column.prompt, record=record, prompt_type=PromptType.USER_PROMPT
+        )
+    except TEMPLATE_ERRORS as exc:
+        # Keep the original input for the failed pass and use the usual rejection ledger below.
+        render_error = exc
+        prompt = task
     if final_instruction:
         prompt += "\n\n" + final_instruction
     request = {
@@ -90,6 +102,8 @@ async def run(
         "thinking": thinking,
         "corrections": MAX_CORRECTIONS,
     }
+    if render_error is not None:
+        request["render_error"] = type(render_error).__name__
     if conversation is not None:
         request["visible_conversation"] = conversation
     if final_instruction:
@@ -280,12 +294,15 @@ async def run(
         run_config=RunConfig(max_conversation_correction_steps=MAX_CORRECTIONS, max_conversation_restarts=0),
     )
     generator_type = create_default_column_generator_registry().get_for_config_type(type(column))
-    generator = generator_type(column, resources)
-    status["native_generator"] = type(generator).__name__
+    status["native_generator"] = generator_type.__name__
     save_json(status_path, status)
     try:
-        output = await generator.agenerate({"task": task})
-    except ModelGenerationValidationFailureError as exc:
+        if render_error is not None:
+            raise render_error
+        generator = generator_type(column, resources)
+        output = await generator.agenerate(record)
+    except (ModelGenerationValidationFailureError, *TEMPLATE_ERRORS) as exc:
+        print(f"{stage} pass {key[:12]} rejected: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
         result = {
             "valid": False,
             "error": str(exc),
@@ -305,7 +322,8 @@ async def run(
             "trace_id": key,
         }
         save_json(
-            directory / "column_result.json", {field: value for field, value in output.items() if field != "task"}
+            directory / "column_result.json",
+            {field: value for field, value in output.items() if field not in {"task", "agronomy"}},
         )
         result["finish_reasons"] = [choice.finish_reason for choice in last.choices] if last else []
         if any(reason in {"length", "max_tokens"} for reason in result["finish_reasons"]):

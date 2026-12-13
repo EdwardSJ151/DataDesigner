@@ -477,3 +477,77 @@ def test_assistant_chat_trace_and_saved_input_match_visible_native_turns(tmp_pat
     assert any([m["role"] for m in trace] == ["system", "user", "assistant", "user", "assistant"] for trace in traces)
     audits = [read_json(p) for p in (tmp_path / "passes").glob("*/*/input-00.json")]
     assert any(a["request_messages"] == requests[-1].messages for a in audits)
+
+
+def test_source_values_remain_literal_in_actual_assistant_call(tmp_path: Path) -> None:
+    data = request()
+    formula = r"$^{{*}}$ {{ 2 + 2 }} {{ task }} {% invalid %} {# literal #} \frac{{Y}_{1}}{{Y}_{2}}"
+    data["evidence"].update(
+        source={"document_title": "{{ title }}"},
+        normative_context=[{"text": "{% legal %}"}],
+        verified_source_relationships=[{"statement": "{{ reference }}"}],
+        complete_lookup_scopes=[{"key": "{{ crop }}"}],
+    )
+    data["evidence"]["chunks"].append({"chunk_id": "extra", "role": "companion", "text": formula})
+    client = Client(user_turns=1)
+    result = json.loads(asyncio.run(pipeline.generate(backend(tmp_path, client), data)))
+    system = client.requests[-1].messages[0]["content"][0]["text"]
+    for literal in (formula, "{{ title }}", "{% legal %}", "{{ reference }}", "{{ crop }}"):
+        assert literal in system
+    assert len(result["messages"]) == 2
+    assert formula not in canonical(result["messages"])
+    for path in tmp_path.rglob("column_result.json"):
+        assert "agronomy" not in read_json(path)
+
+
+@pytest.mark.parametrize("field", ["prompt", "system_prompt"])
+def test_template_failure_only_rejects_the_affected_pass(tmp_path: Path, field: str) -> None:
+    from jobs.agro_synth.turns import native
+
+    client = Client(user_turns=1)
+    provider = backend(tmp_path, client)
+
+    async def run_pair() -> tuple[dict, str]:
+        bad = native.run(
+            provider.models["generation"],
+            "user",
+            "bad input",
+            provider.settings["models"]["generation"],
+            provider.identity,
+            provider.encoder,
+            tmp_path / "passes",
+            thinking=False,
+            max_user_turns=1,
+            column_config=prompts.column("user").model_copy(update={field: "{{*}}"}),
+        )
+        return await asyncio.gather(bad, pipeline.generate(provider, request()))
+
+    bad, good = asyncio.run(run_pair())
+    assert not bad["valid"] and bad["error"]
+    assert len(json.loads(good)["messages"]) == 2 and len(client.requests) == 2
+    directory = tmp_path / "passes" / bad["trace_id"][:2] / bad["trace_id"]
+    assert read_json(directory / "status.json")["status"] == "invalid"
+    assert read_json(directory / "result.json") == bad
+
+
+def test_only_matching_interrupted_generation_can_upgrade(tmp_path: Path) -> None:
+    from jobs.agro_synth.policy import save_json
+    from jobs.agro_synth.sauron.resume import AFTER, BEFORE, upgrade_template_binding
+
+    binding = {"implementation": BEFORE, "settings": {}, "corpus": "original", "models": {"id": "model"}}
+    path = tmp_path / "binding.json"
+    save_json(path, binding)
+    save_json(tmp_path / "selection.json", ["group"])
+    groups = [{"group_id": "group"}]
+    for impl, corpus, settings, identity, selected in (
+        ("another-build", "original", {}, binding["models"], groups),
+        (AFTER, "changed", {}, binding["models"], groups),
+        (AFTER, "original", {"changed": True}, binding["models"], groups),
+        (AFTER, "original", {}, {}, groups),
+        (AFTER, "original", {}, binding["models"], []),
+    ):
+        upgrade_template_binding(tmp_path, impl, corpus, settings, identity, selected)
+        assert read_json(path) == binding
+    upgrade_template_binding(tmp_path, AFTER, "original", {}, binding["models"], groups)
+    assert read_json(path) == {**binding, "implementation": AFTER}
+    assert read_json(tmp_path / "binding.before-literal-evidence.json") == binding
