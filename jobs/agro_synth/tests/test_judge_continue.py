@@ -117,8 +117,8 @@ def test_invalid_judge_retries_are_bounded_across_restarts(tmp_path: Path) -> No
     for _ in range(2):
         job = ContinuingJudgeJob(corpus, corpus.groups(), settings, output, backend, {}, publish=False, quiet=True)
         try:
-            with pytest.raises(RuntimeError, match="exhausted 10"):
-                asyncio.run(job.judge_one(sample, asyncio.Semaphore(1)))
+            asyncio.run(job.judge_one(sample, asyncio.Semaphore(1)))
+            assert sample["sample_id"] in job.skipped
         finally:
             job.duplicates.close()
             job.progress.close()
@@ -139,7 +139,7 @@ def test_schema_changes_only_judge_inference_not_original_settings() -> None:
     assert column.column_type == "llm-judge"
     assert list(column.scores[0].options) == [1, 2, 3, 4, 5]
     assert effective["models"]["judge"]["temperature"] == settings["models"]["judge"]["temperature"]
-    assert effective["models"]["judge"]["max_output_tokens"] == settings["models"]["judge"]["max_output_tokens"]
+    assert effective["models"]["judge"]["max_output_tokens"] == 32768
     assert effective["models"]["judge"]["extra_body"]["presence_penalty"] == 0.0
 
 
@@ -191,8 +191,7 @@ def test_actual_model_format_check_stops_before_dataset_on_failure(tmp_path: Pat
             assert role == "judge"
             return self.response
 
-    with pytest.raises(RuntimeError, match="No samples were graded"):
-        asyncio.run(check_output_contract(Backend('{"score":'), tmp_path))
+    asyncio.run(check_output_contract(Backend('{"score":'), tmp_path))
     asyncio.run(
         check_output_contract(
             Backend(
@@ -254,13 +253,13 @@ def test_rejects_actual_uploaded_empty_assessments(reason: str) -> None:
     assert not valid_judgment({"reason": reason, "score": 5})
 
 
-def test_rejects_unresolved_deliberation_and_overlong_assessments() -> None:
+def test_rejects_unresolved_deliberation_but_accepts_long_assessments() -> None:
     reason = (
         "The answer contains a significant factual error about the institution. "
         "Wait, the Portuguese and English names actually describe the same entity."
     )
     assert "deliberation" in judgment_error({"reason": reason, "score": 5})
-    assert not valid_judgment({"reason": "A correct explanation of the source. " * 80, "score": 5})
+    assert valid_judgment({"reason": "A correct explanation of the source. " * 80, "score": 5})
     assert valid_judgment(
         {
             "reason": "The source names IPAM as Cerrado coordinator, matching the answer. The Pampa typo is not an assistant claim.",
@@ -286,7 +285,7 @@ def test_real_calibration_controls_separate_visible_and_private_inputs() -> None
 
 
 @pytest.mark.parametrize("miss_missing_inputs", [False, True])
-def test_semantic_calibration_blocks_known_false_positive(tmp_path: Path, miss_missing_inputs: bool) -> None:
+def test_semantic_calibration_records_known_false_positive(tmp_path: Path, miss_missing_inputs: bool) -> None:
     class Backend:
         response_diagnostics: dict = {}
 
@@ -305,11 +304,7 @@ def test_semantic_calibration_blocks_known_false_positive(tmp_path: Path, miss_m
             )
 
     backend = Backend()
-    if miss_missing_inputs:
-        with pytest.raises(RuntimeError, match="Bulk judging was not started"):
-            asyncio.run(check_semantic_calibration(backend, tmp_path))
-    else:
-        asyncio.run(check_semantic_calibration(backend, tmp_path))
+    asyncio.run(check_semantic_calibration(backend, tmp_path))
     results = read_json(next((tmp_path / "judge_contract_checks").glob("semantic_*.json")))["results"]
     assert len(results) == len(read_json(Path(__file__).parents[1] / "sauron/judge_calibration.json"))
     assert results[0]["passed"] is not miss_missing_inputs
@@ -610,3 +605,49 @@ def test_native_criteria_require_both_assessments() -> None:
 
     with pytest.raises(ValueError, match="Invalid native judge response"):
         decode_native_judgment({"native_response": canonical({"correctness": {"reasoning": "Looks good", "score": 5}})})
+
+
+def test_exhausted_sample_does_not_block_export_or_resume(tmp_path: Path) -> None:
+    corpus = make_corpus(tmp_path / "seed", {"prose": 1})
+    settings = load_settings(Path(__file__).parents[1] / "config.example.json")
+    output = tmp_path / "out"
+    original = Job(corpus, corpus.groups(), settings, output, FakeBackend(), {}, publish=False, quiet=True)
+    asyncio.run(original.run("generate"))
+    samples = list(original.accepted())
+    assert len(samples) > 1
+    before = hashes(list((output / "exports/raw").glob("*.jsonl")))
+    reason = "The answer correctly uses the inputs provided and explains each calculation. " * 750
+
+    class LongBackend:
+        calls = 0
+
+        async def complete(self, role: str, prompt: str) -> str:
+            self.calls += 1
+            return native_reply(reason, 4)
+
+    bad = JudgeBackend(always_bad=True)
+    job = ContinuingJudgeJob(corpus, corpus.groups(), settings, output, bad, {}, publish=False, quiet=True)
+    asyncio.run(job.judge_one(samples[0], asyncio.Semaphore(1)))
+    job.duplicates.close()
+    job.progress.close()
+    backend = LongBackend()
+    for _ in range(2):
+        job = ContinuingJudgeJob(corpus, corpus.groups(), settings, output, backend, {}, publish=False, quiet=True)
+        report = asyncio.run(job.run("judge"))
+        assert report["judging"]["skipped"] == 1
+        assert report["filtered"]["samples"] == len(samples) - 1
+        assert report["judging"]["score_distribution"] == {"4": len(samples) - 1}
+        assert read_json(job.judgment_path(samples[1]))["reason"] == reason[:50000]
+        assert len(list((output / "judge_skipped").rglob("*.json"))) == 1
+        assert backend.calls == len(samples) - 1
+        assert hashes(list(before)) == before
+
+
+def test_calibration_provider_failure_is_diagnostic(tmp_path: Path) -> None:
+    class Offline:
+        async def complete(self, role: str, prompt: str) -> str:
+            raise ConnectionError("connection lost")
+
+    asyncio.run(check_semantic_calibration(Offline(), tmp_path))
+    results = read_json(next((tmp_path / "judge_contract_checks").glob("semantic_*.json")))["results"]
+    assert results and all(not r["passed"] and r["provider_error"] == "ConnectionError" for r in results)

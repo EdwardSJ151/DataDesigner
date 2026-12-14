@@ -244,3 +244,16 @@ def test_launcher_checks_selected_embedding_interpreter_before_generation() -> N
     assert selected in script
     assert script.index(selected) < script.index("source .venv-sauron-client/bin/activate")
     assert script.index(selected) < script.index("exec python3 -m jobs.agro_synth.sauron.supervise")
+
+
+def test_v3_judge_yaml_resumes_full_output(monkeypatch: pytest.MonkeyPatch) -> None:
+    root = Path(__file__).parents[1] / "sauron"
+    job = yaml.safe_load((root / "judge-turns-v3.yaml").read_text())
+    full = yaml.safe_load((root / "full-turns-v3.yaml").read_text())
+    assert job["env"] == {**full["env"], "AGRO_STAGE": "judge"}
+    assert (root / job["script"]).is_file()
+    for key, value in job["env"].items():
+        monkeypatch.setenv(key, value)
+    command = supervise.client_command(0, False)
+    assert command[command.index("--output") + 1] == "runs/agro-b200-turns-v3-r2"
+    assert command[-2:] == ["--stage", "judge"]

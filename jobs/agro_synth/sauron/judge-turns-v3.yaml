@@ -1,0 +1,16 @@
+name: agro-turns-v3-judge
+image: vllm/vllm-openai:v0.34.0
+gpus: 1
+vram: 179
+memory: 300g
+max_time: 48h
+workspace: DataDesigner
+script: launch.sh
+env:
+  AGRO_STAGE: "judge"
+  AGRO_GENERATION_REVISION: "v3"
+  AGRO_MAX_USER_TURNS: "4"
+  AGRO_ASSISTANT_THINKING: "1"
+  AGRO_PILOT_PER_TYPE: "0"
+  AGRO_NO_PUBLISH: "0"
+  AGRO_RUN_SECONDS: "171600"

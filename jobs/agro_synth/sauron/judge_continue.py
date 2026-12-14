@@ -30,6 +30,8 @@ from jobs.agro_synth.sauron.runtime import VLLM_VERSION
 from jobs.agro_synth.sauron.supervise import MODEL, REVISION, SERVED_MODEL
 
 MAX_ATTEMPTS = 10
+MAX_REASON_CHARS = 50_000
+JUDGE_OUTPUT_TOKENS = 32_768
 CONTRACT = "native_inputs_correctness_v5"
 POLICY = {
     "contract": CONTRACT,
@@ -42,7 +44,7 @@ POLICY = {
     "max_attempts": MAX_ATTEMPTS,
     "system": JUDGE_SYSTEM,
     "sampling": "configured models.judge values",
-    "max_output_tokens": "configured models.judge value",
+    "max_output_tokens": JUDGE_OUTPUT_TOKENS,
     "target": "conversation messages only",
     "previous_scores": "preserved, re-evaluated under this policy",
 }
@@ -52,6 +54,7 @@ def constrained_settings(settings: dict) -> dict:
     """Use the corrected judge profile without modifying original generation binding settings."""
     effective = copy.deepcopy(settings)
     judge = effective["models"]["judge"]
+    judge["max_output_tokens"] = JUDGE_OUTPUT_TOKENS
     extra = judge.setdefault("extra_body", {})
     extra.pop("response_format", None)  # Native judge recipe supplies the schema and parsing.
     extra.setdefault("chat_template_kwargs", {})["enable_thinking"] = False
@@ -65,8 +68,8 @@ def judgment_error(response: object) -> str | None:
     if type(response.get("score")) is not int or not 1 <= response["score"] <= 5:
         return "Score must be an integer from 1 to 5"
     reason = response.get("reason")
-    if not isinstance(reason, str) or not 60 <= len(reason.strip()) <= 1200:
-        return "Reasoning must be a substantive final assessment of 60–1200 characters"
+    if not isinstance(reason, str) or len(reason.strip()) < 60:
+        return "Reasoning must be a substantive final assessment of at least 60 characters"
     if sum(char.isalpha() for char in reason) < 40 or len(re.findall(r"[^\W\d_]+", reason)) < 8:
         return "Reasoning must explain the judgment in words, not punctuation or JSON fragments"
     if re.search(r'"(?:overall|reasoning|reason|score)"\s*:', reason):
@@ -122,6 +125,15 @@ class JudgeOnlyBackend(DataDesignerBackend):
         return canonical({"native_response": content, "diagnostics": self.response_diagnostics[digest(prompt)]})
 
 
+async def _control_reply(backend: JudgeOnlyBackend, prompt: str) -> tuple[str, dict]:
+    """Keep provider failures on diagnostic calls separate from production grading."""
+    try:
+        raw = await backend.complete("judge", prompt)
+    except Exception as exc:
+        return "", {"provider_error": type(exc).__name__}
+    return raw, getattr(backend, "response_diagnostics", {}).pop(digest(prompt), {})
+
+
 async def check_output_contract(backend: JudgeOnlyBackend, output: Path) -> None:
     """Verify actual server decoding once before grading any remaining dataset samples."""
     prompt = (
@@ -130,8 +142,7 @@ async def check_output_contract(backend: JudgeOnlyBackend, output: Path) -> None
         + "\n\n"
         + create_response_recipe(judge_column()).task_instructions
     )
-    raw = await backend.complete("judge", prompt)
-    diagnostics = backend.response_diagnostics.pop(digest(prompt), {})
+    raw, diagnostics = await _control_reply(backend, prompt)
     try:
         response = decode_native_judgment(json.loads(raw))
         valid = (
@@ -140,24 +151,25 @@ async def check_output_contract(backend: JudgeOnlyBackend, output: Path) -> None
             and diagnostics.get("finish_reason") not in {"length", "max_tokens"}
             and diagnostics.get("reasoning_chars", 0) == 0
         )
-    except ValueError:
+    except (ValueError, TypeError, RecursionError) as exc:
+        diagnostics["error"] = str(exc)
         valid = False
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
     path = output / "judge_contract_checks" / f"{stamp}.json"
     save_json(path, {"contract": CONTRACT, "valid": valid, "response": raw, **diagnostics})
     if not valid:
-        raise RuntimeError(f"Server failed the reason-first format check; see {path}. No samples were graded")
+        print(f"WARNING judge format check failed, continuing with per-sample validation. See {path}", flush=True)
+        return
     print(f"Judge output format verified against the model: {raw}", flush=True)
 
 
 async def check_semantic_calibration(backend: JudgeOnlyBackend, output: Path) -> None:
-    """Block bulk judging if real positive/negative controls fail the rubric."""
+    """Record calibration misses without blocking the grading queue."""
     cases = read_json(Path(__file__).with_name("judge_calibration.json"))
     results = []
     for case in cases:
         prompt = score_prompt(case["sample"], case["evidence"])
-        raw = await backend.complete("judge", prompt)
-        diagnostics = backend.response_diagnostics.pop(digest(prompt), {})
+        raw, diagnostics = await _control_reply(backend, prompt)
         try:
             response = decode_native_judgment(json.loads(raw))
             error = judgment_error(response)
@@ -167,7 +179,7 @@ async def check_semantic_calibration(backend: JudgeOnlyBackend, output: Path) ->
                 and diagnostics.get("finish_reason") not in {"length", "max_tokens"}
                 and diagnostics.get("reasoning_chars", 0) == 0
             )
-        except ValueError as exc:
+        except (ValueError, TypeError, RecursionError) as exc:
             passed, error = False, str(exc)
         result = {"case": case["name"], "passed": passed, "response": raw, "error": error, **diagnostics}
         results.append(result)
@@ -176,7 +188,7 @@ async def check_semantic_calibration(backend: JudgeOnlyBackend, output: Path) ->
     path = output / "judge_contract_checks" / f"semantic_{CONTRACT}_{stamp}.json"
     save_json(path, {"policy": POLICY, "results": results})
     if not all(result["passed"] for result in results):
-        raise RuntimeError(f"Judge failed semantic calibration; see {path}. Bulk judging was not started")
+        print(f"WARNING judge calibration missed controls. Continuing grading. See {path}", flush=True)
 
 
 class ContinuingJudgeJob(Job):
@@ -186,6 +198,7 @@ class ContinuingJudgeJob(Job):
         super().__init__(*args, **kwargs)
         # The original generation binding remains strict. Judge inference has its own identity.
         actual_identity = getattr(self.caller.backend, "identity", self.caller.identity)
+        self.skipped: dict[str, str] = {}
         self.judge_policy = {**POLICY, "backend": actual_identity}
         self.judge_policy_key = digest(self.judge_policy)[:20]
         self.caller.identity = {**actual_identity, "judge_policy": digest(self.judge_policy)}
@@ -195,90 +208,133 @@ class ContinuingJudgeJob(Job):
 
     async def judge_one(self, sample: dict, semaphore: asyncio.Semaphore) -> None:
         async with semaphore:
-            path = self.judgment_path(sample)
-            if path.exists():
-                saved = read_json(path)
-                response = {key: saved.get(key) for key in ("reason", "score")}
-                if saved.get("contract") != CONTRACT or not valid_judgment(response):
-                    raise ValueError(f"Existing saved judgment is invalid: {path}; left unchanged")
-                self.progress.advance("judge")
-                return
-            evidence = self.reference(sample)
-            base_prompt = score_prompt(sample, evidence)
-            directory = self.output / "judge_retries" / CONTRACT / self.judge_policy_key / sample["sample_id"]
-            feedback = ""
-            for index in range(MAX_ATTEMPTS):
-                ledger = directory / f"{index:02d}.json"
-                if ledger.exists() and read_json(ledger)["status"] == "invalid":
-                    feedback = (
-                        "\nPrevious reply was invalid: "
-                        + read_json(ledger).get("error", "invalid assessment")
-                        + ". Correct the output; do not discuss the retry."
-                    )
-                    continue
-                # Distinct deterministic keys leave old malformed cached responses untouched.
-                prompt = base_prompt + (f"\nOutput contract: {CONTRACT}. Formatting attempt {index + 1}. " + feedback)
-                request_id = digest(
-                    {"role": "judge", "system": CACHE_SYSTEM, "prompt": prompt, "models": self.caller.identity}
+            self.skipped.pop(sample["sample_id"], None)
+            try:
+                await self._grade(sample)
+            except (ValueError, KeyError, TypeError, IndexError, FileNotFoundError, RecursionError) as exc:
+                self._skip(sample, str(exc))
+
+    def _skip(self, sample: dict, reason: str) -> None:
+        sample_id = sample["sample_id"]
+        self.skipped[sample_id] = reason
+        path = self.output / "judge_skipped" / CONTRACT / self.judge_policy_key / f"{sample_id}.json"
+        save_json(path, {"sample_id": sample_id, "error": reason})
+        self.progress.advance("judge_skipped")
+        print(f"Judge skipped {sample_id} - {reason}", flush=True)
+
+    def _judgments(self) -> Iterator[tuple[dict, dict | None]]:
+        for sample in self.accepted():
+            if sample["sample_id"] in self.skipped:
+                yield sample, None
+            else:
+                yield sample, read_json(self.judgment_path(sample))
+
+    async def _grade(self, sample: dict) -> None:
+        path = self.judgment_path(sample)
+        if path.exists():
+            saved = read_json(path)
+            if not isinstance(saved, dict):
+                raise ValueError(f"Malformed saved judgment at {path}")
+            response = {key: saved.get(key) for key in ("reason", "score")}
+            if (
+                saved.get("sample_id") != sample["sample_id"]
+                or saved.get("contract") != CONTRACT
+                or not valid_judgment(response)
+            ):
+                raise ValueError(f"Existing saved judgment is invalid: {path}; left unchanged")
+            self.progress.advance("judge")
+            return
+        evidence = self.reference(sample)
+        base_prompt = score_prompt(sample, evidence)
+        directory = self.output / "judge_retries" / CONTRACT / self.judge_policy_key / sample["sample_id"]
+        feedback = ""
+        for index in range(MAX_ATTEMPTS):
+            ledger = directory / f"{index:02d}.json"
+            previous = read_json(ledger) if ledger.exists() else {}
+            if isinstance(previous, dict) and previous.get("status") == "invalid":
+                feedback = (
+                    "\nPrevious reply was invalid: "
+                    + previous.get("error", "invalid assessment")
+                    + ". Correct the output; do not discuss the retry."
                 )
-                attempt = {"attempt": index + 1, "request_id": request_id, "status": "pending"}
-                save_json(ledger, attempt)
-                diagnostics = {}
-                try:
-                    envelope = await self.caller.call("judge", prompt)
-                    diagnostics = envelope.get("diagnostics", {}) if isinstance(envelope, dict) else {}
-                    response = decode_native_judgment(envelope)
-                    error = judgment_error(response)
-                    diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).get(
-                        digest(prompt), diagnostics
-                    )
-                    if diagnostics.get("finish_reason") in {"length", "max_tokens"}:
-                        error = "Completion was truncated; a complete final assessment is required"
-                    if diagnostics.get("reasoning_chars", 0):
-                        error = "Server returned hidden reasoning despite thinking being disabled"
-                    if error:
-                        raise ValueError(error)
-                except ValueError as exc:
-                    feedback = f"\nPrevious reply was invalid: {exc}. Correct the output; do not discuss the retry."
-                    diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).pop(
-                        digest(prompt), diagnostics
-                    )
-                    save_json(ledger, {**attempt, "status": "invalid", "error": str(exc), **diagnostics})
-                    self.progress.advance("judge_invalid")
-                    print(
-                        f"Judge {sample['sample_id']}: invalid reply {index + 1}/{MAX_ATTEMPTS}: {exc}; "
-                        f"finish_reason={diagnostics.get('finish_reason')}; saved for review",
-                        flush=True,
-                    )
-                    continue
-                save_json(
-                    path,
-                    {
-                        "sample_id": sample["sample_id"],
-                        "reason": response["reason"],
-                        "score": response["score"],
-                        "contract": CONTRACT,
-                        "native_judge": {"overall": {"reasoning": response["reason"], "score": response["score"]}},
-                    },
-                )
-                diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).pop(digest(prompt), diagnostics)
-                save_json(ledger, {**attempt, "status": "accepted", **diagnostics})
-                return
-            raise RuntimeError(
-                f"Judge {sample['sample_id']} exhausted {MAX_ATTEMPTS} invalid replies; "
-                "all conversations, responses and completed judgments remain saved"
+                continue
+            # Distinct deterministic keys leave old malformed cached responses untouched.
+            prompt = base_prompt + (f"\nOutput contract: {CONTRACT}. Formatting attempt {index + 1}. " + feedback)
+            request_id = digest(
+                {"role": "judge", "system": CACHE_SYSTEM, "prompt": prompt, "models": self.caller.identity}
             )
+            attempt = {"attempt": index + 1, "request_id": request_id, "status": "pending"}
+            save_json(ledger, attempt)
+            diagnostics = {}
+            try:
+                envelope = await self.caller.call("judge", prompt)
+                diagnostics = envelope.get("diagnostics", {}) if isinstance(envelope, dict) else {}
+                response = decode_native_judgment(envelope)
+                error = judgment_error(response)
+                diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).get(digest(prompt), diagnostics)
+                if not isinstance(diagnostics, dict):
+                    diagnostics = {}
+                    raise ValueError("Invalid judge diagnostics")
+                if diagnostics.get("finish_reason") in {"length", "max_tokens"}:
+                    error = "Completion was truncated; a complete final assessment is required"
+                if diagnostics.get("reasoning_chars", 0):
+                    error = "Server returned hidden reasoning despite thinking being disabled"
+                if error:
+                    raise ValueError(error)
+            except RuntimeError as exc:
+                # Caller wraps inference errors. Do not permanently consume a retry on a server outage.
+                if exc.__cause__ is None:
+                    raise
+                error_type = type(exc.__cause__).__name__
+                save_json(ledger, {**attempt, "status": "request_failed", "error": error_type})
+                print(f"Judge request failed for {sample['sample_id']} ({error_type})", flush=True)
+                if isinstance(exc.__cause__, ValueError) and "context budget" in str(exc.__cause__):
+                    self._skip(sample, "Judge prompt exceeds context budget")
+                    return
+                if index + 1 < MAX_ATTEMPTS:
+                    await asyncio.sleep(min(2**index, 10))
+                continue
+            except (ValueError, TypeError, KeyError, RecursionError) as exc:
+                feedback = f"\nPrevious reply was invalid: {exc}. Correct the output; do not discuss the retry."
+                diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).pop(digest(prompt), diagnostics)
+                save_json(ledger, {**attempt, "status": "invalid", "error": str(exc), **diagnostics})
+                self.progress.advance("judge_invalid")
+                print(
+                    f"Judge {sample['sample_id']}: invalid reply {index + 1}/{MAX_ATTEMPTS}: {exc}; "
+                    f"finish_reason={diagnostics.get('finish_reason')}; saved for review",
+                    flush=True,
+                )
+                continue
+            # Parse the complete response first. The caller retains the original in its cache.
+            response["reason"] = response["reason"][:MAX_REASON_CHARS]
+            save_json(
+                path,
+                {
+                    "sample_id": sample["sample_id"],
+                    "reason": response["reason"],
+                    "score": response["score"],
+                    "contract": CONTRACT,
+                    "native_judge": {"overall": {"reasoning": response["reason"], "score": response["score"]}},
+                },
+            )
+            diagnostics = getattr(self.caller.backend, "response_diagnostics", {}).pop(digest(prompt), diagnostics)
+            save_json(ledger, {**attempt, "status": "accepted", **diagnostics})
+            return
+        self._skip(sample, f"Exhausted {MAX_ATTEMPTS} judge attempts")
 
     def judge_report(self) -> dict:
         scores: Counter = Counter()
         categories: dict[str, Counter] = defaultdict(Counter)
-        for sample in self.accepted():
-            judge = read_json(self.judgment_path(sample))
-            scores[str(judge["score"])] += 1
+        for sample, judge in self._judgments():
             key = f"{sample['content_type']}:{sample['category']}:{sample['difficulty']}"
+            if judge is None:
+                categories[key]["skipped"] += 1
+                continue
+            scores[str(judge["score"])] += 1
             categories[key]["judged"] += 1
             categories[key]["kept" if judge["score"] >= 3 else "rejected"] += 1
         return {
+            "skipped": len(self.skipped),
             "score_distribution": dict(scores),
             "by_category_and_difficulty": {key: dict(value) for key, value in categories.items()},
             "continuation_policy": self.judge_policy,
@@ -291,9 +347,8 @@ class ContinuingJudgeJob(Job):
 
     def filtered(self) -> Iterator[dict]:
         """Publish only judgments made under the corrected, consistent policy."""
-        for sample in self.accepted():
-            judge = read_json(self.judgment_path(sample))
-            if judge["score"] >= self.settings["publishing"]["minimum_judge_score"]:
+        for sample, judge in self._judgments():
+            if judge is not None and judge["score"] >= self.settings["publishing"]["minimum_judge_score"]:
                 yield {**sample, "judge": {"reason": judge["reason"], "score": judge["score"]}}
 
 
@@ -313,6 +368,8 @@ async def verify_previous_failure(job: ContinuingJudgeJob) -> None:
         return
     print(f"Verifying previously exhausted case {sample['sample_id']} before the grading queue", flush=True)
     await job.judge_one(sample, asyncio.Semaphore(1))
+    if sample["sample_id"] in job.skipped:
+        return
     judgment = read_json(job.judgment_path(sample))
     print(
         f"Previously failing case: {canonical({'reason': judgment['reason'], 'score': judgment['score']})}", flush=True

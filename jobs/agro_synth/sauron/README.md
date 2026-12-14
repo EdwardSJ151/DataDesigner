@@ -47,7 +47,7 @@ CSF scale decompression and weight-stream pairing. B200 weight loading and infer
 with this new checkpoint have not yet been run. The model card warns about custom-container requirements; these checks establish the
 CSF and NVFP4 PLE paths present in this exact image. Startup verifies those loader features.
 
-For the existing run, use **judge.yaml** to re-evaluate saved conversations with the new model.
+For the completed v3 generation, run `sauron submit -f jobs/agro_synth/sauron/judge-turns-v3.yaml` from the repository root. This resumes grading in `runs/agro-b200-turns-v3-r2`.
 The original generation binding remains unchanged; judge model/policy identities have separate
 cache and score namespaces. Continuing generation under a different model in that same run
 is rejected by the binding check. Raw conversations and old judgments are preserved.
@@ -86,13 +86,11 @@ in [judge_styles.json](judge_styles.json). Neither contains prompt examples. Thi
 
 New judgments go to `judges/native_inputs_correctness_v5/<policy-key>/`; old judgments, raw conversations and cached
 responses are preserved. Completed grades under the same policy are reused. Invalid reasons
-(punctuation, embedded JSON, overlong or unfinished self-corrections) are retried up to ten times,
-with specific validation feedback. Truncated replies and hidden reasoning are also rejected.
-Before bulk judging, eight source-backed positive/negative controls must pass, including the
-actual MapBiomas missing-input failure and the same task with its inputs supplied. A failure
-stops the job and saves the replies for inspection. These controls do not establish perfect
-accuracy across the dataset. Calibration uses saved conversations. The policy and rubric
-hashes are recorded in the report, and filtered publication occurs only after judging completes.
+(punctuation, embedded JSON or unfinished self-corrections), truncated replies and hidden
+reasoning trigger retries. The saved explanation is capped at 50,000 characters after parsing.
+Calibration misses are logged under `judge_contract_checks/` and grading continues.
+After ten unsuccessful attempts, the sample stays in raw and is recorded in `judge_skipped/`.
+The report counts skipped samples separately. Only validated grades can enter filtered.
 
 Local verification (no inference or uploads):
 

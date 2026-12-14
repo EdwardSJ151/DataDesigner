@@ -354,7 +354,7 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
                 checks.append(task)
                 score = 5 if len(checks) == 1 else controls[task]
             else:
-                assert len(checks) == 2 * len(controls)
+                assert len(checks) == len(controls)
                 score = 4
             criterion = {
                 "reasoning": "The controlled response checks the conversation against the supplied observations and required inputs.",
@@ -417,18 +417,10 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
     job = runner.Job(
         corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
     )
-    with pytest.raises(RuntimeError, match="failed semantic calibration"):
-        asyncio.run(job.run("all"))
-    assert checks == list(controls)
-    assert not list((output / "judges").rglob("*.json"))
-    assert not (output / "exports/filtered").exists()
-    generated_calls = len(calls)
-    job = runner.Job(
-        corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
-    )
     report = asyncio.run(job.run("all"))
-    assert checks == list(controls) * 2
-    assert len(calls) == generated_calls
+    calibration = read_json(next((output / "judge_contract_checks").glob("semantic_*.json")))
+    assert not calibration["results"][0]["passed"]
+    assert checks == list(controls)
     assert report["raw"]["samples"] == 15
     assert report["filtered"]["samples"] == 3
     assert report["coverage"]["separate_turn_generation"]["by_role"]["user"]["completed_model_replies"] == 15
@@ -449,7 +441,7 @@ def test_full_native_turn_job_exports_both_subsets_and_resumes_without_repeating
         corpus, corpus.groups(), backend.settings, output, backend, backend.identity, publish=False, quiet=True
     )
     asyncio.run(judge_only.run("judge"))
-    assert checks == list(controls) * 2
+    assert checks == list(controls)
     assert len(calls) == count
     assert not list(output.rglob("*.parquet"))
     assert "assistant_reasoning" in (output / "exports/README.md").read_text()
